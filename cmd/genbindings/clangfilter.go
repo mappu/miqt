@@ -261,22 +261,22 @@ func readCache(inputHeader string) (*AstNode, error) {
 // Get or create the filtered AST from either the given input header or a version
 // When changing this function, make sure to clear the on-disk cache:
 // rm -rf cachedir/*.filtered.json.gz
-func getFilteredAst(inputHeader, clangBin string, cflags []string) *AstNode {
+func getFilteredAst(inputHeader, clangBin string, cflags []string) (*AstNode, error) {
 	ast, err := readCache(inputHeader)
 	if err != nil {
 		if !os.IsNotExist(err) {
-			panic("could not open filtered AST cache for " + inputHeader + ": " + err.Error())
+			return nil, fmt.Errorf("could not read filtered AST cache for %s: %w", inputHeader, err)
 		}
 
 		// If the file does not exist, we need to create it
 		// First, we need to create the AST cache
 		ast, err = clangExec(clangBin, inputHeader, cflags)
 		if err != nil {
-			panic("could not create AST cache for " + inputHeader + ": " + err.Error())
+			return nil, fmt.Errorf("could not parse clang AST for %s: %w", inputHeader, err)
 		}
 
 		writeCache(ast, inputHeader)
 	}
 
-	return ast
+	return ast, nil
 }
