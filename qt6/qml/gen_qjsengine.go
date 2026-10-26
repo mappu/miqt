@@ -643,3 +643,7 @@ func (this *QJSEngine) GoGC() {
 	})
 	this.miqtSetGC(gc)
 }
+
+func QjsEngineWithQObject(param1 *qt6.QObject) *QJSEngine {
+	return newQJSEngine(C.miqt_QjsEngineWithQObject((*C.QObject)(param1.UnsafePointer())))
+}

@@ -1,3 +1,4 @@
+#include <QAnyStringView>
 #include <QChildEvent>
 #include <QEvent>
 #include <QList>
