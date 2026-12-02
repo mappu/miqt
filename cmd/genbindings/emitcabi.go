@@ -1124,6 +1124,8 @@ func emitBindingCpp(src *CppParsedHeader, filename string) (string, error) {
 		ret.WriteString("#include <string>\n")
 	}
 
+	// std::nothrow; not reliably pulled in by Qt headers (e.g. Qt 6.12 QHttp1Configuration)
+	ret.WriteString("#include <new>\n")
 	ret.WriteString(`#include <` + filename + ">\n")
 	ret.WriteString(`#include "gen_` + filename + "\"\n")
 
