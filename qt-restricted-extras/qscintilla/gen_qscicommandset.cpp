@@ -1,5 +1,6 @@
 #include <QList>
 #include <QSettings>
+#include <new>
 #include <qscicommandset.h>
 #include "gen_qscicommandset.h"
 

@@ -23,6 +23,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsqlquerymodel.h>
 #include "gen_qsqlquerymodel.h"
 

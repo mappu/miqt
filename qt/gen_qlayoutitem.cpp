@@ -7,6 +7,7 @@
 #include <QWidget>
 #include <QWidgetItem>
 #include <QWidgetItemV2>
+#include <new>
 #include <qlayoutitem.h>
 #include "gen_qlayoutitem.h"
 

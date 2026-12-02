@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qgeoareamonitorsource.h>
 #include "gen_qgeoareamonitorsource.h"
 

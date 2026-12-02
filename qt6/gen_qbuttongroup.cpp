@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qbuttongroup.h>
 #include "gen_qbuttongroup.h"
 

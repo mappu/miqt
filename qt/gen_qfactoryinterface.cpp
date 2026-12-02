@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfactoryinterface.h>
 #include "gen_qfactoryinterface.h"
 

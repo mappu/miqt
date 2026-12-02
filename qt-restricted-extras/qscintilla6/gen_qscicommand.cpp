@@ -1,6 +1,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qscicommand.h>
 #include "gen_qscicommand.h"
 

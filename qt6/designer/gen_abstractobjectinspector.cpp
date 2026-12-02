@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <abstractobjectinspector.h>
 #include "gen_abstractobjectinspector.h"
 

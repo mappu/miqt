@@ -1,3 +1,4 @@
+#include <new>
 #include <qtsqlglobal.h>
 #include "gen_qtsqlglobal.h"
 

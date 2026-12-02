@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qnmeapositioninfosource.h>
 #include "gen_qnmeapositioninfosource.h"
 

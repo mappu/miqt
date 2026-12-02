@@ -1,3 +1,4 @@
+#include <new>
 #include <qwt_transform.h>
 #include "gen_qwt_transform.h"
 

@@ -10,6 +10,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qaudiosystem.h>
 #include "gen_qaudiosystem.h"
 

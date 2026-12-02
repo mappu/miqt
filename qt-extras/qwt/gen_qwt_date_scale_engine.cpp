@@ -1,5 +1,6 @@
 #include <QDateTime>
 #include <QList>
+#include <new>
 #include <qwt_date_scale_engine.h>
 #include "gen_qwt_date_scale_engine.h"
 

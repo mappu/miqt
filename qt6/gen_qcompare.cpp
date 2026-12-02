@@ -1,4 +1,5 @@
 #include <QPartialOrdering>
+#include <new>
 #include <qcompare.h>
 #include "gen_qcompare.h"
 

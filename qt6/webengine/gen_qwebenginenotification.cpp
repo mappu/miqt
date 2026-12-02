@@ -7,6 +7,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineNotification>
+#include <new>
 #include <qwebenginenotification.h>
 #include "gen_qwebenginenotification.h"
 

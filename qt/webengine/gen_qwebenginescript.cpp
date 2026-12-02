@@ -2,6 +2,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWebEngineScript>
+#include <new>
 #include <qwebenginescript.h>
 #include "gen_qwebenginescript.h"
 

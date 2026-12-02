@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qjsmanagedvalue.h>
 #include "gen_qjsmanagedvalue.h"
 

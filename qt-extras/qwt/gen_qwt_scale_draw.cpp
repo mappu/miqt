@@ -6,6 +6,7 @@
 #include <QRectF>
 #include <QSizeF>
 #include <QTransform>
+#include <new>
 #include <qwt_scale_draw.h>
 #include "gen_qwt_scale_draw.h"
 

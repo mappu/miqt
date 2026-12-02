@@ -25,6 +25,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsqltablemodel.h>
 #include "gen_qsqltablemodel.h"
 

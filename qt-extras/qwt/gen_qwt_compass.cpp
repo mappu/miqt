@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_compass.h>
 #include "gen_qwt_compass.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVideoWindowControl>
+#include <new>
 #include <qvideowindowcontrol.h>
 #include "gen_qvideowindowcontrol.h"
 

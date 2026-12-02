@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfileinfo.h>
 #include "gen_qfileinfo.h"
 

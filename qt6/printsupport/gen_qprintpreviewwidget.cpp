@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qprintpreviewwidget.h>
 #include "gen_qprintpreviewwidget.h"
 

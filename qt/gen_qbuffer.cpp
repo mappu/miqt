@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qbuffer.h>
 #include "gen_qbuffer.h"
 

@@ -28,6 +28,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsqlrelationaltablemodel.h>
 #include "gen_qsqlrelationaltablemodel.h"
 

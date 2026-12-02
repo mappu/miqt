@@ -3,6 +3,7 @@
 #include <cstring>
 #include <QWebDatabase>
 #include <QWebSecurityOrigin>
+#include <new>
 #include <qwebdatabase.h>
 #include "gen_qwebdatabase.h"
 

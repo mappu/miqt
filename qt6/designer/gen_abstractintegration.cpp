@@ -15,6 +15,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <abstractintegration.h>
 #include "gen_abstractintegration.h"
 

@@ -19,6 +19,7 @@
 #include <QTransform>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qimage.h>
 #include "gen_qimage.h"
 

@@ -2,6 +2,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTemporaryDir>
+#include <new>
 #include <qtemporarydir.h>
 #include "gen_qtemporarydir.h"
 

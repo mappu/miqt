@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qcbormap.h>
 #include "gen_qcbormap.h"
 

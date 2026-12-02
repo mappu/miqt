@@ -15,6 +15,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsqldriver.h>
 #include "gen_qsqldriver.h"
 

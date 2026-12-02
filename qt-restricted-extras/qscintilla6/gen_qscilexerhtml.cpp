@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerhtml.h>
 #include "gen_qscilexerhtml.h"
 

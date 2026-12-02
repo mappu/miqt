@@ -1,6 +1,7 @@
 #include <QPainter>
 #include <QPalette>
 #include <QRectF>
+#include <new>
 #include <qwt_column_symbol.h>
 #include "gen_qwt_column_symbol.h"
 

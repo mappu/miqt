@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qsslerror.h>
 #include "gen_qsslerror.h"
 

@@ -2,6 +2,7 @@
 #include <QItemEditorCreatorBase>
 #include <QItemEditorFactory>
 #include <QWidget>
+#include <new>
 #include <qitemeditorfactory.h>
 #include "gen_qitemeditorfactory.h"
 

@@ -19,6 +19,7 @@
 #include <QTimerEvent>
 #include <QUrl>
 #include <QWebSocket>
+#include <new>
 #include <qwebsocket.h>
 #include "gen_qwebsocket.h"
 

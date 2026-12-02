@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QCborStreamWriter>
 #include <QIODevice>
+#include <new>
 #include <qcborstreamwriter.h>
 #include "gen_qcborstreamwriter.h"
 

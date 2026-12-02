@@ -2,6 +2,7 @@
 #include <QDataStream>
 #include <QIODevice>
 #include <QIODeviceBase>
+#include <new>
 #include <qdatastream.h>
 #include "gen_qdatastream.h"
 

@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QRegion>
 #include <QTimerEvent>
+#include <new>
 #include <qwt_plot_directpainter.h>
 #include "gen_qwt_plot_directpainter.h"
 

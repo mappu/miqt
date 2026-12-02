@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexertex.h>
 #include "gen_qscilexertex.h"
 

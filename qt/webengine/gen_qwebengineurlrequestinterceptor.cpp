@@ -9,6 +9,7 @@
 #include <QTimerEvent>
 #include <QWebEngineUrlRequestInfo>
 #include <QWebEngineUrlRequestInterceptor>
+#include <new>
 #include <qwebengineurlrequestinterceptor.h>
 #include "gen_qwebengineurlrequestinterceptor.h"
 

@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qbarmodelmapper.h>
 #include "gen_qbarmodelmapper.h"
 

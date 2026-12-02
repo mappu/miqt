@@ -22,6 +22,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qpdfsearchmodel.h>
 #include "gen_qpdfsearchmodel.h"
 

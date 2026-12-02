@@ -11,6 +11,7 @@
 #include <QVXYModelMapper>
 #include <QXYModelMapper>
 #include <QXYSeries>
+#include <new>
 #include <qvxymodelmapper.h>
 #include "gen_qvxymodelmapper.h"
 

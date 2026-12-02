@@ -9,6 +9,7 @@
 #include <QPrinter>
 #include <QRect>
 #include <QSizeF>
+#include <new>
 #include <qsciprinter.h>
 #include "gen_qsciprinter.h"
 

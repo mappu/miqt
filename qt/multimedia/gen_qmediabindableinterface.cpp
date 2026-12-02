@@ -1,5 +1,6 @@
 #include <QMediaBindableInterface>
 #include <QMediaObject>
+#include <new>
 #include <qmediabindableinterface.h>
 #include "gen_qmediabindableinterface.h"
 

@@ -9,6 +9,7 @@
 #include <QRect>
 #include <QRectF>
 #include <QSize>
+#include <new>
 #include <qwt_symbol.h>
 #include "gen_qwt_symbol.h"
 

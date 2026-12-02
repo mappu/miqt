@@ -1,5 +1,6 @@
 #include <QAbstractNativeEventFilter>
 #include <QByteArray>
+#include <new>
 #include <qabstractnativeeventfilter.h>
 #include "gen_qabstractnativeeventfilter.h"
 

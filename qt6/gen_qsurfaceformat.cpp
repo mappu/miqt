@@ -1,6 +1,7 @@
 #include <QColorSpace>
 #include <QPair>
 #include <QSurfaceFormat>
+#include <new>
 #include <qsurfaceformat.h>
 #include "gen_qsurfaceformat.h"
 

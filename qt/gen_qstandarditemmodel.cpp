@@ -22,6 +22,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qstandarditemmodel.h>
 #include "gen_qstandarditemmodel.h"
 

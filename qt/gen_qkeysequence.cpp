@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qkeysequence.h>
 #include "gen_qkeysequence.h"
 

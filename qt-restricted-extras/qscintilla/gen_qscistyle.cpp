@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qscistyle.h>
 #include "gen_qscistyle.h"
 

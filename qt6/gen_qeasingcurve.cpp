@@ -1,6 +1,7 @@
 #include <QEasingCurve>
 #include <QList>
 #include <QPointF>
+#include <new>
 #include <qeasingcurve.h>
 #include "gen_qeasingcurve.h"
 

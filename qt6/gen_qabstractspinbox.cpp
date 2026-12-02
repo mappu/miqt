@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qabstractspinbox.h>
 #include "gen_qabstractspinbox.h"
 

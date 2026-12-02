@@ -21,6 +21,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qstyleditemdelegate.h>
 #include "gen_qstyleditemdelegate.h"
 

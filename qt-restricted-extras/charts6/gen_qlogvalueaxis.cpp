@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qlogvalueaxis.h>
 #include "gen_qlogvalueaxis.h"
 

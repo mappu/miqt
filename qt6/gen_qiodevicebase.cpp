@@ -1,4 +1,5 @@
 #include <QIODeviceBase>
+#include <new>
 #include <qiodevicebase.h>
 #include "gen_qiodevicebase.h"
 

@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpdfpagerenderer.h>
 #include "gen_qpdfpagerenderer.h"
 

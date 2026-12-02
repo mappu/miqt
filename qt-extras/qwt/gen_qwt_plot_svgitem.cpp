@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QSvgRenderer>
+#include <new>
 #include <qwt_plot_svgitem.h>
 #include "gen_qwt_plot_svgitem.h"
 

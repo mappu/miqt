@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qscriptextensioninterface.h>
 #include "gen_qscriptextensioninterface.h"
 

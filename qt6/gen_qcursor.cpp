@@ -4,6 +4,7 @@
 #include <QPoint>
 #include <QScreen>
 #include <QVariant>
+#include <new>
 #include <qcursor.h>
 #include "gen_qcursor.h"
 

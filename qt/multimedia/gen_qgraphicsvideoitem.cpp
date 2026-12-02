@@ -29,6 +29,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qgraphicsvideoitem.h>
 #include "gen_qgraphicsvideoitem.h"
 

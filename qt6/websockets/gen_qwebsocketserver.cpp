@@ -18,6 +18,7 @@
 #include <QWebSocket>
 #include <QWebSocketCorsAuthenticator>
 #include <QWebSocketServer>
+#include <new>
 #include <qwebsocketserver.h>
 #include "gen_qwebsocketserver.h"
 

@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qbarcategoryaxis.h>
 #include "gen_qbarcategoryaxis.h"
 

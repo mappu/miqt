@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qmdisubwindow.h>
 #include "gen_qmdisubwindow.h"
 

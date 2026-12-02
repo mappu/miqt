@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qhorizontalbarseries.h>
 #include "gen_qhorizontalbarseries.h"
 

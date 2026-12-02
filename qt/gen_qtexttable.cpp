@@ -16,6 +16,7 @@
 #include <QTextTableCell>
 #include <QTextTableFormat>
 #include <QTimerEvent>
+#include <new>
 #include <qtexttable.h>
 #include "gen_qtexttable.h"
 

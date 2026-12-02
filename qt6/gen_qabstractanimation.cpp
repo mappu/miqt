@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qabstractanimation.h>
 #include "gen_qabstractanimation.h"
 

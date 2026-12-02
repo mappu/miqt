@@ -1,6 +1,7 @@
 #include <QSize>
 #include <QSurface>
 #include <QSurfaceFormat>
+#include <new>
 #include <qsurface.h>
 #include "gen_qsurface.h"
 

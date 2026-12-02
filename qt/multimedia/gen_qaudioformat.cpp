@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qaudioformat.h>
 #include "gen_qaudioformat.h"
 

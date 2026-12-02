@@ -15,6 +15,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QValidator>
+#include <new>
 #include <qvalidator.h>
 #include "gen_qvalidator.h"
 

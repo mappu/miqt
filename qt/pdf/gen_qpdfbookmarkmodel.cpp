@@ -19,6 +19,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qpdfbookmarkmodel.h>
 #include "gen_qpdfbookmarkmodel.h"
 

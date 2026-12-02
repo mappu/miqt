@@ -1,6 +1,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qscistyledtext.h>
 #include "gen_qscistyledtext.h"
 

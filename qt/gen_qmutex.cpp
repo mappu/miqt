@@ -2,6 +2,7 @@
 #include <QMutex>
 #include <QMutexLocker>
 #include <QRecursiveMutex>
+#include <new>
 #include <qmutex.h>
 #include "gen_qmutex.h"
 

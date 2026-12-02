@@ -3,6 +3,7 @@
 #include <cstring>
 #include <QVector>
 #include <QVersionNumber>
+#include <new>
 #include <qversionnumber.h>
 #include "gen_qversionnumber.h"
 

@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaudioinput.h>
 #include "gen_qaudioinput.h"
 

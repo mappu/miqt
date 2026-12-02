@@ -2,6 +2,7 @@
 #include <QUrl>
 #include <QVector>
 #include <QWebEngineClientCertificateSelection>
+#include <new>
 #include <qwebengineclientcertificateselection.h>
 #include "gen_qwebengineclientcertificateselection.h"
 

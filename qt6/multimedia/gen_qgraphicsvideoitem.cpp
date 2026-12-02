@@ -27,6 +27,7 @@
 #include <QVariant>
 #include <QVideoSink>
 #include <QWidget>
+#include <new>
 #include <qgraphicsvideoitem.h>
 #include "gen_qgraphicsvideoitem.h"
 

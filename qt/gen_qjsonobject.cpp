@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qjsonobject.h>
 #include "gen_qjsonobject.h"
 

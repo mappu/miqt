@@ -25,6 +25,7 @@
 #include <QTextInlineObject>
 #include <QTextObjectInterface>
 #include <QTimerEvent>
+#include <new>
 #include <qabstracttextdocumentlayout.h>
 #include "gen_qabstracttextdocumentlayout.h"
 

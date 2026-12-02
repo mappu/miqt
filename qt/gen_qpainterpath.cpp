@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVector>
+#include <new>
 #include <qpainterpath.h>
 #include "gen_qpainterpath.h"
 

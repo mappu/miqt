@@ -13,6 +13,7 @@
 #include <QSize>
 #include <QSizeF>
 #include <QTextItem>
+#include <new>
 #include <qwt_graphic.h>
 #include "gen_qwt_graphic.h"
 

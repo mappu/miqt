@@ -10,6 +10,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qfileselector.h>
 #include "gen_qfileselector.h"
 

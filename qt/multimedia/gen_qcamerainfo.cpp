@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcamerainfo.h>
 #include "gen_qcamerainfo.h"
 

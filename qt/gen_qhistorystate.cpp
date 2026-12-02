@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qhistorystate.h>
 #include "gen_qhistorystate.h"
 

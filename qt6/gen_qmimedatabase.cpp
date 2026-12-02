@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qmimedatabase.h>
 #include "gen_qmimedatabase.h"
 

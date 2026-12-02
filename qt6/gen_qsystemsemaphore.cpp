@@ -2,6 +2,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QSystemSemaphore>
+#include <new>
 #include <qsystemsemaphore.h>
 #include "gen_qsystemsemaphore.h"
 

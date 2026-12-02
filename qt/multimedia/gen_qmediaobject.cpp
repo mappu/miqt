@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qmediaobject.h>
 #include "gen_qmediaobject.h"
 

@@ -18,6 +18,7 @@
 #include <QWebSpellChecker>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebSpellChecker__GrammarDetail
 #include <QWebTouchModifier>
+#include <new>
 #include <qwebkitplatformplugin.h>
 #include "gen_qwebkitplatformplugin.h"
 

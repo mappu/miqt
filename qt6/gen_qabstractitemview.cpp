@@ -48,6 +48,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qabstractitemview.h>
 #include "gen_qabstractitemview.h"
 

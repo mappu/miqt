@@ -1,5 +1,6 @@
 #include <QSemaphore>
 #include <QSemaphoreReleaser>
+#include <new>
 #include <qsemaphore.h>
 #include "gen_qsemaphore.h"
 

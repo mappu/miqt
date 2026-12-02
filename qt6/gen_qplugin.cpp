@@ -1,5 +1,6 @@
 #include <QJsonObject>
 #include <QStaticPlugin>
+#include <new>
 #include <qplugin.h>
 #include "gen_qplugin.h"
 

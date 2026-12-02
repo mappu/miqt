@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaudioprobe.h>
 #include "gen_qaudioprobe.h"
 

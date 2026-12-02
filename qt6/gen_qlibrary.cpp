@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qlibrary.h>
 #include "gen_qlibrary.h"
 

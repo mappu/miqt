@@ -20,6 +20,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qidentityproxymodel.h>
 #include "gen_qidentityproxymodel.h"
 

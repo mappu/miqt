@@ -2,6 +2,7 @@
 #include <QVariant>
 #include <QVector3D>
 #include <QVector4D>
+#include <new>
 #include <qquaternion.h>
 #include "gen_qquaternion.h"
 

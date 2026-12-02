@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qscrollarea.h>
 #include "gen_qscrollarea.h"
 

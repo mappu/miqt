@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineHttpRequest>
+#include <new>
 #include <qwebenginehttprequest.h>
 #include "gen_qwebenginehttprequest.h"
 

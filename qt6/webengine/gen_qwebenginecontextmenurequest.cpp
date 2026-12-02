@@ -8,6 +8,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineContextMenuRequest>
+#include <new>
 #include <qwebenginecontextmenurequest.h>
 #include "gen_qwebenginecontextmenurequest.h"
 

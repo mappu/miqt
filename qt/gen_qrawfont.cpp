@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTransform>
 #include <QVector>
+#include <new>
 #include <qrawfont.h>
 #include "gen_qrawfont.h"
 

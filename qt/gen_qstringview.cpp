@@ -5,6 +5,7 @@
 #include <cstring>
 #include <QStringView>
 #include <QVector>
+#include <new>
 #include <qstringview.h>
 #include "gen_qstringview.h"
 

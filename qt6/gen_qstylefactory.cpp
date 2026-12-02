@@ -4,6 +4,7 @@
 #include <cstring>
 #include <QStyle>
 #include <QStyleFactory>
+#include <new>
 #include <qstylefactory.h>
 #include "gen_qstylefactory.h"
 

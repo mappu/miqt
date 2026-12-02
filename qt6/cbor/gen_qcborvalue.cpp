@@ -17,6 +17,7 @@
 #include <QUrl>
 #include <QUuid>
 #include <QVariant>
+#include <new>
 #include <qcborvalue.h>
 #include "gen_qcborvalue.h"
 

@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QIODevice>
 #include <QSslKey>
+#include <new>
 #include <qsslkey.h>
 #include "gen_qsslkey.h"
 

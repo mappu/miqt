@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qsqlerror.h>
 #include "gen_qsqlerror.h"
 

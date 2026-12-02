@@ -33,6 +33,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_abstract_slider.h>
 #include "gen_qwt_abstract_slider.h"
 

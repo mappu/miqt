@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerlua.h>
 #include "gen_qscilexerlua.h"
 

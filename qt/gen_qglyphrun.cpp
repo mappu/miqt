@@ -3,6 +3,7 @@
 #include <QRawFont>
 #include <QRectF>
 #include <QVector>
+#include <new>
 #include <qglyphrun.h>
 #include "gen_qglyphrun.h"
 

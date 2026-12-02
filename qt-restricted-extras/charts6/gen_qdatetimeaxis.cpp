@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qdatetimeaxis.h>
 #include "gen_qdatetimeaxis.h"
 

@@ -15,6 +15,7 @@
 #include <QTextListFormat>
 #include <QTextTable>
 #include <QTextTableFormat>
+#include <new>
 #include <qtextcursor.h>
 #include "gen_qtextcursor.h"
 

@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QUrl>
 #include <QWebEngineUrlRequestInfo>
+#include <new>
 #include <qwebengineurlrequestinfo.h>
 #include "gen_qwebengineurlrequestinfo.h"
 

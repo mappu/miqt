@@ -2,6 +2,7 @@
 #include <QFont>
 #include <QPalette>
 #include <QSizeF>
+#include <new>
 #include <qwt_plot_scaleitem.h>
 #include "gen_qwt_plot_scaleitem.h"
 

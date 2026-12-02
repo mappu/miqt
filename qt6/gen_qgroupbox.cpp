@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qgroupbox.h>
 #include "gen_qgroupbox.h"
 

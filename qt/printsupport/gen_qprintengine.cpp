@@ -1,5 +1,6 @@
 #include <QPrintEngine>
 #include <QVariant>
+#include <new>
 #include <qprintengine.h>
 #include "gen_qprintengine.h"
 

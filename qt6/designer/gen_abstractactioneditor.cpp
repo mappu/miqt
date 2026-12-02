@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <abstractactioneditor.h>
 #include "gen_abstractactioneditor.h"
 

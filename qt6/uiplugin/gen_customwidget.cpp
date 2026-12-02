@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWidget>
+#include <new>
 #include <customwidget.h>
 #include "gen_customwidget.h"
 

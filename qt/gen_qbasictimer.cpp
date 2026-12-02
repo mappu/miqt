@@ -1,5 +1,6 @@
 #include <QBasicTimer>
 #include <QObject>
+#include <new>
 #include <qbasictimer.h>
 #include "gen_qbasictimer.h"
 

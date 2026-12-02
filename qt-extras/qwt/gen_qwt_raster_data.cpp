@@ -1,5 +1,6 @@
 #include <QRectF>
 #include <QSize>
+#include <new>
 #include <qwt_raster_data.h>
 #include "gen_qwt_raster_data.h"
 

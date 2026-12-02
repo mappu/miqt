@@ -4,6 +4,7 @@
 #include <cstring>
 #include <QWebEngineScript>
 #include <QWebEngineScriptCollection>
+#include <new>
 #include <qwebenginescriptcollection.h>
 #include "gen_qwebenginescriptcollection.h"
 

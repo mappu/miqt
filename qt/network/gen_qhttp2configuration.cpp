@@ -1,4 +1,5 @@
 #include <QHttp2Configuration>
+#include <new>
 #include <qhttp2configuration.h>
 #include "gen_qhttp2configuration.h"
 

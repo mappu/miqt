@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qprinterinfo.h>
 #include "gen_qprinterinfo.h"
 

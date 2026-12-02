@@ -16,6 +16,7 @@
 #include <QUrl>
 #include <QVariant>
 #include <QVideoEncoderSettings>
+#include <new>
 #include <qmediarecorder.h>
 #include "gen_qmediarecorder.h"
 

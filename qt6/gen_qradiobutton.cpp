@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qradiobutton.h>
 #include "gen_qradiobutton.h"
 

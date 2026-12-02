@@ -5,6 +5,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QUrlQuery>
+#include <new>
 #include <qurl.h>
 #include "gen_qurl.h"
 

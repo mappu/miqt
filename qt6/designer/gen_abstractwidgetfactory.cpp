@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <abstractwidgetfactory.h>
 #include "gen_abstractwidgetfactory.h"
 

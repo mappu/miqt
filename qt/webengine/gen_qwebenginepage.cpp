@@ -34,6 +34,7 @@
 #include <QWebEngineSettings>
 #include <QWebEngineUrlRequestInterceptor>
 #include <QWidget>
+#include <new>
 #include <qwebenginepage.h>
 #include "gen_qwebenginepage.h"
 

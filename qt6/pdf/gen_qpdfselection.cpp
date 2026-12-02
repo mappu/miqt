@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qpdfselection.h>
 #include "gen_qpdfselection.h"
 

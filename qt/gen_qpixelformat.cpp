@@ -1,4 +1,5 @@
 #include <QPixelFormat>
+#include <new>
 #include <qpixelformat.h>
 #include "gen_qpixelformat.h"
 

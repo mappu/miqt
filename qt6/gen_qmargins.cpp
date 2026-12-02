@@ -1,5 +1,6 @@
 #include <QMargins>
 #include <QMarginsF>
+#include <new>
 #include <qmargins.h>
 #include "gen_qmargins.h"
 

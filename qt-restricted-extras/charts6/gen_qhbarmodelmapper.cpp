@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qhbarmodelmapper.h>
 #include "gen_qhbarmodelmapper.h"
 

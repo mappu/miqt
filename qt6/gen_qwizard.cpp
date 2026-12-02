@@ -40,6 +40,7 @@
 #include <QWidget>
 #include <QWizard>
 #include <QWizardPage>
+#include <new>
 #include <qwizard.h>
 #include "gen_qwizard.h"
 

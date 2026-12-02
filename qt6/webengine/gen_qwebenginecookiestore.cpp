@@ -8,6 +8,7 @@
 #include <QUrl>
 #include <QWebEngineCookieStore>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebEngineCookieStore__FilterRequest
+#include <new>
 #include <qwebenginecookiestore.h>
 #include "gen_qwebenginecookiestore.h"
 

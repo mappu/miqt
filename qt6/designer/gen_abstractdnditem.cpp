@@ -1,6 +1,7 @@
 #include <QDesignerDnDItemInterface>
 #include <QPoint>
 #include <QWidget>
+#include <new>
 #include <abstractdnditem.h>
 #include "gen_abstractdnditem.h"
 

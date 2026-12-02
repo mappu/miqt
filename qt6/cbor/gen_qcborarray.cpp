@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qcborarray.h>
 #include "gen_qcborarray.h"
 

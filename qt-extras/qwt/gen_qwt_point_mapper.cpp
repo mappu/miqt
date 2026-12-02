@@ -1,4 +1,5 @@
 #include <QRectF>
+#include <new>
 #include <qwt_point_mapper.h>
 #include "gen_qwt_point_mapper.h"
 

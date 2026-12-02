@@ -36,6 +36,7 @@
 #include <QVariant>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QVariant__Handler
 #include <QVariantComparisonHelper>
+#include <new>
 #include <qvariant.h>
 #include "gen_qvariant.h"
 

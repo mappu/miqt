@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qlcdnumber.h>
 #include "gen_qlcdnumber.h"
 

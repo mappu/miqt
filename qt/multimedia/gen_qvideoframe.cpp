@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QVideoFrame>
+#include <new>
 #include <qvideoframe.h>
 #include "gen_qvideoframe.h"
 

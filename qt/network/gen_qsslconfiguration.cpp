@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qsslconfiguration.h>
 #include "gen_qsslconfiguration.h"
 

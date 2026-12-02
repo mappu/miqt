@@ -45,6 +45,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qdatetimeedit.h>
 #include "gen_qdatetimeedit.h"
 

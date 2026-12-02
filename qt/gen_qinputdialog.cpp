@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qinputdialog.h>
 #include "gen_qinputdialog.h"
 

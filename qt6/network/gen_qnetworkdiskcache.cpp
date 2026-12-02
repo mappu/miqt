@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qnetworkdiskcache.h>
 #include "gen_qnetworkdiskcache.h"
 

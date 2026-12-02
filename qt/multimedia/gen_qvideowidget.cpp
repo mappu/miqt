@@ -37,6 +37,7 @@
 #include <QVideoWidget>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qvideowidget.h>
 #include "gen_qvideowidget.h"
 

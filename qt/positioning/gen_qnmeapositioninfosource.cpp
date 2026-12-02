@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qnmeapositioninfosource.h>
 #include "gen_qnmeapositioninfosource.h"
 

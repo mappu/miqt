@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qwt_plot_spectrogram.h>
 #include "gen_qwt_plot_spectrogram.h"
 

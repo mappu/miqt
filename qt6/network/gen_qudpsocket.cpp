@@ -16,6 +16,7 @@
 #include <QTimerEvent>
 #include <QUdpSocket>
 #include <QVariant>
+#include <new>
 #include <qudpsocket.h>
 #include "gen_qudpsocket.h"
 

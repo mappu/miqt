@@ -16,6 +16,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qnetworkreply.h>
 #include "gen_qnetworkreply.h"
 

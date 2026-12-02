@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qfinalstate.h>
 #include "gen_qfinalstate.h"
 

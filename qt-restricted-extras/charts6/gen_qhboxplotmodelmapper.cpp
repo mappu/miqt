@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qhboxplotmodelmapper.h>
 #include "gen_qhboxplotmodelmapper.h"
 

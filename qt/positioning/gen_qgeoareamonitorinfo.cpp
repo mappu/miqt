@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qgeoareamonitorinfo.h>
 #include "gen_qgeoareamonitorinfo.h"
 

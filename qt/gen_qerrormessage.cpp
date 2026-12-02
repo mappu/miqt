@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qerrormessage.h>
 #include "gen_qerrormessage.h"
 

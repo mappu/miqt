@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcameraexposure.h>
 #include "gen_qcameraexposure.h"
 

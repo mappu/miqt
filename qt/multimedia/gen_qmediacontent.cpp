@@ -4,6 +4,7 @@
 #include <QMediaResource>
 #include <QNetworkRequest>
 #include <QUrl>
+#include <new>
 #include <qmediacontent.h>
 #include "gen_qmediacontent.h"
 

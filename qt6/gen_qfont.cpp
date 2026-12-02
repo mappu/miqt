@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qfont.h>
 #include "gen_qfont.h"
 

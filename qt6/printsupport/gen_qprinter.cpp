@@ -15,6 +15,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qprinter.h>
 #include "gen_qprinter.h"
 

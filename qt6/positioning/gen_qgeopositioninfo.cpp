@@ -1,6 +1,7 @@
 #include <QDateTime>
 #include <QGeoCoordinate>
 #include <QGeoPositionInfo>
+#include <new>
 #include <qgeopositioninfo.h>
 #include "gen_qgeopositioninfo.h"
 

@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qdesktopservices.h>
 #include "gen_qdesktopservices.h"
 

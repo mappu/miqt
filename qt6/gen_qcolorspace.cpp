@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qcolorspace.h>
 #include "gen_qcolorspace.h"
 

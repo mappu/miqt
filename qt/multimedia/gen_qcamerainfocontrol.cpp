@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcamerainfocontrol.h>
 #include "gen_qcamerainfocontrol.h"
 

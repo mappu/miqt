@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVersionNumber>
+#include <new>
 #include <qoperatingsystemversion.h>
 #include "gen_qoperatingsystemversion.h"
 

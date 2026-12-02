@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerruby.h>
 #include "gen_qscilexerruby.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsharedmemory.h>
 #include "gen_qsharedmemory.h"
 #if ! defined(Q_OS_ANDROID)

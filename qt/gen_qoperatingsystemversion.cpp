@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qoperatingsystemversion.h>
 #include "gen_qoperatingsystemversion.h"
 

@@ -41,6 +41,7 @@
 #include <QWebEngineView>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwebengineview.h>
 #include "gen_qwebengineview.h"
 

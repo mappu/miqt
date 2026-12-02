@@ -1,5 +1,6 @@
 #include <QDesignerContainerExtension>
 #include <QWidget>
+#include <new>
 #include <container.h>
 #include "gen_container.h"
 

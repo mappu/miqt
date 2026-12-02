@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qmetadatareadercontrol.h>
 #include "gen_qmetadatareadercontrol.h"
 

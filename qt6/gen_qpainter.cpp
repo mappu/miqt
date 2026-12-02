@@ -28,6 +28,7 @@
 #include <QTextItem>
 #include <QTextOption>
 #include <QTransform>
+#include <new>
 #include <qpainter.h>
 #include "gen_qpainter.h"
 

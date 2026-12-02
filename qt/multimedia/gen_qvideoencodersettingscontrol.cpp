@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QVideoEncoderSettings>
 #include <QVideoEncoderSettingsControl>
+#include <new>
 #include <qvideoencodersettingscontrol.h>
 #include "gen_qvideoencodersettingscontrol.h"
 

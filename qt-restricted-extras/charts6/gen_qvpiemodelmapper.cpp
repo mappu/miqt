@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVPieModelMapper>
+#include <new>
 #include <qvpiemodelmapper.h>
 #include "gen_qvpiemodelmapper.h"
 

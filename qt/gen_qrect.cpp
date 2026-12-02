@@ -6,6 +6,7 @@
 #include <QRectF>
 #include <QSize>
 #include <QSizeF>
+#include <new>
 #include <qrect.h>
 #include "gen_qrect.h"
 

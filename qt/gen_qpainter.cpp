@@ -29,6 +29,7 @@
 #include <QTextOption>
 #include <QTransform>
 #include <QVector>
+#include <new>
 #include <qpainter.h>
 #include "gen_qpainter.h"
 

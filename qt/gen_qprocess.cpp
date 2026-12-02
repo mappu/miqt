@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qprocess.h>
 #include "gen_qprocess.h"
 

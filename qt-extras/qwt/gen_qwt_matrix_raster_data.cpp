@@ -1,6 +1,7 @@
 #include <QRectF>
 #include <QSize>
 #include <QVector>
+#include <new>
 #include <qwt_matrix_raster_data.h>
 #include "gen_qwt_matrix_raster_data.h"
 

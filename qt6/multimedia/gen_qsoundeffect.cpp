@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qsoundeffect.h>
 #include "gen_qsoundeffect.h"
 

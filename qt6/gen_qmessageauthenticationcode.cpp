@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QIODevice>
 #include <QMessageAuthenticationCode>
+#include <new>
 #include <qmessageauthenticationcode.h>
 #include "gen_qmessageauthenticationcode.h"
 

@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qkeyeventtransition.h>
 #include "gen_qkeyeventtransition.h"
 

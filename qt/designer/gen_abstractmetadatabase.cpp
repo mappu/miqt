@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <abstractmetadatabase.h>
 #include "gen_abstractmetadatabase.h"
 

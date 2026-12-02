@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <abstractformbuilder.h>
 #include "gen_abstractformbuilder.h"
 

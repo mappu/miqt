@@ -24,6 +24,7 @@
 #include <QWebHitTestResult>
 #include <QWebPage>
 #include <QWebSecurityOrigin>
+#include <new>
 #include <qwebframe.h>
 #include "gen_qwebframe.h"
 

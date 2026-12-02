@@ -38,6 +38,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qpolarchart.h>
 #include "gen_qpolarchart.h"
 

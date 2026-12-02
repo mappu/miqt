@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QHostAddress>
 #include <QNetworkDatagram>
+#include <new>
 #include <qnetworkdatagram.h>
 #include "gen_qnetworkdatagram.h"
 

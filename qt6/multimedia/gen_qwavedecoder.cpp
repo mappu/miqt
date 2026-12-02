@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWaveDecoder>
+#include <new>
 #include <qwavedecoder.h>
 #include "gen_qwavedecoder.h"
 

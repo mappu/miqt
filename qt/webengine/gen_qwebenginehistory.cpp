@@ -6,6 +6,7 @@
 #include <QUrl>
 #include <QWebEngineHistory>
 #include <QWebEngineHistoryItem>
+#include <new>
 #include <qwebenginehistory.h>
 #include "gen_qwebenginehistory.h"
 

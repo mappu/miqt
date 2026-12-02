@@ -14,6 +14,7 @@
 #include <QThread>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qobject.h>
 #include "gen_qobject.h"
 

@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qsqlquery.h>
 #include "gen_qsqlquery.h"
 

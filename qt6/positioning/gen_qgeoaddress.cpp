@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qgeoaddress.h>
 #include "gen_qgeoaddress.h"
 

@@ -10,6 +10,7 @@
 #include <cstring>
 #include <QThread>
 #include <QTimerEvent>
+#include <new>
 #include <qthread.h>
 #include "gen_qthread.h"
 

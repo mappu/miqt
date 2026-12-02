@@ -2,6 +2,7 @@
 #include <QByteArrayMatcher>
 #include <QByteArrayView>
 #include <QStaticByteArrayMatcherBase>
+#include <new>
 #include <qbytearraymatcher.h>
 #include "gen_qbytearraymatcher.h"
 

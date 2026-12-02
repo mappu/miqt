@@ -44,6 +44,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtextbrowser.h>
 #include "gen_qtextbrowser.h"
 

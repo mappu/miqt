@@ -1,5 +1,6 @@
 #include <QCameraViewfinderSettings>
 #include <QSize>
+#include <new>
 #include <qcameraviewfindersettings.h>
 #include "gen_qcameraviewfindersettings.h"
 

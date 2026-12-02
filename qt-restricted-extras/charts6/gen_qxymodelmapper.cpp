@@ -7,6 +7,7 @@
 #include <cstring>
 #include <QXYModelMapper>
 #include <QXYSeries>
+#include <new>
 #include <qxymodelmapper.h>
 #include "gen_qxymodelmapper.h"
 

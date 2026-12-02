@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfileiconprovider.h>
 #include "gen_qfileiconprovider.h"
 

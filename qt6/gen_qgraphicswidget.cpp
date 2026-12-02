@@ -41,6 +41,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qgraphicswidget.h>
 #include "gen_qgraphicswidget.h"
 

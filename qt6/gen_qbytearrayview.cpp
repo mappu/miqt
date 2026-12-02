@@ -1,5 +1,6 @@
 #include <QByteArray>
 #include <QByteArrayView>
+#include <new>
 #include <qbytearrayview.h>
 #include "gen_qbytearrayview.h"
 

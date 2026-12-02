@@ -19,6 +19,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qabstractproxymodel.h>
 #include "gen_qabstractproxymodel.h"
 

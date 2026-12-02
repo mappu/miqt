@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qnetworkinterface.h>
 #include "gen_qnetworkinterface.h"
 

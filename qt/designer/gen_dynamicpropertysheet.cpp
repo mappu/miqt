@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <dynamicpropertysheet.h>
 #include "gen_dynamicpropertysheet.h"
 

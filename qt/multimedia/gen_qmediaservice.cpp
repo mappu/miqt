@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediaservice.h>
 #include "gen_qmediaservice.h"
 

@@ -42,6 +42,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qgl.h>
 #include "gen_qgl.h"
 

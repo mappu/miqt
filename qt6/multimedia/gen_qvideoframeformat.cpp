@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVideoFrameFormat>
+#include <new>
 #include <qvideoframeformat.h>
 #include "gen_qvideoframeformat.h"
 

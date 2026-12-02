@@ -2,6 +2,7 @@
 #include <QGesture>
 #include <QGestureRecognizer>
 #include <QObject>
+#include <new>
 #include <qgesturerecognizer.h>
 #include "gen_qgesturerecognizer.h"
 

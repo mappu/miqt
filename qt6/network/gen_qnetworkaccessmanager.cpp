@@ -23,6 +23,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qnetworkaccessmanager.h>
 #include "gen_qnetworkaccessmanager.h"
 

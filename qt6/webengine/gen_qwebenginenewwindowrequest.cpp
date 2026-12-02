@@ -8,6 +8,7 @@
 #include <QUrl>
 #include <QWebEngineNewWindowRequest>
 #include <QWebEnginePage>
+#include <new>
 #include <qwebenginenewwindowrequest.h>
 #include "gen_qwebenginenewwindowrequest.h"
 

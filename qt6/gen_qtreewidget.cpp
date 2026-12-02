@@ -55,6 +55,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtreewidget.h>
 #include "gen_qtreewidget.h"
 

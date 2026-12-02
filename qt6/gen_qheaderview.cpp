@@ -49,6 +49,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qheaderview.h>
 #include "gen_qheaderview.h"
 

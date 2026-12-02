@@ -24,6 +24,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <abstractformeditor.h>
 #include "gen_abstractformeditor.h"
 

@@ -17,6 +17,7 @@
 #include <QStyleOptionViewItem>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qabstractitemdelegate.h>
 #include "gen_qabstractitemdelegate.h"
 

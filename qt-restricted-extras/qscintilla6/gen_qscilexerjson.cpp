@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerjson.h>
 #include "gen_qscilexerjson.h"
 

@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qabstractbarseries.h>
 #include "gen_qabstractbarseries.h"
 

@@ -6,6 +6,7 @@
 #include <QObject>
 #include <QPair>
 #include <QTextCursor>
+#include <new>
 #include <qaccessible_base.h>
 #include "gen_qaccessible_base.h"
 

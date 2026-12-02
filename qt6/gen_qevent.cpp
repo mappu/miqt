@@ -62,6 +62,7 @@
 #include <QWhatsThisClickedEvent>
 #include <QWheelEvent>
 #include <QWindowStateChangeEvent>
+#include <new>
 #include <qevent.h>
 #include "gen_qevent.h"
 

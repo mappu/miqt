@@ -1,4 +1,5 @@
 #include <QGeoSatelliteInfo>
+#include <new>
 #include <qgeosatelliteinfo.h>
 #include "gen_qgeosatelliteinfo.h"
 

@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaccessibleplugin.h>
 #include "gen_qaccessibleplugin.h"
 

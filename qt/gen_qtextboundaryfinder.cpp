@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTextBoundaryFinder>
+#include <new>
 #include <qtextboundaryfinder.h>
 #include "gen_qtextboundaryfinder.h"
 

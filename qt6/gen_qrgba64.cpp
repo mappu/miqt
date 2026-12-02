@@ -1,4 +1,5 @@
 #include <QRgba64>
+#include <new>
 #include <qrgba64.h>
 #include "gen_qrgba64.h"
 

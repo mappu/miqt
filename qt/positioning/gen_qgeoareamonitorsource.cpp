@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qgeoareamonitorsource.h>
 #include "gen_qgeoareamonitorsource.h"
 

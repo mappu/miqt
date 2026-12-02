@@ -1,4 +1,5 @@
 #include <QScopedPointerPodDeleter>
+#include <new>
 #include <qscopedpointer.h>
 #include "gen_qscopedpointer.h"
 

@@ -27,6 +27,7 @@
 #include <QTextObject>
 #include <QTimerEvent>
 #include <QVector>
+#include <new>
 #include <qtextobject.h>
 #include "gen_qtextobject.h"
 

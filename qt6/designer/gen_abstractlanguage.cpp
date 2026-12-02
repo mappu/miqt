@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWidget>
+#include <new>
 #include <abstractlanguage.h>
 #include "gen_abstractlanguage.h"
 

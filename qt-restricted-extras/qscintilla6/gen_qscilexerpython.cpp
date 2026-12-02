@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerpython.h>
 #include "gen_qscilexerpython.h"
 

@@ -4,6 +4,7 @@
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTextDocumentFragment>
+#include <new>
 #include <qtextdocumentfragment.h>
 #include "gen_qtextdocumentfragment.h"
 

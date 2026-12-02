@@ -10,6 +10,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qambientsound.h>
 #include "gen_qambientsound.h"
 

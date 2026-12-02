@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qcandlestickmodelmapper.h>
 #include "gen_qcandlestickmodelmapper.h"
 

@@ -11,6 +11,7 @@
 #include <QVideoFilterRunnable>
 #include <QVideoFrame>
 #include <QVideoSurfaceFormat>
+#include <new>
 #include <qabstractvideofilter.h>
 #include "gen_qabstractvideofilter.h"
 

@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qsslcertificateextension.h>
 #include "gen_qsslcertificateextension.h"
 

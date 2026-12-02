@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qgeopath.h>
 #include "gen_qgeopath.h"
 

@@ -17,6 +17,7 @@
 #include <QTapGesture>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qgesture.h>
 #include "gen_qgesture.h"
 

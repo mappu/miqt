@@ -1,5 +1,6 @@
 #include <QScrollerProperties>
 #include <QVariant>
+#include <new>
 #include <qscrollerproperties.h>
 #include "gen_qscrollerproperties.h"
 

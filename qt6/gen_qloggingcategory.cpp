@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qloggingcategory.h>
 #include "gen_qloggingcategory.h"
 

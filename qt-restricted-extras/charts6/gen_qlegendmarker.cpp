@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qlegendmarker.h>
 #include "gen_qlegendmarker.h"
 

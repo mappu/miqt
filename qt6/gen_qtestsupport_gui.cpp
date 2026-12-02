@@ -2,6 +2,7 @@
 #include <QPoint>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QTest__QTouchEventSequence
 #include <QWindow>
+#include <new>
 #include <qtestsupport_gui.h>
 #include "gen_qtestsupport_gui.h"
 

@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcommandlineparser.h>
 #include "gen_qcommandlineparser.h"
 

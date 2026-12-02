@@ -8,6 +8,7 @@
 #include <QTimeZone>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QTimeZone__OffsetData
 #include <QVector>
+#include <new>
 #include <qtimezone.h>
 #include "gen_qtimezone.h"
 

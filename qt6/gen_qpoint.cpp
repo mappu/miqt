@@ -1,5 +1,6 @@
 #include <QPoint>
 #include <QPointF>
+#include <new>
 #include <qpoint.h>
 #include "gen_qpoint.h"
 

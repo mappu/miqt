@@ -60,6 +60,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qplaintextedit.h>
 #include "gen_qplaintextedit.h"
 

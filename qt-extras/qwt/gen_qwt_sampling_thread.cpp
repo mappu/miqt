@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QThread>
+#include <new>
 #include <qwt_sampling_thread.h>
 #include "gen_qwt_sampling_thread.h"
 

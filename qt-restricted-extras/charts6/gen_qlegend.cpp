@@ -21,6 +21,7 @@
 #include <cstring>
 #include <QStyleOptionGraphicsItem>
 #include <QWidget>
+#include <new>
 #include <qlegend.h>
 #include "gen_qlegend.h"
 

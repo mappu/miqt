@@ -18,6 +18,7 @@
 #include <QWebEngineSettings>
 #include <QWebEngineUrlRequestInterceptor>
 #include <QWebEngineUrlSchemeHandler>
+#include <new>
 #include <qwebengineprofile.h>
 #include "gen_qwebengineprofile.h"
 

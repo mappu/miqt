@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qsslconfiguration.h>
 #include "gen_qsslconfiguration.h"
 

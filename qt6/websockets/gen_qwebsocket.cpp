@@ -20,6 +20,7 @@
 #include <QUrl>
 #include <QWebSocket>
 #include <QWebSocketHandshakeOptions>
+#include <new>
 #include <qwebsocket.h>
 #include "gen_qwebsocket.h"
 

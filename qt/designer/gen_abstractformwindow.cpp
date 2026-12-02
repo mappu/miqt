@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QUndoStack>
 #include <QWidget>
+#include <new>
 #include <abstractformwindow.h>
 #include "gen_abstractformwindow.h"
 

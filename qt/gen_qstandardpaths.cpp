@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qstandardpaths.h>
 #include "gen_qstandardpaths.h"
 

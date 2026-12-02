@@ -12,6 +12,7 @@
 #include <QTimerEvent>
 #include <QUrl>
 #include <QVector3D>
+#include <new>
 #include <qspatialsound.h>
 #include "gen_qspatialsound.h"
 

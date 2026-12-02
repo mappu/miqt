@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qhpiemodelmapper.h>
 #include "gen_qhpiemodelmapper.h"
 

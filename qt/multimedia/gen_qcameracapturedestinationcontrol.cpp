@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcameracapturedestinationcontrol.h>
 #include "gen_qcameracapturedestinationcontrol.h"
 

@@ -43,6 +43,7 @@
 #include <QTransform>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qgraphicsscene.h>
 #include "gen_qgraphicsscene.h"
 

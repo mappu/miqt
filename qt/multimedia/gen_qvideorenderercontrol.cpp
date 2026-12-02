@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVideoRendererControl>
+#include <new>
 #include <qvideorenderercontrol.h>
 #include "gen_qvideorenderercontrol.h"
 

@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpointingdevice.h>
 #include "gen_qpointingdevice.h"
 

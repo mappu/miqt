@@ -1,4 +1,5 @@
 #include <QJSNumberCoercion>
+#include <new>
 #include <qjsnumbercoercion.h>
 #include "gen_qjsnumbercoercion.h"
 

@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qnetworkconfigmanager.h>
 #include "gen_qnetworkconfigmanager.h"
 

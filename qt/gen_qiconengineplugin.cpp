@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qiconengineplugin.h>
 #include "gen_qiconengineplugin.h"
 

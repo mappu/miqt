@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediaplayercontrol.h>
 #include "gen_qmediaplayercontrol.h"
 

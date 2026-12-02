@@ -3,6 +3,7 @@
 #include <QPen>
 #include <QRectF>
 #include <QSizeF>
+#include <new>
 #include <qwt_plot_zoneitem.h>
 #include "gen_qwt_plot_zoneitem.h"
 

@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVideoFrame>
+#include <new>
 #include <qimagecapture.h>
 #include "gen_qimagecapture.h"
 

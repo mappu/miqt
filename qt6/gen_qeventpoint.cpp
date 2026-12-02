@@ -4,6 +4,7 @@
 #include <QPointingDeviceUniqueId>
 #include <QSizeF>
 #include <QVector2D>
+#include <new>
 #include <qeventpoint.h>
 #include "gen_qeventpoint.h"
 

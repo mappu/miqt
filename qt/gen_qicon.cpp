@@ -10,6 +10,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QWindow>
+#include <new>
 #include <qicon.h>
 #include "gen_qicon.h"
 

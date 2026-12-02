@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qsslcipher.h>
 #include "gen_qsslcipher.h"
 

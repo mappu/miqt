@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qsignalmapper.h>
 #include "gen_qsignalmapper.h"
 

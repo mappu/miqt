@@ -14,6 +14,7 @@
 #include <QVector>
 #include <QWidget>
 #include <QWindow>
+#include <new>
 #include <qaccessiblewidget.h>
 #include "gen_qaccessiblewidget.h"
 

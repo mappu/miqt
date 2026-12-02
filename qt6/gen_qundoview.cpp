@@ -53,6 +53,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qundoview.h>
 #include "gen_qundoview.h"
 

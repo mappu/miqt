@@ -1,6 +1,7 @@
 #include <QList>
 #include <QMediaTimeRange>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QMediaTimeRange__Interval
+#include <new>
 #include <qmediatimerange.h>
 #include "gen_qmediatimerange.h"
 

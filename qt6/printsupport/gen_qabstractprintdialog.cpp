@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qabstractprintdialog.h>
 #include "gen_qabstractprintdialog.h"
 

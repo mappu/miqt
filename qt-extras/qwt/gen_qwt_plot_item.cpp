@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qwt_plot_item.h>
 #include "gen_qwt_plot_item.h"
 

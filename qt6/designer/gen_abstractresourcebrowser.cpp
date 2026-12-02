@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <abstractresourcebrowser.h>
 #include "gen_abstractresourcebrowser.h"
 

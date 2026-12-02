@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qjsprimitivevalue.h>
 #include "gen_qjsprimitivevalue.h"
 

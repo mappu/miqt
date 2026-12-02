@@ -20,6 +20,7 @@
 #include <QTimerEvent>
 #include <QVector>
 #include <QVideoWidget>
+#include <new>
 #include <qmediaplayer.h>
 #include "gen_qmediaplayer.h"
 

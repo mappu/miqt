@@ -51,6 +51,7 @@
 #include <QTransform>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qgraphicsitem.h>
 #include "gen_qgraphicsitem.h"
 

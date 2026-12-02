@@ -11,6 +11,7 @@
 #include <QStyleOptionComplex>
 #include <QStylePainter>
 #include <QWidget>
+#include <new>
 #include <qstylepainter.h>
 #include "gen_qstylepainter.h"
 

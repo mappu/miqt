@@ -1,5 +1,6 @@
 #include <QBitArray>
 #include <QRect>
+#include <new>
 #include <qwt_pixel_matrix.h>
 #include "gen_qwt_pixel_matrix.h"
 

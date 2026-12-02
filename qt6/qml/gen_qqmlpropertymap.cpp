@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qqmlpropertymap.h>
 #include "gen_qqmlpropertymap.h"
 

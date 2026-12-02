@@ -21,6 +21,7 @@
 #include <QTimerEvent>
 #include <QTransposeProxyModel>
 #include <QVariant>
+#include <new>
 #include <qtransposeproxymodel.h>
 #include "gen_qtransposeproxymodel.h"
 

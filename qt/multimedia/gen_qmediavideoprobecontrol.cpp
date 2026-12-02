@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVideoFrame>
+#include <new>
 #include <qmediavideoprobecontrol.h>
 #include "gen_qmediavideoprobecontrol.h"
 

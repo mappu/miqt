@@ -1,5 +1,6 @@
 #include <QQmlProperty>
 #include <QQmlPropertyValueSource>
+#include <new>
 #include <qqmlpropertyvaluesource.h>
 #include "gen_qqmlpropertyvaluesource.h"
 

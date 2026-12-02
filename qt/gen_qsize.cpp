@@ -2,6 +2,7 @@
 #include <QMarginsF>
 #include <QSize>
 #include <QSizeF>
+#include <new>
 #include <qsize.h>
 #include "gen_qsize.h"
 

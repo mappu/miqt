@@ -7,6 +7,7 @@
 #include <QUrl>
 #include <QWebEngineDownloadRequest>
 #include <QWebEnginePage>
+#include <new>
 #include <qwebenginedownloadrequest.h>
 #include "gen_qwebenginedownloadrequest.h"
 

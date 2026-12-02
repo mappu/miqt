@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qqmlfileselector.h>
 #include "gen_qqmlfileselector.h"
 

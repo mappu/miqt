@@ -21,6 +21,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qdirmodel.h>
 #include "gen_qdirmodel.h"
 

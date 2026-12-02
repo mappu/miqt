@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <abstractsettings.h>
 #include "gen_abstractsettings.h"
 

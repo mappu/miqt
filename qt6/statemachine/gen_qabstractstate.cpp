@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qabstractstate.h>
 #include "gen_qabstractstate.h"
 

@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVBarModelMapper>
+#include <new>
 #include <qvbarmodelmapper.h>
 #include "gen_qvbarmodelmapper.h"
 

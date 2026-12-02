@@ -16,6 +16,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qstatemachine.h>
 #include "gen_qstatemachine.h"
 

@@ -15,6 +15,7 @@
 #include <QTimerEvent>
 #include <QUiLoader>
 #include <QWidget>
+#include <new>
 #include <quiloader.h>
 #include "gen_quiloader.h"
 

@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerperl.h>
 #include "gen_qscilexerperl.h"
 

@@ -21,6 +21,7 @@
 #include <QStyleHints>
 #include <QTimerEvent>
 #include <QWindow>
+#include <new>
 #include <qguiapplication.h>
 #include "gen_qguiapplication.h"
 

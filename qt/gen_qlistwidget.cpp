@@ -55,6 +55,7 @@
 #include <QVector>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qlistwidget.h>
 #include "gen_qlistwidget.h"
 

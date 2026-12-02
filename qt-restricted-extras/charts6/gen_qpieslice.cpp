@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpieslice.h>
 #include "gen_qpieslice.h"
 

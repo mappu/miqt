@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qnetworksession.h>
 #include "gen_qnetworksession.h"
 

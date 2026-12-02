@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qmetadatawritercontrol.h>
 #include "gen_qmetadatawritercontrol.h"
 

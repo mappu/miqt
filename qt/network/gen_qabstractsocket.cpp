@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qabstractsocket.h>
 #include "gen_qabstractsocket.h"
 

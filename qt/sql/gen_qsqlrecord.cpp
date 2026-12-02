@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qsqlrecord.h>
 #include "gen_qsqlrecord.h"
 

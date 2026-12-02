@@ -8,6 +8,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineUrlRequestJob>
+#include <new>
 #include <qwebengineurlrequestjob.h>
 #include "gen_qwebengineurlrequestjob.h"
 

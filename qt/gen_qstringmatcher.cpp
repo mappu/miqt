@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QStringMatcher>
+#include <new>
 #include <qstringmatcher.h>
 #include "gen_qstringmatcher.h"
 

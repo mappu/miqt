@@ -37,6 +37,7 @@
 #include <QVideoWidget>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcameraviewfinder.h>
 #include "gen_qcameraviewfinder.h"
 

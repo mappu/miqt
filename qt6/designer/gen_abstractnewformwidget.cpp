@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWidget>
+#include <new>
 #include <abstractnewformwidget.h>
 #include "gen_abstractnewformwidget.h"
 

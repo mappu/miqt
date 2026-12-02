@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineNavigationRequest>
+#include <new>
 #include <qwebenginenavigationrequest.h>
 #include "gen_qwebenginenavigationrequest.h"
 

@@ -32,6 +32,7 @@
 #include <QVariant>
 #include <QVector>
 #include <QWindow>
+#include <new>
 #include <qaccessible.h>
 #include "gen_qaccessible.h"
 

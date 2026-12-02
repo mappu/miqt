@@ -40,6 +40,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qmainwindow.h>
 #include "gen_qmainwindow.h"
 

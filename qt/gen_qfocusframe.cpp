@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qfocusframe.h>
 #include "gen_qfocusframe.h"
 

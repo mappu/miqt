@@ -34,6 +34,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qsizegrip.h>
 #include "gen_qsizegrip.h"
 

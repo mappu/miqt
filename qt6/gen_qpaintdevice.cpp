@@ -2,6 +2,7 @@
 #include <QPaintEngine>
 #include <QPainter>
 #include <QPoint>
+#include <new>
 #include <qpaintdevice.h>
 #include "gen_qpaintdevice.h"
 

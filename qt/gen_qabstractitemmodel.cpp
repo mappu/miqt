@@ -21,6 +21,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qabstractitemmodel.h>
 #include "gen_qabstractitemmodel.h"
 

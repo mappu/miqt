@@ -33,6 +33,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_counter.h>
 #include "gen_qwt_counter.h"
 

@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcborcommon.h>
 #include "gen_qcborcommon.h"
 

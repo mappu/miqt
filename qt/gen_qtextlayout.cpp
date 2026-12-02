@@ -18,6 +18,7 @@
 #include <QTextLine>
 #include <QTextOption>
 #include <QVector>
+#include <new>
 #include <qtextlayout.h>
 #include "gen_qtextlayout.h"
 

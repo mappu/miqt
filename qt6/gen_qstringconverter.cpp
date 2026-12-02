@@ -3,6 +3,7 @@
 #include <QStringConverter>
 #include <QStringDecoder>
 #include <QStringEncoder>
+#include <new>
 #include <qstringconverter.h>
 #include "gen_qstringconverter.h"
 

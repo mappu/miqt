@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qscriptvalue.h>
 #include "gen_qscriptvalue.h"
 

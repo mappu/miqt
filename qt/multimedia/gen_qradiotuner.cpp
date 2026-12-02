@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qradiotuner.h>
 #include "gen_qradiotuner.h"
 

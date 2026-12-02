@@ -25,6 +25,7 @@
 #include <QTextObjectInterface>
 #include <QTimerEvent>
 #include <QVector>
+#include <new>
 #include <qabstracttextdocumentlayout.h>
 #include "gen_qabstracttextdocumentlayout.h"
 

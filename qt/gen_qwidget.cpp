@@ -56,6 +56,7 @@
 #include <QWheelEvent>
 #include <QWidget>
 #include <QWindow>
+#include <new>
 #include <qwidget.h>
 #include "gen_qwidget.h"
 

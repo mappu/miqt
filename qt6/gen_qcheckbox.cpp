@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcheckbox.h>
 #include "gen_qcheckbox.h"
 

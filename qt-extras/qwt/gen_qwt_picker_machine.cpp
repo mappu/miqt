@@ -1,5 +1,6 @@
 #include <QEvent>
 #include <QList>
+#include <new>
 #include <qwt_picker_machine.h>
 #include "gen_qwt_picker_machine.h"
 

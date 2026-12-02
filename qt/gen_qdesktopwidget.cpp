@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qdesktopwidget.h>
 #include "gen_qdesktopwidget.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qgenericplugin.h>
 #include "gen_qgenericplugin.h"
 

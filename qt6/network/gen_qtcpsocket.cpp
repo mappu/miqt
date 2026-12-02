@@ -13,6 +13,7 @@
 #include <QTcpSocket>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qtcpsocket.h>
 #include "gen_qtcpsocket.h"
 

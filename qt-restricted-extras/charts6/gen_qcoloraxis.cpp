@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qcoloraxis.h>
 #include "gen_qcoloraxis.h"
 

@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTouchDevice>
+#include <new>
 #include <qtouchdevice.h>
 #include "gen_qtouchdevice.h"
 

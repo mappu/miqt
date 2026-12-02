@@ -39,6 +39,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qmenubar.h>
 #include "gen_qmenubar.h"
 

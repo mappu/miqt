@@ -19,6 +19,7 @@
 #include <QTextTableFormat>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qtextformat.h>
 #include "gen_qtextformat.h"
 

@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_plot_magnifier.h>
 #include "gen_qwt_plot_magnifier.h"
 

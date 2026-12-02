@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QValueAxis>
+#include <new>
 #include <qcategoryaxis.h>
 #include "gen_qcategoryaxis.h"
 

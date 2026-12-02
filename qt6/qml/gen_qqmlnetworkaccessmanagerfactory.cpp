@@ -1,4 +1,5 @@
 #include <QQmlNetworkAccessManagerFactory>
+#include <new>
 #include <qqmlnetworkaccessmanagerfactory.h>
 #include "gen_qqmlnetworkaccessmanagerfactory.h"
 

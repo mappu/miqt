@@ -1,6 +1,7 @@
 #include <QPointF>
 #include <QRectF>
 #include <QVector>
+#include <new>
 #include <qwt_clipper.h>
 #include "gen_qwt_clipper.h"
 

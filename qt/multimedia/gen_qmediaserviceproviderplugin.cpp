@@ -15,6 +15,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediaserviceproviderplugin.h>
 #include "gen_qmediaserviceproviderplugin.h"
 

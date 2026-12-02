@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qcbormap.h>
 #include "gen_qcbormap.h"
 

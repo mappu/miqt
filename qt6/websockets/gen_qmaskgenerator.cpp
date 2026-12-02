@@ -4,6 +4,7 @@
 #include <QMetaMethod>
 #include <QObject>
 #include <QTimerEvent>
+#include <new>
 #include <qmaskgenerator.h>
 #include "gen_qmaskgenerator.h"
 

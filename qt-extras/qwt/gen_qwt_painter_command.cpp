@@ -13,6 +13,7 @@
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtPainterCommand__ImageData
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtPainterCommand__PixmapData
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtPainterCommand__StateData
+#include <new>
 #include <qwt_painter_command.h>
 #include "gen_qwt_painter_command.h"
 

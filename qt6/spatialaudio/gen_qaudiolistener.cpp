@@ -7,6 +7,7 @@
 #include <QQuaternion>
 #include <QTimerEvent>
 #include <QVector3D>
+#include <new>
 #include <qaudiolistener.h>
 #include "gen_qaudiolistener.h"
 

@@ -1,5 +1,6 @@
 #include <QBrush>
 #include <QSizeF>
+#include <new>
 #include <qwt_plot_abstract_barchart.h>
 #include "gen_qwt_plot_abstract_barchart.h"
 

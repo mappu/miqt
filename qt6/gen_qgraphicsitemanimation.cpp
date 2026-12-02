@@ -14,6 +14,7 @@
 #include <QTimeLine>
 #include <QTimerEvent>
 #include <QTransform>
+#include <new>
 #include <qgraphicsitemanimation.h>
 #include "gen_qgraphicsitemanimation.h"
 

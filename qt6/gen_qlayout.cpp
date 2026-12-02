@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qlayout.h>
 #include "gen_qlayout.h"
 

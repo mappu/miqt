@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qclipboard.h>
 #include "gen_qclipboard.h"
 

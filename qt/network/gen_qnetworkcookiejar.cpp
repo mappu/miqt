@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qnetworkcookiejar.h>
 #include "gen_qnetworkcookiejar.h"
 

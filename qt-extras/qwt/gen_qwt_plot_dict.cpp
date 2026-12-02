@@ -1,4 +1,5 @@
 #include <QList>
+#include <new>
 #include <qwt_plot_dict.h>
 #include "gen_qwt_plot_dict.h"
 

@@ -2,6 +2,7 @@
 #include <QSslCertificate>
 #include <QUrl>
 #include <QWebEngineClientCertificateSelection>
+#include <new>
 #include <qwebengineclientcertificateselection.h>
 #include "gen_qwebengineclientcertificateselection.h"
 

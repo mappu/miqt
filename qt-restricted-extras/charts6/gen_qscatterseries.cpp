@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QXYSeries>
+#include <new>
 #include <qscatterseries.h>
 #include "gen_qscatterseries.h"
 

@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qsslellipticcurve.h>
 #include "gen_qsslellipticcurve.h"
 

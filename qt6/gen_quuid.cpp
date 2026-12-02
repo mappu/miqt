@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUuid>
+#include <new>
 #include <quuid.h>
 #include "gen_quuid.h"
 

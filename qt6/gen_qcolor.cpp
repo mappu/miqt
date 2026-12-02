@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qcolor.h>
 #include "gen_qcolor.h"
 

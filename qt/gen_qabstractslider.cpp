@@ -34,6 +34,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qabstractslider.h>
 #include "gen_qabstractslider.h"
 

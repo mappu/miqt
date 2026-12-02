@@ -15,6 +15,7 @@
 #include <QTcpSocket>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsctpsocket.h>
 #include "gen_qsctpsocket.h"
 

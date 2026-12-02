@@ -17,6 +17,7 @@
 #include <QStyle>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qapplication.h>
 #include "gen_qapplication.h"
 

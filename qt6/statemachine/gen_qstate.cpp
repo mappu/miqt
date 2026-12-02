@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qstate.h>
 #include "gen_qstate.h"
 

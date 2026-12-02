@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qgeopolygon.h>
 #include "gen_qgeopolygon.h"
 

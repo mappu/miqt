@@ -9,6 +9,7 @@
 #include <QMetaProperty>
 #include <QObject>
 #include <QVariant>
+#include <new>
 #include <qmetaobject.h>
 #include "gen_qmetaobject.h"
 

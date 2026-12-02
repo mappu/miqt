@@ -1,6 +1,7 @@
 #include <QPdfDocumentRenderOptions>
 #include <QRect>
 #include <QSize>
+#include <new>
 #include <qpdfdocumentrenderoptions.h>
 #include "gen_qpdfdocumentrenderoptions.h"
 

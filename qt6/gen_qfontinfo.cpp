@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfontinfo.h>
 #include "gen_qfontinfo.h"
 

@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtoolbar.h>
 #include "gen_qtoolbar.h"
 

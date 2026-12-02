@@ -4,6 +4,7 @@
 #include <QPageSize>
 #include <QRect>
 #include <QRectF>
+#include <new>
 #include <qpagelayout.h>
 #include "gen_qpagelayout.h"
 

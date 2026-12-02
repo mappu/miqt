@@ -8,6 +8,7 @@
 #include <QRectF>
 #include <QRegion>
 #include <QVariant>
+#include <new>
 #include <qmatrix.h>
 #include "gen_qmatrix.h"
 

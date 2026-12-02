@@ -1,6 +1,7 @@
 #include <QAbstractPlanarVideoBuffer>
 #include <QAbstractVideoBuffer>
 #include <QVariant>
+#include <new>
 #include <qabstractvideobuffer.h>
 #include "gen_qabstractvideobuffer.h"
 

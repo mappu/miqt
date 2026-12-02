@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_analog_clock.h>
 #include "gen_qwt_analog_clock.h"
 

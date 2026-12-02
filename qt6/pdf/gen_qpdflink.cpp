@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qpdflink.h>
 #include "gen_qpdflink.h"
 

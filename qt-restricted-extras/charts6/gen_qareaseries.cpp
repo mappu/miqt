@@ -15,6 +15,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qareaseries.h>
 #include "gen_qareaseries.h"
 

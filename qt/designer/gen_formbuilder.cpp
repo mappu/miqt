@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <formbuilder.h>
 #include "gen_formbuilder.h"
 

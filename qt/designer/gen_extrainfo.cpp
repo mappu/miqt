@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWidget>
+#include <new>
 #include <extrainfo.h>
 #include "gen_extrainfo.h"
 

@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qgeorectangle.h>
 #include "gen_qgeorectangle.h"
 

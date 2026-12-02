@@ -1,5 +1,6 @@
 #include <QQmlAbstractUrlInterceptor>
 #include <QUrl>
+#include <new>
 #include <qqmlabstracturlinterceptor.h>
 #include "gen_qqmlabstracturlinterceptor.h"
 

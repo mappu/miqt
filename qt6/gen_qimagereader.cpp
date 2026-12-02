@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qimagereader.h>
 #include "gen_qimagereader.h"
 

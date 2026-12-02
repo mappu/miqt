@@ -1,3 +1,4 @@
+#include <new>
 #include <qnamespace.h>
 #include "gen_qnamespace.h"
 

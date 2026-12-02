@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QStringView>
+#include <new>
 #include <qstringview.h>
 #include "gen_qstringview.h"
 

@@ -12,6 +12,7 @@
 #include <QRadialGradient>
 #include <QTransform>
 #include <QVariant>
+#include <new>
 #include <qbrush.h>
 #include "gen_qbrush.h"
 

@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcolordialog.h>
 #include "gen_qcolordialog.h"
 

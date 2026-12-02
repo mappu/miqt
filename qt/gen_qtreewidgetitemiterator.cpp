@@ -1,6 +1,7 @@
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
 #include <QTreeWidgetItemIterator>
+#include <new>
 #include <qtreewidgetitemiterator.h>
 #include "gen_qtreewidgetitemiterator.h"
 

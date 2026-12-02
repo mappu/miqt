@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWidget>
+#include <new>
 #include <abstractoptionspage.h>
 #include "gen_abstractoptionspage.h"
 

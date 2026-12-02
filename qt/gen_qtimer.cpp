@@ -8,6 +8,7 @@
 #include <cstring>
 #include <QTimer>
 #include <QTimerEvent>
+#include <new>
 #include <qtimer.h>
 #include "gen_qtimer.h"
 

@@ -6,6 +6,7 @@
 #include <QPoint>
 #include <QRect>
 #include <QWidget>
+#include <new>
 #include <layoutdecoration.h>
 #include "gen_layoutdecoration.h"
 

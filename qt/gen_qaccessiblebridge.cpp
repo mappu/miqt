@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaccessiblebridge.h>
 #include "gen_qaccessiblebridge.h"
 

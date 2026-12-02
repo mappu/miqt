@@ -44,6 +44,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qsciscintillabase.h>
 #include "gen_qsciscintillabase.h"
 

@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVector3D>
+#include <new>
 #include <qaudioroom.h>
 #include "gen_qaudioroom.h"
 

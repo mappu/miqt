@@ -10,6 +10,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsettings.h>
 #include "gen_qsettings.h"
 

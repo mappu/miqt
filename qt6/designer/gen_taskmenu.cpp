@@ -1,6 +1,7 @@
 #include <QAction>
 #include <QDesignerTaskMenuExtension>
 #include <QList>
+#include <new>
 #include <taskmenu.h>
 #include "gen_taskmenu.h"
 

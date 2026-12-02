@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qabstracttransition.h>
 #include "gen_qabstracttransition.h"
 
