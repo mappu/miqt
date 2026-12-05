@@ -1866,6 +1866,7 @@ func miqt_exec_callback_QDateTimeEdit_dropEvent(self *C.QDateTimeEdit, cb C.intp
 }
 
 func (this *QDateTimeEdit) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))
@@ -3721,6 +3722,7 @@ func miqt_exec_callback_QTimeEdit_dropEvent(self *C.QTimeEdit, cb C.intptr_t, ev
 }
 
 func (this *QTimeEdit) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))
@@ -5576,6 +5578,7 @@ func miqt_exec_callback_QDateEdit_dropEvent(self *C.QDateEdit, cb C.intptr_t, ev
 }
 
 func (this *QDateEdit) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

@@ -86,6 +86,7 @@ func NewQImageReader3(fileName string) *QImageReader {
 
 // NewQImageReader4 constructs a new QImageReader object.
 func NewQImageReader4(device *QIODevice, format []byte) *QImageReader {
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -99,6 +100,7 @@ func NewQImageReader4(device *QIODevice, format []byte) *QImageReader {
 
 // NewQImageReader5 constructs a new QImageReader object.
 func NewQImageReader5(fileName string, format []byte) *QImageReader {
+	defer runtime.KeepAlive(format)
 	fileName_ms := C.struct_miqt_string{}
 	fileName_ms.data = C.CString(fileName)
 	fileName_ms.len = C.size_t(len(fileName))
@@ -134,6 +136,7 @@ func QImageReader_TrUtf8(sourceText string) string {
 
 func (this *QImageReader) SetFormat(format []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -469,6 +472,7 @@ func QImageReader_SupportedMimeTypes() [][]byte {
 }
 
 func QImageReader_ImageFormatsForMimeType(mimeType []byte) [][]byte {
+	defer runtime.KeepAlive(mimeType)
 	mimeType_alias := C.struct_miqt_string{}
 	if len(mimeType) > 0 {
 		mimeType_alias.data = (*C.char)(unsafe.Pointer(&mimeType[0]))

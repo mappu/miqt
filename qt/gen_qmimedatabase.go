@@ -115,6 +115,7 @@ func (this *QMimeDatabase) MimeTypesForFileName(fileName string) []QMimeType {
 
 func (this *QMimeDatabase) MimeTypeForData(data []byte) *QMimeType {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -155,6 +156,7 @@ func (this *QMimeDatabase) MimeTypeForFileNameAndData(fileName string, device *Q
 
 func (this *QMimeDatabase) MimeTypeForFileNameAndData2(fileName string, data []byte) *QMimeType {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	fileName_ms := C.struct_miqt_string{}
 	fileName_ms.data = C.CString(fileName)
 	fileName_ms.len = C.size_t(len(fileName))

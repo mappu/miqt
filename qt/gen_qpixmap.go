@@ -361,6 +361,7 @@ func (this *QPixmap) LoadFromData(buf *byte, lenVal uint) bool {
 
 func (this *QPixmap) LoadFromDataWithData(data []byte) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -627,6 +628,7 @@ func (this *QPixmap) LoadFromData3(buf *byte, lenVal uint, format string, flags 
 
 func (this *QPixmap) LoadFromData4(data []byte, format string) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -641,6 +643,7 @@ func (this *QPixmap) LoadFromData4(data []byte, format string) bool {
 
 func (this *QPixmap) LoadFromData5(data []byte, format string, flags ImageConversionFlag) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

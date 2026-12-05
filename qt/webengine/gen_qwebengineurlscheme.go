@@ -88,6 +88,7 @@ func NewQWebEngineUrlScheme() *QWebEngineUrlScheme {
 
 // NewQWebEngineUrlScheme2 constructs a new QWebEngineUrlScheme object.
 func NewQWebEngineUrlScheme2(name []byte) *QWebEngineUrlScheme {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -134,6 +135,7 @@ func (this *QWebEngineUrlScheme) Name() []byte {
 
 func (this *QWebEngineUrlScheme) SetName(newValue []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(newValue)
 	newValue_alias := C.struct_miqt_string{}
 	if len(newValue) > 0 {
 		newValue_alias.data = (*C.char)(unsafe.Pointer(&newValue[0]))
@@ -180,6 +182,7 @@ func QWebEngineUrlScheme_RegisterScheme(scheme *QWebEngineUrlScheme) {
 }
 
 func QWebEngineUrlScheme_SchemeByName(name []byte) *QWebEngineUrlScheme {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

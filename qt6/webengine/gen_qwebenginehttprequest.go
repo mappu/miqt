@@ -176,6 +176,7 @@ func (this *QWebEngineHttpRequest) PostData() []byte {
 
 func (this *QWebEngineHttpRequest) SetPostData(postData []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(postData)
 	postData_alias := C.struct_miqt_string{}
 	if len(postData) > 0 {
 		postData_alias.data = (*C.char)(unsafe.Pointer(&postData[0]))
@@ -188,6 +189,7 @@ func (this *QWebEngineHttpRequest) SetPostData(postData []byte) {
 
 func (this *QWebEngineHttpRequest) HasHeader(headerName []byte) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -214,6 +216,7 @@ func (this *QWebEngineHttpRequest) Headers() [][]byte {
 
 func (this *QWebEngineHttpRequest) Header(headerName []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -229,6 +232,8 @@ func (this *QWebEngineHttpRequest) Header(headerName []byte) []byte {
 
 func (this *QWebEngineHttpRequest) SetHeader(headerName []byte, value []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
+	defer runtime.KeepAlive(value)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -248,6 +253,7 @@ func (this *QWebEngineHttpRequest) SetHeader(headerName []byte, value []byte) {
 
 func (this *QWebEngineHttpRequest) UnsetHeader(headerName []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))

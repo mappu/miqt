@@ -271,6 +271,7 @@ func (this *QWebEngineProfile) Scripts() *QWebEngineScriptCollection {
 }
 
 func (this *QWebEngineProfile) UrlSchemeHandler(param1 []byte) *QWebEngineUrlSchemeHandler {
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))
@@ -282,6 +283,7 @@ func (this *QWebEngineProfile) UrlSchemeHandler(param1 []byte) *QWebEngineUrlSch
 }
 
 func (this *QWebEngineProfile) InstallUrlSchemeHandler(scheme []byte, param2 *QWebEngineUrlSchemeHandler) {
+	defer runtime.KeepAlive(scheme)
 	scheme_alias := C.struct_miqt_string{}
 	if len(scheme) > 0 {
 		scheme_alias.data = (*C.char)(unsafe.Pointer(&scheme[0]))
@@ -293,6 +295,7 @@ func (this *QWebEngineProfile) InstallUrlSchemeHandler(scheme []byte, param2 *QW
 }
 
 func (this *QWebEngineProfile) RemoveUrlScheme(scheme []byte) {
+	defer runtime.KeepAlive(scheme)
 	scheme_alias := C.struct_miqt_string{}
 	if len(scheme) > 0 {
 		scheme_alias.data = (*C.char)(unsafe.Pointer(&scheme[0]))

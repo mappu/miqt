@@ -116,6 +116,7 @@ func (this *QImageIOHandler) Device() *QIODevice {
 
 func (this *QImageIOHandler) SetFormat(format []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -128,6 +129,7 @@ func (this *QImageIOHandler) SetFormat(format []byte) {
 
 func (this *QImageIOHandler) SetFormatWithFormat(format []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -669,6 +671,7 @@ func QImageIOPlugin_Tr(s string) string {
 }
 
 func (this *QImageIOPlugin) Capabilities(device *QIODevice, format []byte) QImageIOPlugin__Capability {
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -680,6 +683,7 @@ func (this *QImageIOPlugin) Capabilities(device *QIODevice, format []byte) QImag
 }
 
 func (this *QImageIOPlugin) Create(device *QIODevice, format []byte) *QImageIOHandler {
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))

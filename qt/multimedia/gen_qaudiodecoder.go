@@ -444,6 +444,7 @@ func QAudioDecoder_HasSupport2(mimeType string, codecs []string) QMultimedia__Su
 
 // AddPropertyWatch can only be called from a QAudioDecoder that was directly constructed.
 func (this *QAudioDecoder) AddPropertyWatch(name []byte) {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -463,6 +464,7 @@ func (this *QAudioDecoder) AddPropertyWatch(name []byte) {
 
 // RemovePropertyWatch can only be called from a QAudioDecoder that was directly constructed.
 func (this *QAudioDecoder) RemovePropertyWatch(name []byte) {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

@@ -341,6 +341,7 @@ func QFontDatabase_AddApplicationFont(fileName string) int {
 }
 
 func QFontDatabase_AddApplicationFontFromData(fontData []byte) int {
+	defer runtime.KeepAlive(fontData)
 	fontData_alias := C.struct_miqt_string{}
 	if len(fontData) > 0 {
 		fontData_alias.data = (*C.char)(unsafe.Pointer(&fontData[0]))

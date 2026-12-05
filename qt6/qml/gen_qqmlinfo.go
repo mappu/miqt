@@ -178,6 +178,7 @@ func (this *QQmlInfo) OperatorShiftLeftWithQString(t string) *QQmlInfo {
 
 func (this *QQmlInfo) OperatorShiftLeftWithQByteArray(t []byte) *QQmlInfo {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(t)
 	t_alias := C.struct_miqt_string{}
 	if len(t) > 0 {
 		t_alias.data = (*C.char)(unsafe.Pointer(&t[0]))

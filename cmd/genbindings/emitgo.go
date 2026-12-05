@@ -300,27 +300,21 @@ type goFileState struct {
 // QObject classes are excluded: they can't be copied, so Qt never returns them
 // by value and the bindings never call GoGC() on them.
 func (p CppParameter) holdsGoGCWrapper() bool {
-	if t, _, ok := p.QListOf(); ok {
-		return t.holdsGoGCWrapper()
-	}
-	if t, ok := p.QSetOf(); ok {
-		return t.holdsGoGCWrapper()
-	}
-	if kType, vType, _, ok := p.QMapOf(); ok {
-		return kType.holdsGoGCWrapper() || vType.holdsGoGCWrapper()
-	}
-	if kType, vType, ok := p.QPairOf(); ok {
-		return kType.holdsGoGCWrapper() || vType.holdsGoGCWrapper()
-	}
-	if p.ParameterType == "QString" || p.ParameterType == "QByteArray" {
-		return false
-	}
-	pkg, ok := KnownClassnames[p.ParameterType]
-	return ok && !pkg.Class.IsQObject()
+
+	// recurse through container types
+	return p.walkAny(func(p CppParameter) bool {
+
+		if p.ParameterType == "QString" || p.ParameterType == "QByteArray" {
+			return false
+		}
+
+		pkg, ok := KnownClassnames[p.ParameterType]
+		return ok && !pkg.Class.IsQObject()
+	})
 }
 
-// emitKeepAlive keeps the receiver of class c (if any) and every argument that
-// may own a C++ object through GoGC() reachable until the function returns.
+// emitKeepAlive keeps the class receiver and every argument reachable until
+// the function returns, where it is necessary to do so for that type.
 // Otherwise, once their C++ pointers have been passed to C, the Go wrappers can
 // become unreachable and their finalizers can delete the C++ objects while C++
 // is still using them.
@@ -333,7 +327,10 @@ func (gfs *goFileState) emitKeepAlive(c *CppClass, m CppMethod) string {
 		if IsArgcArgv(m.Parameters, i) {
 			break
 		}
-		if p.holdsGoGCWrapper() {
+
+		// 1. parameters that themselves, own a C++ object
+		// 2. the []byte types for ByteArray/ByteArrayView that alias Go memory
+		if p.holdsGoGCWrapper() || p.RenderTypeGo(gfs) == "[]byte" {
 			ret += "defer runtime.KeepAlive(" + p.goParameterName() + ")\n"
 		}
 	}

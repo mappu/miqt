@@ -1779,6 +1779,7 @@ func miqt_exec_callback_QWizard_hideEvent(self *C.QWizard, cb C.intptr_t, event 
 }
 
 func (this *QWizard) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))
@@ -3649,6 +3650,7 @@ func miqt_exec_callback_QWizardPage_hideEvent(self *C.QWizardPage, cb C.intptr_t
 }
 
 func (this *QWizardPage) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

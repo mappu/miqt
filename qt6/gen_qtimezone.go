@@ -84,6 +84,7 @@ func NewQTimeZone() *QTimeZone {
 
 // NewQTimeZone2 constructs a new QTimeZone object.
 func NewQTimeZone2(ianaId []byte) *QTimeZone {
+	defer runtime.KeepAlive(ianaId)
 	ianaId_alias := C.struct_miqt_string{}
 	if len(ianaId) > 0 {
 		ianaId_alias.data = (*C.char)(unsafe.Pointer(&ianaId[0]))
@@ -103,6 +104,7 @@ func NewQTimeZone3(offsetSeconds int) *QTimeZone {
 
 // NewQTimeZone4 constructs a new QTimeZone object.
 func NewQTimeZone4(zoneId []byte, offsetSeconds int, name string, abbreviation string) *QTimeZone {
+	defer runtime.KeepAlive(zoneId)
 	zoneId_alias := C.struct_miqt_string{}
 	if len(zoneId) > 0 {
 		zoneId_alias.data = (*C.char)(unsafe.Pointer(&zoneId[0]))
@@ -131,6 +133,7 @@ func NewQTimeZone5(other *QTimeZone) *QTimeZone {
 
 // NewQTimeZone6 constructs a new QTimeZone object.
 func NewQTimeZone6(zoneId []byte, offsetSeconds int, name string, abbreviation string, territory QLocale__Country) *QTimeZone {
+	defer runtime.KeepAlive(zoneId)
 	zoneId_alias := C.struct_miqt_string{}
 	if len(zoneId) > 0 {
 		zoneId_alias.data = (*C.char)(unsafe.Pointer(&zoneId[0]))
@@ -152,6 +155,7 @@ func NewQTimeZone6(zoneId []byte, offsetSeconds int, name string, abbreviation s
 
 // NewQTimeZone7 constructs a new QTimeZone object.
 func NewQTimeZone7(zoneId []byte, offsetSeconds int, name string, abbreviation string, territory QLocale__Country, comment string) *QTimeZone {
+	defer runtime.KeepAlive(zoneId)
 	zoneId_alias := C.struct_miqt_string{}
 	if len(zoneId) > 0 {
 		zoneId_alias.data = (*C.char)(unsafe.Pointer(&zoneId[0]))
@@ -337,6 +341,7 @@ func QTimeZone_Utc() *QTimeZone {
 }
 
 func QTimeZone_IsTimeZoneIdAvailable(ianaId []byte) bool {
+	defer runtime.KeepAlive(ianaId)
 	ianaId_alias := C.struct_miqt_string{}
 	if len(ianaId) > 0 {
 		ianaId_alias.data = (*C.char)(unsafe.Pointer(&ianaId[0]))
@@ -387,6 +392,7 @@ func QTimeZone_AvailableTimeZoneIdsWithOffsetSeconds(offsetSeconds int) [][]byte
 }
 
 func QTimeZone_IanaIdToWindowsId(ianaId []byte) []byte {
+	defer runtime.KeepAlive(ianaId)
 	ianaId_alias := C.struct_miqt_string{}
 	if len(ianaId) > 0 {
 		ianaId_alias.data = (*C.char)(unsafe.Pointer(&ianaId[0]))
@@ -401,6 +407,7 @@ func QTimeZone_IanaIdToWindowsId(ianaId []byte) []byte {
 }
 
 func QTimeZone_WindowsIdToDefaultIanaId(windowsId []byte) []byte {
+	defer runtime.KeepAlive(windowsId)
 	windowsId_alias := C.struct_miqt_string{}
 	if len(windowsId) > 0 {
 		windowsId_alias.data = (*C.char)(unsafe.Pointer(&windowsId[0]))
@@ -415,6 +422,7 @@ func QTimeZone_WindowsIdToDefaultIanaId(windowsId []byte) []byte {
 }
 
 func QTimeZone_WindowsIdToDefaultIanaId2(windowsId []byte, territory QLocale__Country) []byte {
+	defer runtime.KeepAlive(windowsId)
 	windowsId_alias := C.struct_miqt_string{}
 	if len(windowsId) > 0 {
 		windowsId_alias.data = (*C.char)(unsafe.Pointer(&windowsId[0]))
@@ -429,6 +437,7 @@ func QTimeZone_WindowsIdToDefaultIanaId2(windowsId []byte, territory QLocale__Co
 }
 
 func QTimeZone_WindowsIdToIanaIds(windowsId []byte) [][]byte {
+	defer runtime.KeepAlive(windowsId)
 	windowsId_alias := C.struct_miqt_string{}
 	if len(windowsId) > 0 {
 		windowsId_alias.data = (*C.char)(unsafe.Pointer(&windowsId[0]))
@@ -449,6 +458,7 @@ func QTimeZone_WindowsIdToIanaIds(windowsId []byte) [][]byte {
 }
 
 func QTimeZone_WindowsIdToIanaIds2(windowsId []byte, territory QLocale__Country) [][]byte {
+	defer runtime.KeepAlive(windowsId)
 	windowsId_alias := C.struct_miqt_string{}
 	if len(windowsId) > 0 {
 		windowsId_alias.data = (*C.char)(unsafe.Pointer(&windowsId[0]))

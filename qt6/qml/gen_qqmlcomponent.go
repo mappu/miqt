@@ -326,6 +326,7 @@ func (this *QQmlComponent) LoadUrl2(url *qt6.QUrl, mode QQmlComponent__Compilati
 }
 
 func (this *QQmlComponent) SetData(param1 []byte, baseUrl *qt6.QUrl) {
+	defer runtime.KeepAlive(param1)
 	defer runtime.KeepAlive(baseUrl)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {

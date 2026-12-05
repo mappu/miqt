@@ -108,6 +108,8 @@ func (this *QHttpPart) SetHeader(header QNetworkRequest__KnownHeaders, value *qt
 
 func (this *QHttpPart) SetRawHeader(headerName []byte, headerValue []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
+	defer runtime.KeepAlive(headerValue)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -127,6 +129,7 @@ func (this *QHttpPart) SetRawHeader(headerName []byte, headerValue []byte) {
 
 func (this *QHttpPart) SetBody(body []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(body)
 	body_alias := C.struct_miqt_string{}
 	if len(body) > 0 {
 		body_alias.data = (*C.char)(unsafe.Pointer(&body[0]))
@@ -273,6 +276,7 @@ func (this *QHttpMultiPart) Boundary() []byte {
 }
 
 func (this *QHttpMultiPart) SetBoundary(boundary []byte) {
+	defer runtime.KeepAlive(boundary)
 	boundary_alias := C.struct_miqt_string{}
 	if len(boundary) > 0 {
 		boundary_alias.data = (*C.char)(unsafe.Pointer(&boundary[0]))

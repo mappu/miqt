@@ -226,6 +226,7 @@ func (this *QJsonDocument) RawData(size *int) string {
 }
 
 func QJsonDocument_FromBinaryData(data []byte) *QJsonDocument {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -261,6 +262,7 @@ func (this *QJsonDocument) ToVariant() *QVariant {
 }
 
 func QJsonDocument_FromJson(json []byte) *QJsonDocument {
+	defer runtime.KeepAlive(json)
 	json_alias := C.struct_miqt_string{}
 	if len(json) > 0 {
 		json_alias.data = (*C.char)(unsafe.Pointer(&json[0]))
@@ -374,6 +376,7 @@ func QJsonDocument_FromRawData2(data string, size int, validation QJsonDocument_
 }
 
 func QJsonDocument_FromBinaryData2(data []byte, validation QJsonDocument__DataValidation) *QJsonDocument {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -387,6 +390,7 @@ func QJsonDocument_FromBinaryData2(data []byte, validation QJsonDocument__DataVa
 }
 
 func QJsonDocument_FromJson2(json []byte, error *QJsonParseError) *QJsonDocument {
+	defer runtime.KeepAlive(json)
 	defer runtime.KeepAlive(error)
 	json_alias := C.struct_miqt_string{}
 	if len(json) > 0 {

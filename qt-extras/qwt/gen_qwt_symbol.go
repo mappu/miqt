@@ -248,6 +248,7 @@ func (this *QwtSymbol) Graphic() *QwtGraphic {
 
 func (this *QwtSymbol) SetSvgDocument(svgDocument []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(svgDocument)
 	svgDocument_alias := C.struct_miqt_string{}
 	if len(svgDocument) > 0 {
 		svgDocument_alias.data = (*C.char)(unsafe.Pointer(&svgDocument[0]))

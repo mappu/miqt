@@ -137,6 +137,7 @@ func NewQDataStream2(param1 *QIODevice) *QDataStream {
 
 // NewQDataStream3 constructs a new QDataStream object.
 func NewQDataStream3(param1 []byte) *QDataStream {
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))

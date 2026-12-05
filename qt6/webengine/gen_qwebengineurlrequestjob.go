@@ -107,6 +107,7 @@ func (this *QWebEngineUrlRequestJob) Initiator() *qt6.QUrl {
 }
 
 func (this *QWebEngineUrlRequestJob) Reply(contentType []byte, device *qt6.QIODevice) {
+	defer runtime.KeepAlive(contentType)
 	contentType_alias := C.struct_miqt_string{}
 	if len(contentType) > 0 {
 		contentType_alias.data = (*C.char)(unsafe.Pointer(&contentType[0]))

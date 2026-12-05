@@ -4577,6 +4577,7 @@ func miqt_exec_callback_QsciScintilla_fromMimeData(self *C.QsciScintilla, cb C.i
 }
 
 func (this *QsciScintilla) callVirtualBase_ToMimeData(text []byte, rectangular bool) *qt.QMimeData {
+	defer runtime.KeepAlive(text)
 	text_alias := C.struct_miqt_string{}
 	if len(text) > 0 {
 		text_alias.data = (*C.char)(unsafe.Pointer(&text[0]))
@@ -5624,6 +5625,7 @@ func miqt_exec_callback_QsciScintilla_hideEvent(self *C.QsciScintilla, cb C.intp
 }
 
 func (this *QsciScintilla) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

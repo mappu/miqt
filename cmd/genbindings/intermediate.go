@@ -238,6 +238,33 @@ func (p CppParameter) Void() bool {
 	return p.ParameterType == "void" && !p.Pointer
 }
 
+// walkAny checks the callback against (A) self and (B) if p is a container type,
+// all of the nested container types.
+// Should simplify some recursion cases
+func (p CppParameter) walkAny(cb func(CppParameter) bool) bool {
+
+	// Self
+	if cb(p) {
+		return true
+	}
+
+	// Container types
+	if t, _, ok := p.QListOf(); ok {
+		return cb(t)
+	}
+	if t, ok := p.QSetOf(); ok {
+		return cb(t)
+	}
+	if kType, vType, _, ok := p.QMapOf(); ok {
+		return cb(kType) || cb(vType)
+	}
+	if kType, vType, ok := p.QPairOf(); ok {
+		return cb(kType) || cb(vType)
+	}
+
+	return false
+}
+
 type CppProperty struct {
 	PropertyName string
 	PropertyType string

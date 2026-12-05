@@ -76,6 +76,7 @@ func NewQSvgRenderer2(filename string) *QSvgRenderer {
 
 // NewQSvgRenderer3 constructs a new QSvgRenderer object.
 func NewQSvgRenderer3(contents []byte) *QSvgRenderer {
+	defer runtime.KeepAlive(contents)
 	contents_alias := C.struct_miqt_string{}
 	if len(contents) > 0 {
 		contents_alias.data = (*C.char)(unsafe.Pointer(&contents[0]))
@@ -112,6 +113,7 @@ func NewQSvgRenderer6(filename string, parent *qt6.QObject) *QSvgRenderer {
 
 // NewQSvgRenderer7 constructs a new QSvgRenderer object.
 func NewQSvgRenderer7(contents []byte, parent *qt6.QObject) *QSvgRenderer {
+	defer runtime.KeepAlive(contents)
 	contents_alias := C.struct_miqt_string{}
 	if len(contents) > 0 {
 		contents_alias.data = (*C.char)(unsafe.Pointer(&contents[0]))
@@ -250,6 +252,7 @@ func (this *QSvgRenderer) Load(filename string) bool {
 }
 
 func (this *QSvgRenderer) LoadWithContents(contents []byte) bool {
+	defer runtime.KeepAlive(contents)
 	contents_alias := C.struct_miqt_string{}
 	if len(contents) > 0 {
 		contents_alias.data = (*C.char)(unsafe.Pointer(&contents[0]))

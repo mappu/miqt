@@ -137,6 +137,7 @@ func (this *QSvgWidget) Load(file string) {
 }
 
 func (this *QSvgWidget) LoadWithContents(contents []byte) {
+	defer runtime.KeepAlive(contents)
 	contents_alias := C.struct_miqt_string{}
 	if len(contents) > 0 {
 		contents_alias.data = (*C.char)(unsafe.Pointer(&contents[0]))
@@ -1178,6 +1179,7 @@ func miqt_exec_callback_QSvgWidget_hideEvent(self *C.QSvgWidget, cb C.intptr_t, 
 }
 
 func (this *QSvgWidget) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

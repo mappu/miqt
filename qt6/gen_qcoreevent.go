@@ -695,6 +695,7 @@ func UnsafeNewQDynamicPropertyChangeEvent(h unsafe.Pointer) *QDynamicPropertyCha
 
 // NewQDynamicPropertyChangeEvent constructs a new QDynamicPropertyChangeEvent object.
 func NewQDynamicPropertyChangeEvent(name []byte) *QDynamicPropertyChangeEvent {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

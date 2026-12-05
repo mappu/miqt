@@ -190,6 +190,7 @@ func NewQVariant11(str string) *QVariant {
 
 // NewQVariant12 constructs a new QVariant object.
 func NewQVariant12(bytearray []byte) *QVariant {
+	defer runtime.KeepAlive(bytearray)
 	bytearray_alias := C.struct_miqt_string{}
 	if len(bytearray) > 0 {
 		bytearray_alias.data = (*C.char)(unsafe.Pointer(&bytearray[0]))

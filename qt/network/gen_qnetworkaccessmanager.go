@@ -232,6 +232,7 @@ func (this *QNetworkAccessManager) Post(request *QNetworkRequest, data *qt.QIODe
 
 func (this *QNetworkAccessManager) Post2(request *QNetworkRequest, data []byte) *QNetworkReply {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -249,6 +250,7 @@ func (this *QNetworkAccessManager) Put(request *QNetworkRequest, data *qt.QIODev
 
 func (this *QNetworkAccessManager) Put2(request *QNetworkRequest, data []byte) *QNetworkReply {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -266,6 +268,7 @@ func (this *QNetworkAccessManager) DeleteResource(request *QNetworkRequest) *QNe
 
 func (this *QNetworkAccessManager) SendCustomRequest(request *QNetworkRequest, verb []byte) *QNetworkReply {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(verb)
 	verb_alias := C.struct_miqt_string{}
 	if len(verb) > 0 {
 		verb_alias.data = (*C.char)(unsafe.Pointer(&verb[0]))
@@ -278,6 +281,8 @@ func (this *QNetworkAccessManager) SendCustomRequest(request *QNetworkRequest, v
 
 func (this *QNetworkAccessManager) SendCustomRequest2(request *QNetworkRequest, verb []byte, data []byte) *QNetworkReply {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(verb)
+	defer runtime.KeepAlive(data)
 	verb_alias := C.struct_miqt_string{}
 	if len(verb) > 0 {
 		verb_alias.data = (*C.char)(unsafe.Pointer(&verb[0]))
@@ -307,6 +312,7 @@ func (this *QNetworkAccessManager) Put3(request *QNetworkRequest, multiPart *QHt
 
 func (this *QNetworkAccessManager) SendCustomRequest3(request *QNetworkRequest, verb []byte, multiPart *QHttpMultiPart) *QNetworkReply {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(verb)
 	verb_alias := C.struct_miqt_string{}
 	if len(verb) > 0 {
 		verb_alias.data = (*C.char)(unsafe.Pointer(&verb[0]))
@@ -634,6 +640,7 @@ func (this *QNetworkAccessManager) EnableStrictTransportSecurityStore2(enabled b
 
 func (this *QNetworkAccessManager) SendCustomRequest4(request *QNetworkRequest, verb []byte, data *qt.QIODevice) *QNetworkReply {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(verb)
 	verb_alias := C.struct_miqt_string{}
 	if len(verb) > 0 {
 		verb_alias.data = (*C.char)(unsafe.Pointer(&verb[0]))

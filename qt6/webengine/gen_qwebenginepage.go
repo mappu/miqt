@@ -319,6 +319,7 @@ func (this *QWebEnginePage) SetHtml(html string) {
 }
 
 func (this *QWebEnginePage) SetContent(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -1318,6 +1319,7 @@ func (this *QWebEnginePage) SetHtml2(html string, baseUrl *qt6.QUrl) {
 }
 
 func (this *QWebEnginePage) SetContent2(data []byte, mimeType string) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -1333,6 +1335,7 @@ func (this *QWebEnginePage) SetContent2(data []byte, mimeType string) {
 }
 
 func (this *QWebEnginePage) SetContent3(data []byte, mimeType string, baseUrl *qt6.QUrl) {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(baseUrl)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {

@@ -547,6 +547,7 @@ func (this *QRadioTuner) SearchAllStationsWithSearchMode(searchMode QRadioTuner_
 
 // AddPropertyWatch can only be called from a QRadioTuner that was directly constructed.
 func (this *QRadioTuner) AddPropertyWatch(name []byte) {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -566,6 +567,7 @@ func (this *QRadioTuner) AddPropertyWatch(name []byte) {
 
 // RemovePropertyWatch can only be called from a QRadioTuner that was directly constructed.
 func (this *QRadioTuner) RemovePropertyWatch(name []byte) {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

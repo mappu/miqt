@@ -2738,6 +2738,7 @@ func (this *QWebPage__ErrorPageExtensionReturn) Content() []byte {
 
 func (this *QWebPage__ErrorPageExtensionReturn) SetContent(content []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(content)
 	content_alias := C.struct_miqt_string{}
 	if len(content) > 0 {
 		content_alias.data = (*C.char)(unsafe.Pointer(&content[0]))

@@ -900,6 +900,7 @@ func (this *QSslSocket) SetPrivateKey3(fileName string, algorithm QSsl__KeyAlgor
 }
 
 func (this *QSslSocket) SetPrivateKey4(fileName string, algorithm QSsl__KeyAlgorithm, format QSsl__EncodingFormat, passPhrase []byte) {
+	defer runtime.KeepAlive(passPhrase)
 	fileName_ms := C.struct_miqt_string{}
 	fileName_ms.data = C.CString(fileName)
 	fileName_ms.len = C.size_t(len(fileName))

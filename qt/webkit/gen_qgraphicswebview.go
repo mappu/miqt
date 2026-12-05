@@ -163,6 +163,7 @@ func (this *QGraphicsWebView) SetHtml(html string) {
 }
 
 func (this *QGraphicsWebView) SetContent(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -502,6 +503,7 @@ func (this *QGraphicsWebView) Load2(request *network.QNetworkRequest, operation 
 
 func (this *QGraphicsWebView) Load3(request *network.QNetworkRequest, operation network.QNetworkAccessManager__Operation, body []byte) {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(body)
 	body_alias := C.struct_miqt_string{}
 	if len(body) > 0 {
 		body_alias.data = (*C.char)(unsafe.Pointer(&body[0]))
@@ -522,6 +524,7 @@ func (this *QGraphicsWebView) SetHtml2(html string, baseUrl *qt.QUrl) {
 }
 
 func (this *QGraphicsWebView) SetContent2(data []byte, mimeType string) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -537,6 +540,7 @@ func (this *QGraphicsWebView) SetContent2(data []byte, mimeType string) {
 }
 
 func (this *QGraphicsWebView) SetContent3(data []byte, mimeType string, baseUrl *qt.QUrl) {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(baseUrl)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {

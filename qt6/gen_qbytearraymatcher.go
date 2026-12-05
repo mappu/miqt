@@ -60,6 +60,7 @@ func NewQByteArrayMatcher() *QByteArrayMatcher {
 
 // NewQByteArrayMatcher2 constructs a new QByteArrayMatcher object.
 func NewQByteArrayMatcher2(pattern []byte) *QByteArrayMatcher {
+	defer runtime.KeepAlive(pattern)
 	pattern_alias := C.struct_miqt_string{}
 	if len(pattern) > 0 {
 		pattern_alias.data = (*C.char)(unsafe.Pointer(&pattern[0]))
@@ -73,6 +74,7 @@ func NewQByteArrayMatcher2(pattern []byte) *QByteArrayMatcher {
 
 // NewQByteArrayMatcher3 constructs a new QByteArrayMatcher object.
 func NewQByteArrayMatcher3(pattern []byte) *QByteArrayMatcher {
+	defer runtime.KeepAlive(pattern)
 	pattern_alias := C.struct_miqt_string{}
 	if len(pattern) > 0 {
 		pattern_alias.data = (*C.char)(unsafe.Pointer(&pattern[0]))
@@ -115,6 +117,7 @@ func (this *QByteArrayMatcher) OperatorAssign(other *QByteArrayMatcher) {
 
 func (this *QByteArrayMatcher) SetPattern(pattern []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(pattern)
 	pattern_alias := C.struct_miqt_string{}
 	if len(pattern) > 0 {
 		pattern_alias.data = (*C.char)(unsafe.Pointer(&pattern[0]))
@@ -134,6 +137,7 @@ func (this *QByteArrayMatcher) IndexIn(str string, lenVal int64) int64 {
 
 func (this *QByteArrayMatcher) IndexInWithData(data []byte) int64 {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -161,6 +165,7 @@ func (this *QByteArrayMatcher) IndexIn2(str string, lenVal int64, from int64) in
 
 func (this *QByteArrayMatcher) IndexIn3(data []byte, from int64) int64 {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

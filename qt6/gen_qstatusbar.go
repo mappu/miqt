@@ -1220,6 +1220,7 @@ func miqt_exec_callback_QStatusBar_hideEvent(self *C.QStatusBar, cb C.intptr_t, 
 }
 
 func (this *QStatusBar) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *uintptr) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

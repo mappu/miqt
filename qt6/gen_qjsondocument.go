@@ -225,6 +225,7 @@ func (this *QJsonDocument) ToVariant() *QVariant {
 }
 
 func QJsonDocument_FromJson(json []byte) *QJsonDocument {
+	defer runtime.KeepAlive(json)
 	json_alias := C.struct_miqt_string{}
 	if len(json) > 0 {
 		json_alias.data = (*C.char)(unsafe.Pointer(&json[0]))
@@ -322,6 +323,7 @@ func (this *QJsonDocument) IsNull() bool {
 }
 
 func QJsonDocument_FromJson2(json []byte, error *QJsonParseError) *QJsonDocument {
+	defer runtime.KeepAlive(json)
 	defer runtime.KeepAlive(error)
 	json_alias := C.struct_miqt_string{}
 	if len(json) > 0 {

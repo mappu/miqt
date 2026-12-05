@@ -66,6 +66,7 @@ func NewQPropertyAnimation() *QPropertyAnimation {
 
 // NewQPropertyAnimation2 constructs a new QPropertyAnimation object.
 func NewQPropertyAnimation2(target *QObject, propertyName []byte) *QPropertyAnimation {
+	defer runtime.KeepAlive(propertyName)
 	propertyName_alias := C.struct_miqt_string{}
 	if len(propertyName) > 0 {
 		propertyName_alias.data = (*C.char)(unsafe.Pointer(&propertyName[0]))
@@ -85,6 +86,7 @@ func NewQPropertyAnimation3(parent *QObject) *QPropertyAnimation {
 
 // NewQPropertyAnimation4 constructs a new QPropertyAnimation object.
 func NewQPropertyAnimation4(target *QObject, propertyName []byte, parent *QObject) *QPropertyAnimation {
+	defer runtime.KeepAlive(propertyName)
 	propertyName_alias := C.struct_miqt_string{}
 	if len(propertyName) > 0 {
 		propertyName_alias.data = (*C.char)(unsafe.Pointer(&propertyName[0]))
@@ -131,6 +133,7 @@ func (this *QPropertyAnimation) PropertyName() []byte {
 }
 
 func (this *QPropertyAnimation) SetPropertyName(propertyName []byte) {
+	defer runtime.KeepAlive(propertyName)
 	propertyName_alias := C.struct_miqt_string{}
 	if len(propertyName) > 0 {
 		propertyName_alias.data = (*C.char)(unsafe.Pointer(&propertyName[0]))

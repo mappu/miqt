@@ -363,6 +363,7 @@ func (this *QHeaderView) SaveState() []byte {
 }
 
 func (this *QHeaderView) RestoreState(state []byte) bool {
+	defer runtime.KeepAlive(state)
 	state_alias := C.struct_miqt_string{}
 	if len(state) > 0 {
 		state_alias.data = (*C.char)(unsafe.Pointer(&state[0]))
@@ -3394,6 +3395,7 @@ func miqt_exec_callback_QHeaderView_hideEvent(self *C.QHeaderView, cb C.intptr_t
 }
 
 func (this *QHeaderView) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

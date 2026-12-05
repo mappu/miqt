@@ -150,6 +150,8 @@ func (this *QWebEngineUrlRequestInfo) Redirect(url *qt6.QUrl) {
 
 func (this *QWebEngineUrlRequestInfo) SetHttpHeader(name []byte, value []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(name)
+	defer runtime.KeepAlive(value)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

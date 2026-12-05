@@ -122,6 +122,7 @@ func (this *QSignalTransition) Signal() []byte {
 }
 
 func (this *QSignalTransition) SetSignal(signal []byte) {
+	defer runtime.KeepAlive(signal)
 	signal_alias := C.struct_miqt_string{}
 	if len(signal) > 0 {
 		signal_alias.data = (*C.char)(unsafe.Pointer(&signal[0]))

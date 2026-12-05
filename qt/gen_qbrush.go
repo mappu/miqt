@@ -569,7 +569,6 @@ func (this *QGradient) SetStops(stops []struct {
 	Second QColor
 }) {
 	defer runtime.KeepAlive(this)
-	defer runtime.KeepAlive(stops)
 	stops_CArray_ptr := (*C.struct_miqt_map)(C.malloc(C.size_t(8 * len(stops))))
 	defer C.free(unsafe.Pointer(stops_CArray_ptr))
 	stops_CArray := unsafe.Slice(stops_CArray_ptr, len(stops))

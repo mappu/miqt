@@ -93,6 +93,7 @@ func (this *QSslDiffieHellmanParameters) Swap(other *QSslDiffieHellmanParameters
 }
 
 func QSslDiffieHellmanParameters_FromEncoded(encoded []byte) *QSslDiffieHellmanParameters {
+	defer runtime.KeepAlive(encoded)
 	encoded_alias := C.struct_miqt_string{}
 	if len(encoded) > 0 {
 		encoded_alias.data = (*C.char)(unsafe.Pointer(&encoded[0]))
@@ -135,6 +136,7 @@ func (this *QSslDiffieHellmanParameters) ErrorString() string {
 }
 
 func QSslDiffieHellmanParameters_FromEncoded2(encoded []byte, format QSsl__EncodingFormat) *QSslDiffieHellmanParameters {
+	defer runtime.KeepAlive(encoded)
 	encoded_alias := C.struct_miqt_string{}
 	if len(encoded) > 0 {
 		encoded_alias.data = (*C.char)(unsafe.Pointer(&encoded[0]))

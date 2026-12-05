@@ -102,6 +102,7 @@ func NewQSslCertificate4(device *qt.QIODevice, format QSsl__EncodingFormat) *QSs
 
 // NewQSslCertificate5 constructs a new QSslCertificate object.
 func NewQSslCertificate5(data []byte) *QSslCertificate {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -115,6 +116,7 @@ func NewQSslCertificate5(data []byte) *QSslCertificate {
 
 // NewQSslCertificate6 constructs a new QSslCertificate object.
 func NewQSslCertificate6(data []byte, format QSsl__EncodingFormat) *QSslCertificate {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -210,6 +212,7 @@ func (this *QSslCertificate) IssuerInfo(info QSslCertificate__SubjectInfo) []str
 
 func (this *QSslCertificate) IssuerInfoWithAttribute(attribute []byte) []string {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(attribute)
 	attribute_alias := C.struct_miqt_string{}
 	if len(attribute) > 0 {
 		attribute_alias.data = (*C.char)(unsafe.Pointer(&attribute[0]))
@@ -245,6 +248,7 @@ func (this *QSslCertificate) SubjectInfo(info QSslCertificate__SubjectInfo) []st
 
 func (this *QSslCertificate) SubjectInfoWithAttribute(attribute []byte) []string {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(attribute)
 	attribute_alias := C.struct_miqt_string{}
 	if len(attribute) > 0 {
 		attribute_alias.data = (*C.char)(unsafe.Pointer(&attribute[0]))
@@ -411,6 +415,7 @@ func QSslCertificate_FromDevice(device *qt.QIODevice) []QSslCertificate {
 }
 
 func QSslCertificate_FromData(data []byte) []QSslCertificate {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -513,6 +518,7 @@ func QSslCertificate_FromDevice2(device *qt.QIODevice, format QSsl__EncodingForm
 }
 
 func QSslCertificate_FromData2(data []byte, format QSsl__EncodingFormat) []QSslCertificate {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -573,6 +579,7 @@ func QSslCertificate_ImportPkcs123(device *qt.QIODevice, key *QSslKey, cert *QSs
 	defer runtime.KeepAlive(key)
 	defer runtime.KeepAlive(cert)
 	defer runtime.KeepAlive(caCertificates)
+	defer runtime.KeepAlive(passPhrase)
 	caCertificates_CArray_ptr := (**C.QSslCertificate)(C.malloc(C.size_t(8 * len(caCertificates))))
 	defer C.free(unsafe.Pointer(caCertificates_CArray_ptr))
 	caCertificates_CArray := unsafe.Slice(caCertificates_CArray_ptr, len(caCertificates))

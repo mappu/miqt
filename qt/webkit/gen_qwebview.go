@@ -127,6 +127,7 @@ func (this *QWebView) SetHtml(html string) {
 }
 
 func (this *QWebView) SetContent(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -511,6 +512,7 @@ func (this *QWebView) Load2(request *network.QNetworkRequest, operation network.
 
 func (this *QWebView) Load3(request *network.QNetworkRequest, operation network.QNetworkAccessManager__Operation, body []byte) {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(body)
 	body_alias := C.struct_miqt_string{}
 	if len(body) > 0 {
 		body_alias.data = (*C.char)(unsafe.Pointer(&body[0]))
@@ -531,6 +533,7 @@ func (this *QWebView) SetHtml2(html string, baseUrl *qt.QUrl) {
 }
 
 func (this *QWebView) SetContent2(data []byte, mimeType string) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -546,6 +549,7 @@ func (this *QWebView) SetContent2(data []byte, mimeType string) {
 }
 
 func (this *QWebView) SetContent3(data []byte, mimeType string, baseUrl *qt.QUrl) {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(baseUrl)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
@@ -1705,6 +1709,7 @@ func miqt_exec_callback_QWebView_hideEvent(self *C.QWebView, cb C.intptr_t, even
 }
 
 func (this *QWebView) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

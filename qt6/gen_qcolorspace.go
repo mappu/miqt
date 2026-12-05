@@ -361,6 +361,7 @@ func (this *QColorSpace) IsValid() bool {
 }
 
 func QColorSpace_FromIccProfile(iccProfile []byte) *QColorSpace {
+	defer runtime.KeepAlive(iccProfile)
 	iccProfile_alias := C.struct_miqt_string{}
 	if len(iccProfile) > 0 {
 		iccProfile_alias.data = (*C.char)(unsafe.Pointer(&iccProfile[0]))
