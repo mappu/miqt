@@ -101,7 +101,12 @@ func (p CppParameter) QtClassType() bool {
 		return true
 	}
 
-	if p.ParameterType == "QString" || p.ParameterType == "QByteArray" {
+	// Types that we reproject in Go as primitive types
+	// But in C++ they still need header includes
+	if p.ParameterType == "QString" ||
+		p.ParameterType == "QByteArray" ||
+		p.ParameterType == "QByteArrayView" ||
+		p.ParameterType == "QAnyStringView" {
 		return true
 	}
 
