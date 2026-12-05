@@ -173,25 +173,26 @@ const (
 	VsPrivate                   = 3
 )
 
-// processFunction parses a single top-level free function into our intermediate format.
-func processFunction(node *AstNode, addNamePrefix string) (CppFunction, error) {
-	var ret CppFunction
+// processFunction parses a single top-level free function into our intermediate
+// format. Free functions are represented as CppMethods with an empty ClassName.
+func processFunction(node *AstNode, addNamePrefix string) (CppMethod, error) {
+	var ret CppMethod
 
 	// Skip template instantiations - we'd need to link a concrete instantiation
 	// for each type in the CABI
 	for _, inner := range node.Inner {
 		if inner.Kind == "TemplateArgument" {
-			return CppFunction{}, ErrNoContent
+			return CppMethod{}, ErrNoContent
 		}
 	}
 
 	// Must have a name
 	nodename, ok := node.Fields["name"].(string)
 	if !ok {
-		return CppFunction{}, errors.New("function has no name")
+		return CppMethod{}, errors.New("function has no name")
 	}
 	nodename = addNamePrefix + nodename
-	ret.FunctionName = nodename
+	ret.MethodName = nodename
 
 	log.Printf("-> Processing function %q...\n", nodename)
 
@@ -201,14 +202,14 @@ func processFunction(node *AstNode, addNamePrefix string) (CppFunction, error) {
 			var err error
 			ret.ReturnType, ret.Parameters, _, _, err = parseTypeString(qualType)
 			if err != nil {
-				return CppFunction{}, err
+				return CppMethod{}, err
 			}
 		}
 	}
 
-	if storageClass, ok := node.Fields["storageClass"].(string); ok && storageClass == "static" {
-		ret.IsStatic = true
-	}
+	// A free function is never a member of a class, and it is always callable
+	// without an instance
+	ret.IsStatic = true
 
 	// Fill in parameter names
 	if methodInner := node.Inner; len(methodInner) > 0 {

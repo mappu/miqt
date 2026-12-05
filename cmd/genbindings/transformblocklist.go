@@ -91,12 +91,12 @@ func astTransformBlocklistFunctions(parsed *CppParsedHeader) {
 nextFunction:
 	for _, fn := range parsed.Functions {
 		if !AllowFunction(fn) {
-			log.Printf("Blocking function %q(%v): not allowed", fn.FunctionName, fn.Parameters)
+			log.Printf("Blocking function %q(%v): not allowed", fn.MethodName, fn.Parameters)
 			continue nextFunction
 		}
 
-		if err := blocklist_FunctionAllowed(&fn); err != nil {
-			log.Printf("Blocking function %q(%v): %s", fn.FunctionName, fn.Parameters, err)
+		if err := blocklist_MethodAllowed(&fn); err != nil {
+			log.Printf("Blocking function %q(%v): %s", fn.MethodName, fn.Parameters, err)
 			continue nextFunction
 		}
 
@@ -105,19 +105,4 @@ nextFunction:
 		j++
 	}
 	parsed.Functions = parsed.Functions[:j] // reslice
-}
-
-func blocklist_FunctionAllowed(fn *CppFunction) error {
-	if err := AllowType(fn.ReturnType, true); err != nil {
-		return err
-	}
-
-	for _, p := range fn.Parameters {
-		if err := AllowType(p, false); err != nil {
-			return err
-		}
-	}
-
-	// Nothing was blocked
-	return nil
 }

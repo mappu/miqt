@@ -27,10 +27,6 @@ func (nm CppMethod) goMethodName() string {
 	return titleCase(nm.CabiMethodName())
 }
 
-func (fn CppFunction) goMethodName() string {
-	return titleCase(fn.CabiMethodName())
-}
-
 func (p CppParameter) goParameterName() string {
 	// Also make the first letter uppercase so it becomes public in Go
 	parmName := p.ParameterName
@@ -1351,7 +1347,7 @@ import "C"
 	// Emit free functions
 	for _, fn := range src.Functions {
 
-		preamble, forwarding := gfs.emitParametersGo2CABIForwarding(CppMethod{Parameters: fn.Parameters, IsStatic: true})
+		preamble, forwarding := gfs.emitParametersGo2CABIForwarding(fn)
 
 		returnTypeDecl := fn.ReturnType.renderReturnTypeGo(&gfs, true)
 
@@ -1370,7 +1366,7 @@ import "C"
 
 		ret.WriteString(`
 		func ` + fn.goMethodName() + `(` + gfs.emitParametersGo(fn.Parameters) + `) ` + returnTypeDecl + ` {
-			` + gfs.emitKeepAlive(CppMethod{Parameters: fn.Parameters}, false) + preamble +
+			` + gfs.emitKeepAlive(nil, fn) + preamble +
 			returnFunc + `}
 		`)
 

@@ -935,8 +935,9 @@ func cabiClassName(className string) string {
 	return strings.Replace(className, `::`, `__`, -1)
 }
 
-func cabiFunctionName(fn CppFunction) string {
-	return "miqt_" + cabiClassName(fn.FunctionName)
+// cabiFunctionName returns the CABI symbol name of a free function.
+func cabiFunctionName(fn CppMethod) string {
+	return "miqt_" + cabiClassName(fn.MethodName)
 }
 
 func cabiPreventStructDeclaration(className string) bool {
@@ -1106,7 +1107,9 @@ extern "C" {
 	return ret.String(), nil
 }
 
-func emitParametersCabiFunction(fn *CppFunction) string {
+// emitParametersCabiFunction renders the CABI parameter list of a free
+// function. Free functions have no receiver, so there is no self parameter.
+func emitParametersCabiFunction(fn *CppMethod) string {
 
 	slist := make([]string, 0, len(fn.Parameters))
 	for _, p := range fn.Parameters {

@@ -252,10 +252,12 @@ func AllowClass(className string) bool {
 	return true
 }
 
-func AllowFunction(fn CppFunction) bool {
+// AllowFunction reports whether a free function should be bound.
+// n.b. Free functions are CppMethods with an empty ClassName.
+func AllowFunction(fn CppMethod) bool {
 
 	// Skip functions with "private" in their name
-	if strings.Contains(fn.FunctionName, "Private") {
+	if strings.Contains(fn.MethodName, "Private") {
 		return false
 	}
 

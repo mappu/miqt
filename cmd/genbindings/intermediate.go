@@ -245,6 +245,7 @@ type CppProperty struct {
 }
 
 type CppMethod struct {
+	ClassName          string       // C++ class name, or empty for a free (non-member) function
 	MethodName         string       // C++ method name, unless OverrideMethodName is set, in which case a nice alternative name
 	OverrideMethodName string       // C++ method name, present only if we changed the target
 	ReturnType         CppParameter // Name not used
@@ -689,48 +690,12 @@ type CppTypedef struct {
 	UnderlyingType CppParameter
 }
 
-type CppFunction struct {
-	FunctionName         string       // C++ function name, unless OverrideFunctionName is set
-	OverrideFunctionName string       // C++ function name, present only if we changed the target
-	ReturnType           CppParameter // Name not used
-	Parameters           []CppParameter
-	IsStatic             bool
-	IsVariable           bool
-	VariableFieldName    string
-
-	// Special quirks
-	RequireGOOS *string // constructs a `if runtime.GOOS = {foo}` block in the Go side, no effect on CABI / C++ sides
-	RequireCpp  *string // constructs a `#if {foo}` preprocessor block in the C++ side, no effect on Go / CABI sides
-}
-
-func (fn CppFunction) CppCallTarget() string {
-	if fn.OverrideFunctionName != "" {
-		return fn.OverrideFunctionName
-	}
-	return fn.FunctionName
-}
-
-func (fn CppFunction) CabiMethodName() string {
-	return generateSafeCabiMethodName(fn.FunctionName)
-}
-
-func (fn CppFunction) OverloadParams() []CppParameter {
-	return fn.Parameters
-}
-
-func (fn *CppFunction) Rename(newName string) {
-	if fn.OverrideFunctionName == "" {
-		fn.OverrideFunctionName = fn.FunctionName
-	}
-	fn.FunctionName = newName
-}
-
 type CppParsedHeader struct {
 	Filename  string
 	Typedefs  []CppTypedef
 	Enums     []CppEnum
 	Classes   []CppClass
-	Functions []CppFunction
+	Functions []CppMethod // Free functions, i.e. CppMethods with an empty ClassName
 }
 
 func (c CppParsedHeader) Empty() bool {
@@ -749,4 +714,5 @@ func (c *CppParsedHeader) AddContentFrom(other *CppParsedHeader) {
 	c.Classes = append(c.Classes, other.Classes...)
 	c.Enums = append(c.Enums, other.Enums...)
 	c.Typedefs = append(c.Typedefs, other.Typedefs...)
+	c.Functions = append(c.Functions, other.Functions...)
 }
