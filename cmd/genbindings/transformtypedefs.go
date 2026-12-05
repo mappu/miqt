@@ -87,4 +87,10 @@ func astTransformTypedefs(parsed *CppParsedHeader) {
 		e.UnderlyingType = applyTypedefs(e.UnderlyingType)
 		parsed.Enums[i] = e
 	}
+
+	// Free function return types and parameters
+	for i, fn := range parsed.Functions {
+		applyTypedefs_Method(&fn)
+		parsed.Functions[i] = fn
+	}
 }

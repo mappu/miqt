@@ -101,7 +101,12 @@ func (p CppParameter) QtClassType() bool {
 		return true
 	}
 
-	if p.ParameterType == "QString" || p.ParameterType == "QByteArray" {
+	// Types that we reproject in Go as primitive types
+	// But in C++ they still need header includes
+	if p.ParameterType == "QString" ||
+		p.ParameterType == "QByteArray" ||
+		p.ParameterType == "QByteArrayView" ||
+		p.ParameterType == "QAnyStringView" {
 		return true
 	}
 
@@ -245,6 +250,7 @@ type CppProperty struct {
 }
 
 type CppMethod struct {
+	ClassName          string       // C++ class name, or empty for a free (non-member) function
 	MethodName         string       // C++ method name, unless OverrideMethodName is set, in which case a nice alternative name
 	OverrideMethodName string       // C++ method name, present only if we changed the target
 	ReturnType         CppParameter // Name not used
@@ -318,9 +324,11 @@ func (nm CppMethod) IsReceiverMethod() bool {
 	return false
 }
 
-func (nm CppMethod) SafeMethodName() string {
+func generateSafeCabiMethodName(methodName string) string {
+
 	// Strip redundant Qt prefix, we know these are all Qt functions
-	tmp := strings.TrimPrefix(nm.MethodName, "qt_")
+	tmp := strings.TrimPrefix(methodName, "qt_")
+	tmp = strings.TrimPrefix(tmp, "Qt::")
 
 	// Operator-overload methods have names not representable in binding
 	// languages. Replace more specific cases first
@@ -371,6 +379,14 @@ func (nm CppMethod) SafeMethodName() string {
 	tmp = regexp.MustCompile(`_([a-z])`).ReplaceAllStringFunc(tmp, func(match string) string { return strings.ToUpper(match[1:]) })
 
 	return tmp
+}
+
+func (nm CppMethod) CabiMethodName() string {
+	return generateSafeCabiMethodName(nm.MethodName)
+}
+
+func (nm CppMethod) OverloadParams() []CppParameter {
+	return nm.Parameters
 }
 
 func (nm CppMethod) IsReadonlyOperator() bool {
@@ -680,10 +696,11 @@ type CppTypedef struct {
 }
 
 type CppParsedHeader struct {
-	Filename string
-	Typedefs []CppTypedef
-	Enums    []CppEnum
-	Classes  []CppClass
+	Filename  string
+	Typedefs  []CppTypedef
+	Enums     []CppEnum
+	Classes   []CppClass
+	Functions []CppMethod // Free functions, i.e. CppMethods with an empty ClassName
 }
 
 func (c CppParsedHeader) Empty() bool {
@@ -695,11 +712,12 @@ func (c CppParsedHeader) Empty() bool {
 			return false
 		}
 	}
-	return len(c.Classes) == 0
+	return len(c.Classes) == 0 && len(c.Functions) == 0
 }
 
 func (c *CppParsedHeader) AddContentFrom(other *CppParsedHeader) {
 	c.Classes = append(c.Classes, other.Classes...)
 	c.Enums = append(c.Enums, other.Enums...)
 	c.Typedefs = append(c.Typedefs, other.Typedefs...)
+	c.Functions = append(c.Functions, other.Functions...)
 }

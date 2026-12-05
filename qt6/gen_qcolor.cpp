@@ -1,3 +1,4 @@
+#include <QAnyStringView>
 #include <QColor>
 #include <QList>
 #include <QRgba64>

@@ -1,4 +1,6 @@
+#include <QAnyStringView>
 #include <QByteArray>
+#include <QByteArrayView>
 #include <QString>
 #include <QByteArray>
 #include <cstring>

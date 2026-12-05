@@ -52,3 +52,52 @@ func TestQIODeviceWriteDataUsesLength(t *testing.T) {
 		t.Fatal("writeData callback does not copy its explicit byte length; an embedded NUL truncates the data")
 	}
 }
+
+// TestFreeFunctionIsCppMethod verifies that free functions are represented as
+// CppMethods with an empty ClassName, and that they emit a plain Go function
+// (no receiver) plus a matching CABI symbol.
+func TestFreeFunctionIsCppMethod(t *testing.T) {
+	fn := CppMethod{
+		MethodName: "qPopulationCount",
+		ReturnType: CppParameter{ParameterType: "uint"},
+		IsStatic:   true,
+		Parameters: []CppParameter{{ParameterName: "v", ParameterType: "uint"}},
+	}
+
+	if fn.ClassName != "" {
+		t.Fatalf("free function has ClassName %q, want empty", fn.ClassName)
+	}
+
+	header := CppParsedHeader{Functions: []CppMethod{fn}}
+	got, err := emitGo(&header, "qalgorithms.h", "qt6")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// No receiver, and the CABI symbol is derived from the method name
+	for _, want := range []string{
+		"func QPopulationCount(v uint) uint {",
+		"C.miqt_qPopulationCount((C.uint)(v))",
+	} {
+		if !strings.Contains(got, want) {
+			t.Fatalf("free function output missing %q:\n%s", want, got)
+		}
+	}
+
+	// Overload renaming must not treat the free function as a class method
+	existing := map[string]struct{}{}
+	astTransformOverloadFunctions(&header, existing)
+	if header.Functions[0].MethodName != "qPopulationCount" {
+		t.Fatalf("free function was renamed to %q without a collision", header.Functions[0].MethodName)
+	}
+
+	// A colliding free function is still renamed
+	header.Functions = append(header.Functions, fn)
+	astTransformOverloadFunctions(&header, existing)
+	if header.Functions[1].MethodName != "QPopulationCount2" {
+		t.Fatalf("colliding free function was renamed to %q, want QPopulationCount2", header.Functions[1].MethodName)
+	}
+	if header.Functions[1].CppCallTarget() != "qPopulationCount" {
+		t.Fatalf("colliding free function calls %q, want the original qPopulationCount", header.Functions[1].CppCallTarget())
+	}
+}

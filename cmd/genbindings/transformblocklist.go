@@ -83,3 +83,26 @@ func astTransformBlocklist(parsed *CppParsedHeader) {
 
 	}
 }
+
+// astTransformBlocklistFunctions filters out free functions using disallowed types.
+func astTransformBlocklistFunctions(parsed *CppParsedHeader) {
+
+	j := 0
+nextFunction:
+	for _, fn := range parsed.Functions {
+		if !AllowFunction(fn) {
+			log.Printf("Blocking function %q(%v): not allowed", fn.MethodName, fn.Parameters)
+			continue nextFunction
+		}
+
+		if err := blocklist_MethodAllowed(&fn); err != nil {
+			log.Printf("Blocking function %q(%v): %s", fn.MethodName, fn.Parameters, err)
+			continue nextFunction
+		}
+
+		// Keep
+		parsed.Functions[j] = fn
+		j++
+	}
+	parsed.Functions = parsed.Functions[:j] // reslice
+}
