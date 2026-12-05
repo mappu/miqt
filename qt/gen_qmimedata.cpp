@@ -12,6 +12,7 @@
 #include <QTimerEvent>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qmimedata.h>
 #include "gen_qmimedata.h"
 

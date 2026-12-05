@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QTranslator>
+#include <new>
 #include <qcoreapplication.h>
 #include "gen_qcoreapplication.h"
 

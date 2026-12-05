@@ -27,6 +27,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qgraphicssvgitem.h>
 #include "gen_qgraphicssvgitem.h"
 

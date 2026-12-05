@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QThread>
+#include <new>
 #include <qabstracteventdispatcher.h>
 #include "gen_qabstracteventdispatcher.h"
 

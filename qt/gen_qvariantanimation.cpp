@@ -13,6 +13,7 @@
 #include <QVariant>
 #include <QVariantAnimation>
 #include <QVector>
+#include <new>
 #include <qvariantanimation.h>
 #include "gen_qvariantanimation.h"
 

@@ -2,6 +2,7 @@
 #include <QMetaContainer>
 #include <QMetaSequence>
 #include <QMetaType>
+#include <new>
 #include <qmetacontainer.h>
 #include "gen_qmetacontainer.h"
 

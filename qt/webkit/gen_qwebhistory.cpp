@@ -9,6 +9,7 @@
 #include <QVariant>
 #include <QWebHistory>
 #include <QWebHistoryItem>
+#include <new>
 #include <qwebhistory.h>
 #include "gen_qwebhistory.h"
 

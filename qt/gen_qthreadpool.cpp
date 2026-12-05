@@ -10,6 +10,7 @@
 #include <QThread>
 #include <QThreadPool>
 #include <QTimerEvent>
+#include <new>
 #include <qthreadpool.h>
 #include "gen_qthreadpool.h"
 

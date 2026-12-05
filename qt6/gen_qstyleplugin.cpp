@@ -9,6 +9,7 @@
 #include <QStyle>
 #include <QStylePlugin>
 #include <QTimerEvent>
+#include <new>
 #include <qstyleplugin.h>
 #include "gen_qstyleplugin.h"
 

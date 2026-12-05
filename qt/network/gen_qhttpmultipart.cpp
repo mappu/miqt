@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qhttpmultipart.h>
 #include "gen_qhttpmultipart.h"
 

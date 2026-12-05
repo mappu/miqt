@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QXYSeries>
+#include <new>
 #include <qlineseries.h>
 #include "gen_qlineseries.h"
 

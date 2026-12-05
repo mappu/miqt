@@ -1,4 +1,5 @@
 #include <QHashSeed>
+#include <new>
 #include <qhashfunctions.h>
 #include "gen_qhashfunctions.h"
 

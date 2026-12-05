@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qnmeasatelliteinfosource.h>
 #include "gen_qnmeasatelliteinfosource.h"
 

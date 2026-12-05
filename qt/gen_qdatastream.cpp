@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QDataStream>
 #include <QIODevice>
+#include <new>
 #include <qdatastream.h>
 #include "gen_qdatastream.h"
 

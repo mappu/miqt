@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTime>
+#include <new>
 #include <qlocale.h>
 #include "gen_qlocale.h"
 

@@ -8,6 +8,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWebHistoryInterface>
+#include <new>
 #include <qwebhistoryinterface.h>
 #include "gen_qwebhistoryinterface.h"
 

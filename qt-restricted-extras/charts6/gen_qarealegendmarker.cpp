@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qarealegendmarker.h>
 #include "gen_qarealegendmarker.h"
 

@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qabstractaxis.h>
 #include "gen_qabstractaxis.h"
 

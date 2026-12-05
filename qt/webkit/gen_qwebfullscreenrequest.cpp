@@ -1,6 +1,7 @@
 #include <QUrl>
 #include <QWebElement>
 #include <QWebFullScreenRequest>
+#include <new>
 #include <qwebfullscreenrequest.h>
 #include "gen_qwebfullscreenrequest.h"
 

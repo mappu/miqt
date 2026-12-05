@@ -10,6 +10,7 @@
 #include <QTimerEvent>
 #include <QWebChannel>
 #include <QWebChannelAbstractTransport>
+#include <new>
 #include <qwebchannel.h>
 #include "gen_qwebchannel.h"
 

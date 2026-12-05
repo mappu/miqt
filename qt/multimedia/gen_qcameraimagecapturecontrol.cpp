@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QVideoFrame>
+#include <new>
 #include <qcameraimagecapturecontrol.h>
 #include "gen_qcameraimagecapturecontrol.h"
 

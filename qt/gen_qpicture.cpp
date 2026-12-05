@@ -11,6 +11,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qpicture.h>
 #include "gen_qpicture.h"
 

@@ -10,6 +10,7 @@
 #include <QTimerEvent>
 #include <QVideoFrame>
 #include <QVideoSink>
+#include <new>
 #include <qvideosink.h>
 #include "gen_qvideosink.h"
 

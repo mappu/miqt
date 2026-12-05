@@ -15,6 +15,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaudiodecoder.h>
 #include "gen_qaudiodecoder.h"
 

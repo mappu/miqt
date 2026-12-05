@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qsslcertificate.h>
 #include "gen_qsslcertificate.h"
 

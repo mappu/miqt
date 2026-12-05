@@ -16,6 +16,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qdnslookup.h>
 #include "gen_qdnslookup.h"
 

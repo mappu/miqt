@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QUndoGroup>
 #include <QUndoStack>
+#include <new>
 #include <qundogroup.h>
 #include "gen_qundogroup.h"
 

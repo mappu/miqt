@@ -1,4 +1,5 @@
 #include <QStringTokenizerBaseBase>
+#include <new>
 #include <qstringtokenizer.h>
 #include "gen_qstringtokenizer.h"
 

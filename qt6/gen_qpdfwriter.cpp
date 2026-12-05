@@ -19,6 +19,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpdfwriter.h>
 #include "gen_qpdfwriter.h"
 

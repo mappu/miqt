@@ -4,6 +4,7 @@
 #include <QRegion>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qregion.h>
 #include "gen_qregion.h"
 

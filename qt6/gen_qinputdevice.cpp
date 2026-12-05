@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qinputdevice.h>
 #include "gen_qinputdevice.h"
 

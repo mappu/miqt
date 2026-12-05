@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qjsengine.h>
 #include "gen_qjsengine.h"
 

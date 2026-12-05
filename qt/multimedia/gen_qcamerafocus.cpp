@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcamerafocus.h>
 #include "gen_qcamerafocus.h"
 

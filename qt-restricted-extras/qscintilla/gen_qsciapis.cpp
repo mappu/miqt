@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsciapis.h>
 #include "gen_qsciapis.h"
 

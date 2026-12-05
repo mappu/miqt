@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediaavailabilitycontrol.h>
 #include "gen_qmediaavailabilitycontrol.h"
 

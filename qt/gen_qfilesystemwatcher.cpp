@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qfilesystemwatcher.h>
 #include "gen_qfilesystemwatcher.h"
 

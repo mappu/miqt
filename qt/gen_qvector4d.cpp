@@ -4,6 +4,7 @@
 #include <QVector2D>
 #include <QVector3D>
 #include <QVector4D>
+#include <new>
 #include <qvector4d.h>
 #include "gen_qvector4d.h"
 

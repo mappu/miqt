@@ -1,6 +1,7 @@
 #include <QColor>
 #include <QColorTransform>
 #include <QRgba64>
+#include <new>
 #include <qcolortransform.h>
 #include "gen_qcolortransform.h"
 

@@ -2,6 +2,7 @@
 #include <QPainter>
 #include <QPalette>
 #include <QPointF>
+#include <new>
 #include <qwt_round_scale_draw.h>
 #include "gen_qwt_round_scale_draw.h"
 

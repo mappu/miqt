@@ -71,6 +71,7 @@
 #define WORKAROUND_INNER_CLASS_DEFINITION_Scintilla__TextRangeFull
 #define WORKAROUND_INNER_CLASS_DEFINITION_Scintilla__TextToFind
 #define WORKAROUND_INNER_CLASS_DEFINITION_Scintilla__TextToFindFull
+#include <new>
 #include <ScintillaEdit.h>
 #include "gen_ScintillaEdit.h"
 

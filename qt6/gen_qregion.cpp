@@ -3,6 +3,7 @@
 #include <QRect>
 #include <QRegion>
 #include <QVariant>
+#include <new>
 #include <qregion.h>
 #include "gen_qregion.h"
 

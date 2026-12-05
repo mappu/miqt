@@ -16,6 +16,7 @@
 #include <QTimerEvent>
 #include <QVBoxLayout>
 #include <QWidget>
+#include <new>
 #include <qboxlayout.h>
 #include "gen_qboxlayout.h"
 

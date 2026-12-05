@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qwt_date.h>
 #include "gen_qwt_date.h"
 

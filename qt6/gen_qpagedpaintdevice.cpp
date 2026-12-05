@@ -4,6 +4,7 @@
 #include <QPageSize>
 #include <QPagedPaintDevice>
 #include <QPaintDevice>
+#include <new>
 #include <qpagedpaintdevice.h>
 #include "gen_qpagedpaintdevice.h"
 

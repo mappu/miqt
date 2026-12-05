@@ -1,4 +1,5 @@
 #include <QTileRules>
+#include <new>
 #include <qdrawutil.h>
 #include "gen_qdrawutil.h"
 

@@ -12,6 +12,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qgraphicsanchorlayout.h>
 #include "gen_qgraphicsanchorlayout.h"
 

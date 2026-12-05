@@ -13,6 +13,7 @@
 #include <QPointF>
 #include <QSizeF>
 #include <QWidget>
+#include <new>
 #include <qgraphicssceneevent.h>
 #include "gen_qgraphicssceneevent.h"
 

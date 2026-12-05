@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qmediarecordercontrol.h>
 #include "gen_qmediarecordercontrol.h"
 

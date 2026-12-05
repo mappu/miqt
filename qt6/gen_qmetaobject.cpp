@@ -11,6 +11,7 @@
 #include <QObject>
 #include <QUntypedBindable>
 #include <QVariant>
+#include <new>
 #include <qmetaobject.h>
 #include "gen_qmetaobject.h"
 

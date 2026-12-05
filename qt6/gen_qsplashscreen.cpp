@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qsplashscreen.h>
 #include "gen_qsplashscreen.h"
 

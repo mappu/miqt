@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qgeolocation.h>
 #include "gen_qgeolocation.h"
 

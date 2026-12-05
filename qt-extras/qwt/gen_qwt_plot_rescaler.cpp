@@ -6,6 +6,7 @@
 #include <QSize>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_plot_rescaler.h>
 #include "gen_qwt_plot_rescaler.h"
 

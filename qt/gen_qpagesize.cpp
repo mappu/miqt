@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qpagesize.h>
 #include "gen_qpagesize.h"
 

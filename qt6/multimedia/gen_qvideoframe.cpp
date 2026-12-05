@@ -9,6 +9,7 @@
 #include <QVideoFrame>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QVideoFrame__PaintOptions
 #include <QVideoFrameFormat>
+#include <new>
 #include <qvideoframe.h>
 #include "gen_qvideoframe.h"
 

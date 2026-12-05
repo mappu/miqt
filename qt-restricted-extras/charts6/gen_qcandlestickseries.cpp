@@ -14,6 +14,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qcandlestickseries.h>
 #include "gen_qcandlestickseries.h"
 

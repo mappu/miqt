@@ -1,3 +1,4 @@
+#include <new>
 #include <qarraydata.h>
 #include "gen_qarraydata.h"
 

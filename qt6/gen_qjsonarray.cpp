@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qjsonarray.h>
 #include "gen_qjsonarray.h"
 

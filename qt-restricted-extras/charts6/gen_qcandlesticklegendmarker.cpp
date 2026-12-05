@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qcandlesticklegendmarker.h>
 #include "gen_qcandlesticklegendmarker.h"
 

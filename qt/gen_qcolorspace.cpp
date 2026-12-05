@@ -3,6 +3,7 @@
 #include <QColorTransform>
 #include <QPointF>
 #include <QVariant>
+#include <new>
 #include <qcolorspace.h>
 #include "gen_qcolorspace.h"
 

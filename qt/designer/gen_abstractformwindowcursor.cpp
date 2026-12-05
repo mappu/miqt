@@ -5,6 +5,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <abstractformwindowcursor.h>
 #include "gen_abstractformwindowcursor.h"
 

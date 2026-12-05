@@ -19,6 +19,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qgraphicseffect.h>
 #include "gen_qgraphicseffect.h"
 

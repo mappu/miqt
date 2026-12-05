@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_thermo.h>
 #include "gen_qwt_thermo.h"
 

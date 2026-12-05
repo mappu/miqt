@@ -18,6 +18,7 @@
 #include <QTimerEvent>
 #include <QVector>
 #include <QWidget>
+#include <new>
 #include <qabstractitemdelegate.h>
 #include "gen_qabstractitemdelegate.h"
 

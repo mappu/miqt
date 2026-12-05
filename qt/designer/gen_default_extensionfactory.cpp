@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <default_extensionfactory.h>
 #include "gen_default_extensionfactory.h"
 

@@ -23,6 +23,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qfilesystemmodel.h>
 #include "gen_qfilesystemmodel.h"
 

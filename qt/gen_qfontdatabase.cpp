@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfontdatabase.h>
 #include "gen_qfontdatabase.h"
 

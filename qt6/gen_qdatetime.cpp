@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QTime>
 #include <QTimeZone>
+#include <new>
 #include <qdatetime.h>
 #include "gen_qdatetime.h"
 

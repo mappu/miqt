@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmimetype.h>
 #include "gen_qmimetype.h"
 

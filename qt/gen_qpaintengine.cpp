@@ -21,6 +21,7 @@
 #include <cstring>
 #include <QTextItem>
 #include <QTransform>
+#include <new>
 #include <qpaintengine.h>
 #include "gen_qpaintengine.h"
 

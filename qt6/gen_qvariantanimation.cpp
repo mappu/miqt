@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QVariantAnimation>
+#include <new>
 #include <qvariantanimation.h>
 #include "gen_qvariantanimation.h"
 

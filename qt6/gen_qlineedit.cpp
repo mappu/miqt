@@ -43,6 +43,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qlineedit.h>
 #include "gen_qlineedit.h"
 

@@ -9,6 +9,7 @@
 #include <QTimerEvent>
 #include <QWebEngineUrlRequestJob>
 #include <QWebEngineUrlSchemeHandler>
+#include <new>
 #include <qwebengineurlschemehandler.h>
 #include "gen_qwebengineurlschemehandler.h"
 

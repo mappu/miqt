@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qdialogbuttonbox.h>
 #include "gen_qdialogbuttonbox.h"
 

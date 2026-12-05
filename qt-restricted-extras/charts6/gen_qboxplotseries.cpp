@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qboxplotseries.h>
 #include "gen_qboxplotseries.h"
 

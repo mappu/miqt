@@ -5,6 +5,7 @@
 #include <QGraphicsLinearLayout>
 #include <QRectF>
 #include <QSizeF>
+#include <new>
 #include <qgraphicslinearlayout.h>
 #include "gen_qgraphicslinearlayout.h"
 

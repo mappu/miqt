@@ -1,4 +1,5 @@
 #include <QList>
+#include <new>
 #include <qwt_scale_engine.h>
 #include "gen_qwt_scale_engine.h"
 

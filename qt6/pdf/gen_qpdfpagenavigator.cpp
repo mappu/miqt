@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpdfpagenavigator.h>
 #include "gen_qpdfpagenavigator.h"
 

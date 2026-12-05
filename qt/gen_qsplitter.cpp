@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qsplitter.h>
 #include "gen_qsplitter.h"
 

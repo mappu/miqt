@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QXYSeries>
+#include <new>
 #include <qsplineseries.h>
 #include "gen_qsplineseries.h"
 

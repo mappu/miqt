@@ -1,5 +1,6 @@
 #include <QColor>
 #include <QVector>
+#include <new>
 #include <qwt_color_map.h>
 #include "gen_qwt_color_map.h"
 

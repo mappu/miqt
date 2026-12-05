@@ -5,6 +5,7 @@
 #include <QUrl>
 #include <QWebDatabase>
 #include <QWebSecurityOrigin>
+#include <new>
 #include <qwebsecurityorigin.h>
 #include "gen_qwebsecurityorigin.h"
 

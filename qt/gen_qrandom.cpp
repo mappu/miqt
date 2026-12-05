@@ -1,5 +1,6 @@
 #include <QRandomGenerator>
 #include <QRandomGenerator64>
+#include <new>
 #include <qrandom.h>
 #include "gen_qrandom.h"
 

@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebSettings>
+#include <new>
 #include <qwebsettings.h>
 #include "gen_qwebsettings.h"
 

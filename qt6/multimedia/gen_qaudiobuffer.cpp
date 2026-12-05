@@ -1,6 +1,7 @@
 #include <QAudioBuffer>
 #include <QAudioFormat>
 #include <QByteArray>
+#include <new>
 #include <qaudiobuffer.h>
 #include "gen_qaudiobuffer.h"
 

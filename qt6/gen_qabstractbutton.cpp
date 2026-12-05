@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qabstractbutton.h>
 #include "gen_qabstractbutton.h"
 

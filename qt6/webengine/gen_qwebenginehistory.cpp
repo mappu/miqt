@@ -17,6 +17,7 @@
 #include <QWebEngineHistory>
 #include <QWebEngineHistoryItem>
 #include <QWebEngineHistoryModel>
+#include <new>
 #include <qwebenginehistory.h>
 #include "gen_qwebenginehistory.h"
 

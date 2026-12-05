@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsound.h>
 #include "gen_qsound.h"
 

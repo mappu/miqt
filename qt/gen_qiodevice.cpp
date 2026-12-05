@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qiodevice.h>
 #include "gen_qiodevice.h"
 

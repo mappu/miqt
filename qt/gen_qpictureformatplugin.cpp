@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpictureformatplugin.h>
 #include "gen_qpictureformatplugin.h"
 

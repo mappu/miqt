@@ -1,3 +1,4 @@
+#include <new>
 #include <qwt_scale_map.h>
 #include "gen_qwt_scale_map.h"
 

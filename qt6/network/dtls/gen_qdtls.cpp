@@ -18,6 +18,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUdpSocket>
+#include <new>
 #include <qdtls.h>
 #include "gen_qdtls.h"
 

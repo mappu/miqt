@@ -1,5 +1,6 @@
 #include <QBitArray>
 #include <QBitRef>
+#include <new>
 #include <qbitarray.h>
 #include "gen_qbitarray.h"
 

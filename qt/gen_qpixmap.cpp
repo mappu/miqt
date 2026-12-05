@@ -19,6 +19,7 @@
 #include <cstring>
 #include <QTransform>
 #include <QVariant>
+#include <new>
 #include <qpixmap.h>
 #include "gen_qpixmap.h"
 

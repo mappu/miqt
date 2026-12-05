@@ -1,3 +1,4 @@
+#include <new>
 #include <qstringbuilder.h>
 #include "gen_qstringbuilder.h"
 

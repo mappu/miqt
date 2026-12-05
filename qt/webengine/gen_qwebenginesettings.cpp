@@ -2,6 +2,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWebEngineSettings>
+#include <new>
 #include <qwebenginesettings.h>
 #include "gen_qwebenginesettings.h"
 

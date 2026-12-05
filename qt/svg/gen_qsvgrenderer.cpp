@@ -16,6 +16,7 @@
 #include <QTimerEvent>
 #include <QTransform>
 #include <QXmlStreamReader>
+#include <new>
 #include <qsvgrenderer.h>
 #include "gen_qsvgrenderer.h"
 

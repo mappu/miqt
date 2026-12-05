@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaudioengine.h>
 #include "gen_qaudioengine.h"
 

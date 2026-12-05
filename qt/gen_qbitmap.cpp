@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTransform>
 #include <QVariant>
+#include <new>
 #include <qbitmap.h>
 #include "gen_qbitmap.h"
 

@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qkeysequenceedit.h>
 #include "gen_qkeysequenceedit.h"
 

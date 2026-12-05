@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfiledevice.h>
 #include "gen_qfiledevice.h"
 

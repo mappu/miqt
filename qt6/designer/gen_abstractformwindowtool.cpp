@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <abstractformwindowtool.h>
 #include "gen_abstractformwindowtool.h"
 

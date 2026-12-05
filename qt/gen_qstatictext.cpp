@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QTextOption>
 #include <QTransform>
+#include <new>
 #include <qstatictext.h>
 #include "gen_qstatictext.h"
 

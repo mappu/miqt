@@ -1,4 +1,5 @@
 #include <QVector>
+#include <new>
 #include <qwt_spline.h>
 #include "gen_qwt_spline.h"
 

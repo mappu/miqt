@@ -15,6 +15,7 @@
 #include <QTimerEvent>
 #include <QVector>
 #include <QWidget>
+#include <new>
 #include <qwt_dyngrid_layout.h>
 #include "gen_qwt_dyngrid_layout.h"
 

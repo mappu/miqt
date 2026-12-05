@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qradiodatacontrol.h>
 #include "gen_qradiodatacontrol.h"
 

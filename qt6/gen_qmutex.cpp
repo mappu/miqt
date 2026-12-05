@@ -1,6 +1,7 @@
 #include <QBasicMutex>
 #include <QMutex>
 #include <QRecursiveMutex>
+#include <new>
 #include <qmutex.h>
 #include "gen_qmutex.h"
 

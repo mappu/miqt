@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qdockwidget.h>
 #include "gen_qdockwidget.h"
 

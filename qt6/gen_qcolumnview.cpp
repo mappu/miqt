@@ -49,6 +49,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcolumnview.h>
 #include "gen_qcolumnview.h"
 

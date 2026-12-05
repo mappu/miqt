@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcalendar.h>
 #include "gen_qcalendar.h"
 

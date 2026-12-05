@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediaaudioprobecontrol.h>
 #include "gen_qmediaaudioprobecontrol.h"
 

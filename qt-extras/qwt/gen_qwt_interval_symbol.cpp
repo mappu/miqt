@@ -3,6 +3,7 @@
 #include <QPainter>
 #include <QPen>
 #include <QPointF>
+#include <new>
 #include <qwt_interval_symbol.h>
 #include "gen_qwt_interval_symbol.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVector>
+#include <new>
 #include <qwt_plot_curve.h>
 #include "gen_qwt_plot_curve.h"
 

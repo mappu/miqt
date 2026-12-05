@@ -41,6 +41,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qmessagebox.h>
 #include "gen_qmessagebox.h"
 

@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qmediastreamscontrol.h>
 #include "gen_qmediastreamscontrol.h"
 

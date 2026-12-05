@@ -42,6 +42,7 @@
 #include <QWebView>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwebview.h>
 #include "gen_qwebview.h"
 

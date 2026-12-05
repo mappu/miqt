@@ -14,6 +14,7 @@
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebPluginFactory__ExtensionReturn
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebPluginFactory__MimeType
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebPluginFactory__Plugin
+#include <new>
 #include <qwebpluginfactory.h>
 #include "gen_qwebpluginfactory.h"
 

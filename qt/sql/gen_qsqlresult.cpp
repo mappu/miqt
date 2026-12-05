@@ -7,6 +7,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qsqlresult.h>
 #include "gen_qsqlresult.h"
 

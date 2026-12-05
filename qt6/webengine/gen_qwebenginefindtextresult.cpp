@@ -1,4 +1,5 @@
 #include <QWebEngineFindTextResult>
+#include <new>
 #include <qwebenginefindtextresult.h>
 #include "gen_qwebenginefindtextresult.h"
 

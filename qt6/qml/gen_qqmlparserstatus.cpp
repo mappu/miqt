@@ -1,4 +1,5 @@
 #include <QQmlParserStatus>
+#include <new>
 #include <qqmlparserstatus.h>
 #include "gen_qqmlparserstatus.h"
 

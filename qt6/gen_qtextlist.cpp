@@ -14,6 +14,7 @@
 #include <QTextListFormat>
 #include <QTextObject>
 #include <QTimerEvent>
+#include <new>
 #include <qtextlist.h>
 #include "gen_qtextlist.h"
 

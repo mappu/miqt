@@ -1,4 +1,5 @@
 #include <QDeadlineTimer>
+#include <new>
 #include <qdeadlinetimer.h>
 #include "gen_qdeadlinetimer.h"
 

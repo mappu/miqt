@@ -1,3 +1,4 @@
+#include <new>
 #include <qpdfnamespace.h>
 #include "gen_qpdfnamespace.h"
 

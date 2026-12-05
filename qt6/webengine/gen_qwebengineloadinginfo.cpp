@@ -3,6 +3,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineLoadingInfo>
+#include <new>
 #include <qwebengineloadinginfo.h>
 #include "gen_qwebengineloadinginfo.h"
 

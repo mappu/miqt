@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qcameraviewfindersettingscontrol.h>
 #include "gen_qcameraviewfindersettingscontrol.h"
 

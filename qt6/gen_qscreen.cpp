@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTransform>
+#include <new>
 #include <qscreen.h>
 #include "gen_qscreen.h"
 

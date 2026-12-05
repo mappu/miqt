@@ -38,6 +38,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qprogressdialog.h>
 #include "gen_qprogressdialog.h"
 

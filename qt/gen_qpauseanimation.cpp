@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpauseanimation.h>
 #include "gen_qpauseanimation.h"
 

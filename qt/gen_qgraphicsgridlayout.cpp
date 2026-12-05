@@ -5,6 +5,7 @@
 #include <QGraphicsLayoutItem>
 #include <QRectF>
 #include <QSizeF>
+#include <new>
 #include <qgraphicsgridlayout.h>
 #include "gen_qgraphicsgridlayout.h"
 

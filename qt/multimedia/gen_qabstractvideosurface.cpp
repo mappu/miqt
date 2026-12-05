@@ -12,6 +12,7 @@
 #include <QTimerEvent>
 #include <QVideoFrame>
 #include <QVideoSurfaceFormat>
+#include <new>
 #include <qabstractvideosurface.h>
 #include "gen_qabstractvideosurface.h"
 

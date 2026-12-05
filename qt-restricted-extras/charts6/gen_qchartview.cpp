@@ -42,6 +42,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qchartview.h>
 #include "gen_qchartview.h"
 

@@ -1,3 +1,4 @@
+#include <new>
 #include <qwt_curve_fitter.h>
 #include "gen_qwt_curve_fitter.h"
 

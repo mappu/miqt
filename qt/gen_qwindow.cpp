@@ -31,6 +31,7 @@
 #include <QTouchEvent>
 #include <QWheelEvent>
 #include <QWindow>
+#include <new>
 #include <qwindow.h>
 #include "gen_qwindow.h"
 

@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWebChannelAbstractTransport>
+#include <new>
 #include <qwebchannelabstracttransport.h>
 #include "gen_qwebchannelabstracttransport.h"
 

@@ -1,6 +1,7 @@
 #include <QByteArray>
 #include <QCryptographicHash>
 #include <QIODevice>
+#include <new>
 #include <qcryptographichash.h>
 #include "gen_qcryptographichash.h"
 

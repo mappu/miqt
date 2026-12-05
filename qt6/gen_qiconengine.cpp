@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qiconengine.h>
 #include "gen_qiconengine.h"
 

@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qanimationgroup.h>
 #include "gen_qanimationgroup.h"
 

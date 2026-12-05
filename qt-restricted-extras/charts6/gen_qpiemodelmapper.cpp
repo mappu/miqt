@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qpiemodelmapper.h>
 #include "gen_qpiemodelmapper.h"
 

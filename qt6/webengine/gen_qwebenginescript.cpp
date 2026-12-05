@@ -3,6 +3,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineScript>
+#include <new>
 #include <qwebenginescript.h>
 #include "gen_qwebenginescript.h"
 

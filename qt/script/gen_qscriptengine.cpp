@@ -19,6 +19,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qscriptengine.h>
 #include "gen_qscriptengine.h"
 

@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcameracapturebufferformatcontrol.h>
 #include "gen_qcameracapturebufferformatcontrol.h"
 

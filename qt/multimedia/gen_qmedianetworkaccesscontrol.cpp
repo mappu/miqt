@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmedianetworkaccesscontrol.h>
 #include "gen_qmedianetworkaccesscontrol.h"
 

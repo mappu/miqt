@@ -8,6 +8,7 @@
 #define WORKAROUND_INNER_CLASS_DEFINITION_QTextCodec__ConverterState
 #include <QTextDecoder>
 #include <QTextEncoder>
+#include <new>
 #include <qtextcodec.h>
 #include "gen_qtextcodec.h"
 

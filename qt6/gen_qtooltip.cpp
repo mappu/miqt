@@ -7,6 +7,7 @@
 #include <cstring>
 #include <QToolTip>
 #include <QWidget>
+#include <new>
 #include <qtooltip.h>
 #include "gen_qtooltip.h"
 

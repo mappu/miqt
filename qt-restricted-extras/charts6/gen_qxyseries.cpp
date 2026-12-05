@@ -17,6 +17,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QXYSeries>
+#include <new>
 #include <qxyseries.h>
 #include "gen_qxyseries.h"
 

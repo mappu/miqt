@@ -49,6 +49,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qlistview.h>
 #include "gen_qlistview.h"
 

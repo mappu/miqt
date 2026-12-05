@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerdiff.h>
 #include "gen_qscilexerdiff.h"
 

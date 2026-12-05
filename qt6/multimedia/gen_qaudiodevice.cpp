@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qaudiodevice.h>
 #include "gen_qaudiodevice.h"
 

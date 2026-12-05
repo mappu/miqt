@@ -22,6 +22,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qabstractitemmodel.h>
 #include "gen_qabstractitemmodel.h"
 

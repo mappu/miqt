@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QTranslator>
+#include <new>
 #include <qtranslator.h>
 #include "gen_qtranslator.h"
 

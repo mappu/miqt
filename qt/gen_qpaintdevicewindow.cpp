@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QSurface>
 #include <QWindow>
+#include <new>
 #include <qpaintdevicewindow.h>
 #include "gen_qpaintdevicewindow.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qgeopositioninfosourcefactory.h>
 #include "gen_qgeopositioninfosourcefactory.h"
 

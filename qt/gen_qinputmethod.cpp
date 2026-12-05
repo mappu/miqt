@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTransform>
 #include <QVariant>
+#include <new>
 #include <qinputmethod.h>
 #include "gen_qinputmethod.h"
 

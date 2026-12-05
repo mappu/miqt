@@ -18,6 +18,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qqmlengine.h>
 #include "gen_qqmlengine.h"
 

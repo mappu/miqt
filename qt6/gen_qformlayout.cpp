@@ -15,6 +15,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qformlayout.h>
 #include "gen_qformlayout.h"
 

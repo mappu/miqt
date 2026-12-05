@@ -1,3 +1,4 @@
+#include <new>
 #include <qwt_interval.h>
 #include "gen_qwt_interval.h"
 

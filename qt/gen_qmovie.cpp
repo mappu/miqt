@@ -16,6 +16,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qmovie.h>
 #include "gen_qmovie.h"
 

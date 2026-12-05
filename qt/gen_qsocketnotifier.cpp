@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsocketnotifier.h>
 #include "gen_qsocketnotifier.h"
 

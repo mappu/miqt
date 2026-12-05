@@ -23,6 +23,7 @@
 #include <QWidget>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtEventPattern__KeyPattern
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtEventPattern__MousePattern
+#include <new>
 #include <qwt_plot_picker.h>
 #include "gen_qwt_plot_picker.h"
 

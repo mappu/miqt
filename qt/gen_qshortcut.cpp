@@ -10,6 +10,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qshortcut.h>
 #include "gen_qshortcut.h"
 

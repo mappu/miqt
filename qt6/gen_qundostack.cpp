@@ -10,6 +10,7 @@
 #include <QTimerEvent>
 #include <QUndoCommand>
 #include <QUndoStack>
+#include <new>
 #include <qundostack.h>
 #include "gen_qundostack.h"
 

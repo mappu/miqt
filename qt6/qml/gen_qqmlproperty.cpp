@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qqmlproperty.h>
 #include "gen_qqmlproperty.h"
 

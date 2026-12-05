@@ -12,6 +12,7 @@
 #include <QSurface>
 #include <QSurfaceFormat>
 #include <QTimerEvent>
+#include <new>
 #include <qoffscreensurface.h>
 #include "gen_qoffscreensurface.h"
 

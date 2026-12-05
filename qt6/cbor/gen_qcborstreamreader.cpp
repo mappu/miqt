@@ -2,6 +2,7 @@
 #include <QCborError>
 #include <QCborStreamReader>
 #include <QIODevice>
+#include <new>
 #include <qcborstreamreader.h>
 #include "gen_qcborstreamreader.h"
 

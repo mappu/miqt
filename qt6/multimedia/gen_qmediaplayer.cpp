@@ -15,6 +15,7 @@
 #include <QTimerEvent>
 #include <QUrl>
 #include <QVideoSink>
+#include <new>
 #include <qmediaplayer.h>
 #include "gen_qmediaplayer.h"
 

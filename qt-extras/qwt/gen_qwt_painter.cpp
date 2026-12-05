@@ -15,6 +15,7 @@
 #include <cstring>
 #include <QTextDocument>
 #include <QWidget>
+#include <new>
 #include <qwt_painter.h>
 #include "gen_qwt_painter.h"
 

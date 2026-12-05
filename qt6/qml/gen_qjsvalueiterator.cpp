@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qjsvalueiterator.h>
 #include "gen_qjsvalueiterator.h"
 

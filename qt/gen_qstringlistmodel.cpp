@@ -19,6 +19,7 @@
 #include <QStringListModel>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qstringlistmodel.h>
 #include "gen_qstringlistmodel.h"
 

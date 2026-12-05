@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qqmlfile.h>
 #include "gen_qqmlfile.h"
 

@@ -26,6 +26,7 @@
 #include <QTimerEvent>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qtextdocument.h>
 #include "gen_qtextdocument.h"
 

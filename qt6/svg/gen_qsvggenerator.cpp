@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QSvgGenerator>
+#include <new>
 #include <qsvggenerator.h>
 #include "gen_qsvggenerator.h"
 

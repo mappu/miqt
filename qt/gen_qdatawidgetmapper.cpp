@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qdatawidgetmapper.h>
 #include "gen_qdatawidgetmapper.h"
 

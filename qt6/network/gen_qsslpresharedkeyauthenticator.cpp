@@ -1,5 +1,6 @@
 #include <QByteArray>
 #include <QSslPreSharedKeyAuthenticator>
+#include <new>
 #include <qsslpresharedkeyauthenticator.h>
 #include "gen_qsslpresharedkeyauthenticator.h"
 

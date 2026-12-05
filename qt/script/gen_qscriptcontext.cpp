@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qscriptcontext.h>
 #include "gen_qscriptcontext.h"
 

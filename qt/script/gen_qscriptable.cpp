@@ -2,6 +2,7 @@
 #include <QScriptEngine>
 #include <QScriptValue>
 #include <QScriptable>
+#include <new>
 #include <qscriptable.h>
 #include "gen_qscriptable.h"
 

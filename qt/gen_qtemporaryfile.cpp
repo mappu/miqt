@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTemporaryFile>
 #include <QTimerEvent>
+#include <new>
 #include <qtemporaryfile.h>
 #include "gen_qtemporaryfile.h"
 

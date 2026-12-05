@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qimageencodercontrol.h>
 #include "gen_qimageencodercontrol.h"
 

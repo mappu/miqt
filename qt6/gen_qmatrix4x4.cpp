@@ -8,6 +8,7 @@
 #include <QVariant>
 #include <QVector3D>
 #include <QVector4D>
+#include <new>
 #include <qmatrix4x4.h>
 #include "gen_qmatrix4x4.h"
 

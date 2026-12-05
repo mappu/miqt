@@ -4,6 +4,7 @@
 #include <QSize>
 #include <QVariant>
 #include <QVideoSurfaceFormat>
+#include <new>
 #include <qvideosurfaceformat.h>
 #include "gen_qvideosurfaceformat.h"
 

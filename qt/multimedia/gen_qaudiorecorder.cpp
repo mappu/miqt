@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaudiorecorder.h>
 #include "gen_qaudiorecorder.h"
 

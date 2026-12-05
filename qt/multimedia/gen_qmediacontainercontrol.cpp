@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediacontainercontrol.h>
 #include "gen_qmediacontainercontrol.h"
 

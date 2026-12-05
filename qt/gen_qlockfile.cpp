@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qlockfile.h>
 #include "gen_qlockfile.h"
 

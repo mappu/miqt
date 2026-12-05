@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qqmlincubator.h>
 #include "gen_qqmlincubator.h"
 

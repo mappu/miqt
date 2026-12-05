@@ -56,6 +56,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtablewidget.h>
 #include "gen_qtablewidget.h"
 

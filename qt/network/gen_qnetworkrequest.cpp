@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qnetworkrequest.h>
 #include "gen_qnetworkrequest.h"
 

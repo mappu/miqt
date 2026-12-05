@@ -48,6 +48,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qgraphicsview.h>
 #include "gen_qgraphicsview.h"
 

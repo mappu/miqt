@@ -1,6 +1,7 @@
 #include <QReadLocker>
 #include <QReadWriteLock>
 #include <QWriteLocker>
+#include <new>
 #include <qreadwritelock.h>
 #include "gen_qreadwritelock.h"
 

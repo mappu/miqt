@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qcompleter.h>
 #include "gen_qcompleter.h"
 

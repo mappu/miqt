@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QStyleHints>
+#include <new>
 #include <qstylehints.h>
 #include "gen_qstylehints.h"
 

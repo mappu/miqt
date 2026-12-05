@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qregularexpression.h>
 #include "gen_qregularexpression.h"
 

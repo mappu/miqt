@@ -22,6 +22,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsortfilterproxymodel.h>
 #include "gen_qsortfilterproxymodel.h"
 

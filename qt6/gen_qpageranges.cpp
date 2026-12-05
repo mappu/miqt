@@ -4,6 +4,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qpageranges.h>
 #include "gen_qpageranges.h"
 

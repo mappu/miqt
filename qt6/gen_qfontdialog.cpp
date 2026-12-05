@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qfontdialog.h>
 #include "gen_qfontdialog.h"
 

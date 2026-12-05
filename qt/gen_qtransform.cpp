@@ -9,6 +9,7 @@
 #include <QRegion>
 #include <QTransform>
 #include <QVariant>
+#include <new>
 #include <qtransform.h>
 #include "gen_qtransform.h"
 

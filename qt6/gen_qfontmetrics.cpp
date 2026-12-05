@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTextOption>
+#include <new>
 #include <qfontmetrics.h>
 #include "gen_qfontmetrics.h"
 

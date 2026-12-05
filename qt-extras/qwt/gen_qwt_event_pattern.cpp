@@ -3,6 +3,7 @@
 #include <QVector>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtEventPattern__KeyPattern
 #define WORKAROUND_INNER_CLASS_DEFINITION_QwtEventPattern__MousePattern
+#include <new>
 #include <qwt_event_pattern.h>
 #include "gen_qwt_event_pattern.h"
 

@@ -13,6 +13,7 @@
 #include <QRectF>
 #include <QSize>
 #include <QTextItem>
+#include <new>
 #include <qwt_null_paintdevice.h>
 #include "gen_qwt_null_paintdevice.h"
 

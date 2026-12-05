@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_plot_glcanvas.h>
 #include "gen_qwt_plot_glcanvas.h"
 

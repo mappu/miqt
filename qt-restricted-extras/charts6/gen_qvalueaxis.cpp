@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QValueAxis>
+#include <new>
 #include <qvalueaxis.h>
 #include "gen_qvalueaxis.h"
 

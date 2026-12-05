@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QWidget>
 #include <QWidgetAction>
+#include <new>
 #include <qwidgetaction.h>
 #include "gen_qwidgetaction.h"
 

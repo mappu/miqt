@@ -1,6 +1,7 @@
 #include <QFont>
 #include <QPainter>
 #include <QPalette>
+#include <new>
 #include <qwt_abstract_scale_draw.h>
 #include "gen_qwt_abstract_scale_draw.h"
 

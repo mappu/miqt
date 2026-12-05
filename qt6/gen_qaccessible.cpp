@@ -29,6 +29,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QWindow>
+#include <new>
 #include <qaccessible.h>
 #include "gen_qaccessible.h"
 

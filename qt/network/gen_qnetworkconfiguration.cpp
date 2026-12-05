@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qnetworkconfiguration.h>
 #include "gen_qnetworkconfiguration.h"
 

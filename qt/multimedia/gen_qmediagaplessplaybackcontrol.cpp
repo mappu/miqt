@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qmediagaplessplaybackcontrol.h>
 #include "gen_qmediagaplessplaybackcontrol.h"
 

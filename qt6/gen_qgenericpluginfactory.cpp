@@ -4,6 +4,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qgenericpluginfactory.h>
 #include "gen_qgenericpluginfactory.h"
 

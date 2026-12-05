@@ -15,6 +15,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qobjectdefs.h>
 #include "gen_qobjectdefs.h"
 

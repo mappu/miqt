@@ -4,6 +4,7 @@
 #include <QMetaObject>
 #include <QMetaType>
 #include <QPartialOrdering>
+#include <new>
 #include <qmetatype.h>
 #include "gen_qmetatype.h"
 

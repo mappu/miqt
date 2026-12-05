@@ -2,6 +2,7 @@
 #include <QColor>
 #include <QPen>
 #include <QSizeF>
+#include <new>
 #include <qwt_plot_grid.h>
 #include "gen_qwt_plot_grid.h"
 

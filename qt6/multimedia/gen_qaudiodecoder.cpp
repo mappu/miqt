@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qaudiodecoder.h>
 #include "gen_qaudiodecoder.h"
 

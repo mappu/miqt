@@ -5,6 +5,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineCertificateError>
+#include <new>
 #include <qwebenginecertificateerror.h>
 #include "gen_qwebenginecertificateerror.h"
 

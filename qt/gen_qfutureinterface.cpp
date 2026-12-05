@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QThreadPool>
+#include <new>
 #include <qfutureinterface.h>
 #include "gen_qfutureinterface.h"
 

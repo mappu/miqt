@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVector>
+#include <new>
 #include <qpdfsearchresult.h>
 #include "gen_qpdfsearchresult.h"
 

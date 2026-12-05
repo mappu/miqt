@@ -2,6 +2,7 @@
 #include <QMutex>
 #include <QReadWriteLock>
 #include <QWaitCondition>
+#include <new>
 #include <qwaitcondition.h>
 #include "gen_qwaitcondition.h"
 

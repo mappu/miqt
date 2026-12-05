@@ -1,5 +1,6 @@
 #include <QSizePolicy>
 #include <QVariant>
+#include <new>
 #include <qsizepolicy.h>
 #include "gen_qsizepolicy.h"
 

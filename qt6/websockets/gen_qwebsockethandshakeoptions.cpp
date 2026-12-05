@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWebSocketHandshakeOptions>
+#include <new>
 #include <qwebsockethandshakeoptions.h>
 #include "gen_qwebsockethandshakeoptions.h"
 

@@ -24,6 +24,7 @@
 #include <QVariant>
 #include <QVector>
 #include <QWidget>
+#include <new>
 #include <qitemdelegate.h>
 #include "gen_qitemdelegate.h"
 

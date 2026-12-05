@@ -1,5 +1,6 @@
 #include <QUrl>
 #include <QWebEngineFullScreenRequest>
+#include <new>
 #include <qwebenginefullscreenrequest.h>
 #include "gen_qwebenginefullscreenrequest.h"
 

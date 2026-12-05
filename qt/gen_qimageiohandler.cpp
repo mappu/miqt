@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qimageiohandler.h>
 #include "gen_qimageiohandler.h"
 

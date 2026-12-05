@@ -7,6 +7,7 @@
 #include <cstring>
 #include <QVariant>
 #include <QVideoEncoderSettings>
+#include <new>
 #include <qmediaencodersettings.h>
 #include "gen_qmediaencodersettings.h"
 

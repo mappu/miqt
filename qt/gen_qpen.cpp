@@ -3,6 +3,7 @@
 #include <QPen>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qpen.h>
 #include "gen_qpen.h"
 

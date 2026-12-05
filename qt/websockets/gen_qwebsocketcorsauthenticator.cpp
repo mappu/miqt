@@ -2,6 +2,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWebSocketCorsAuthenticator>
+#include <new>
 #include <qwebsocketcorsauthenticator.h>
 #include "gen_qwebsocketcorsauthenticator.h"
 

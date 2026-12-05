@@ -1,3 +1,4 @@
+#include <new>
 #include <qvarlengtharray.h>
 #include "gen_qvarlengtharray.h"
 

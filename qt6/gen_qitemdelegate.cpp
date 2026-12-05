@@ -23,6 +23,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qitemdelegate.h>
 #include "gen_qitemdelegate.h"
 

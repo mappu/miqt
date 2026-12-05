@@ -1,4 +1,5 @@
 #include <QLinkedListData>
+#include <new>
 #include <qlinkedlist.h>
 #include "gen_qlinkedlist.h"
 

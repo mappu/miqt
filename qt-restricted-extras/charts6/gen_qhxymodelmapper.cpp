@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QXYModelMapper>
 #include <QXYSeries>
+#include <new>
 #include <qhxymodelmapper.h>
 #include "gen_qhxymodelmapper.h"
 

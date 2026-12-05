@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVersionNumber>
+#include <new>
 #include <qlibraryinfo.h>
 #include "gen_qlibraryinfo.h"
 

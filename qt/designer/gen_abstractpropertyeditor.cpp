@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <abstractpropertyeditor.h>
 #include "gen_abstractpropertyeditor.h"
 

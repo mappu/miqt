@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qgeocoordinate.h>
 #include "gen_qgeocoordinate.h"
 

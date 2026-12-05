@@ -1,3 +1,4 @@
+#include <new>
 #include <qfloat16.h>
 #include "gen_qfloat16.h"
 

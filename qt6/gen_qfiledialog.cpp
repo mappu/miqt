@@ -42,6 +42,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qfiledialog.h>
 #include "gen_qfiledialog.h"
 

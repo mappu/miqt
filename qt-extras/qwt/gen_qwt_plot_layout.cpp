@@ -1,5 +1,6 @@
 #include <QRectF>
 #include <QSize>
+#include <new>
 #include <qwt_plot_layout.h>
 #include "gen_qwt_plot_layout.h"
 

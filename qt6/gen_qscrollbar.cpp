@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qscrollbar.h>
 #include "gen_qscrollbar.h"
 

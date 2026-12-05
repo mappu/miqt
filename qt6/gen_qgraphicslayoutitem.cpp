@@ -3,6 +3,7 @@
 #include <QRectF>
 #include <QSizeF>
 #include <QSizePolicy>
+#include <new>
 #include <qgraphicslayoutitem.h>
 #include "gen_qgraphicslayoutitem.h"
 

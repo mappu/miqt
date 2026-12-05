@@ -1,3 +1,4 @@
+#include <new>
 #include <qglobalstatic.h>
 #include "gen_qglobalstatic.h"
 

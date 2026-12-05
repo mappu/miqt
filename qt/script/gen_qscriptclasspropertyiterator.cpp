@@ -1,6 +1,7 @@
 #include <QScriptClassPropertyIterator>
 #include <QScriptString>
 #include <QScriptValue>
+#include <new>
 #include <qscriptclasspropertyiterator.h>
 #include "gen_qscriptclasspropertyiterator.h"
 

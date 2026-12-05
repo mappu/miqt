@@ -42,6 +42,7 @@
 #include <QWebPage>
 #include <QWebSettings>
 #include <QWidget>
+#include <new>
 #include <qgraphicswebview.h>
 #include "gen_qgraphicswebview.h"
 

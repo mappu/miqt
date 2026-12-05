@@ -1,6 +1,7 @@
 #include <QAction>
 #include <QDesignerFormEditorInterface>
 #include <QDesignerFormEditorPluginInterface>
+#include <new>
 #include <abstractformeditorplugin.h>
 #include "gen_abstractformeditorplugin.h"
 

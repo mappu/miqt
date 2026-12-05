@@ -40,6 +40,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qlabel.h>
 #include "gen_qlabel.h"
 

@@ -4,6 +4,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qhostinfo.h>
 #include "gen_qhostinfo.h"
 

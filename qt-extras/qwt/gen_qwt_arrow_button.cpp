@@ -33,6 +33,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_arrow_button.h>
 #include "gen_qwt_arrow_button.h"
 

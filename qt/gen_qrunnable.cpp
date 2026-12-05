@@ -1,4 +1,5 @@
 #include <QRunnable>
+#include <new>
 #include <qrunnable.h>
 #include "gen_qrunnable.h"
 

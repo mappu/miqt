@@ -1,3 +1,4 @@
+#include <new>
 #include <qwt_system_clock.h>
 #include "gen_qwt_system_clock.h"
 

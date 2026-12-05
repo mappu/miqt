@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfuturewatcher.h>
 #include "gen_qfuturewatcher.h"
 

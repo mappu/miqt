@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerpascal.h>
 #include "gen_qscilexerpascal.h"
 

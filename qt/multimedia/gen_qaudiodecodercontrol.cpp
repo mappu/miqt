@@ -9,6 +9,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qaudiodecodercontrol.h>
 #include "gen_qaudiodecodercontrol.h"
 

@@ -1,4 +1,5 @@
 #include <QElapsedTimer>
+#include <new>
 #include <qelapsedtimer.h>
 #include "gen_qelapsedtimer.h"
 

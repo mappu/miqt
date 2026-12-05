@@ -10,6 +10,7 @@
 #include <QUntypedBindable>
 #include <QUntypedPropertyBinding>
 #include <QUntypedPropertyData>
+#include <new>
 #include <qproperty.h>
 #include "gen_qproperty.h"
 

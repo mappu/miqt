@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpercentbarseries.h>
 #include "gen_qpercentbarseries.h"
 

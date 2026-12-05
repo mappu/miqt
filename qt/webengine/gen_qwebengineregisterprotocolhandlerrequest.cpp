@@ -3,6 +3,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineRegisterProtocolHandlerRequest>
+#include <new>
 #include <qwebengineregisterprotocolhandlerrequest.h>
 #include "gen_qwebengineregisterprotocolhandlerrequest.h"
 

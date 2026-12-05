@@ -1,4 +1,5 @@
 #include <QVector>
+#include <new>
 #include <qwt_samples.h>
 #include "gen_qwt_samples.h"
 

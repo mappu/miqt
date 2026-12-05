@@ -11,6 +11,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTimerEvent>
+#include <new>
 #include <qtcpserver.h>
 #include "gen_qtcpserver.h"
 

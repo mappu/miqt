@@ -6,6 +6,7 @@
 #include <cstring>
 #include <QWhatsThis>
 #include <QWidget>
+#include <new>
 #include <qwhatsthis.h>
 #include "gen_qwhatsthis.h"
 

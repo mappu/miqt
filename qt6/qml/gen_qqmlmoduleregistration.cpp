@@ -1,4 +1,5 @@
 #include <QQmlModuleRegistration>
+#include <new>
 #include <qqmlmoduleregistration.h>
 #include "gen_qqmlmoduleregistration.h"
 

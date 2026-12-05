@@ -40,6 +40,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcalendarwidget.h>
 #include "gen_qcalendarwidget.h"
 

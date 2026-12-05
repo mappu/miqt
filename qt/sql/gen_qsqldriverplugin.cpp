@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsqldriverplugin.h>
 #include "gen_qsqldriverplugin.h"
 

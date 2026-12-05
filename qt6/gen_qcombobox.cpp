@@ -45,6 +45,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcombobox.h>
 #include "gen_qcombobox.h"
 

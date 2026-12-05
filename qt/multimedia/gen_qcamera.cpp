@@ -22,6 +22,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVideoWidget>
+#include <new>
 #include <qcamera.h>
 #include "gen_qcamera.h"
 

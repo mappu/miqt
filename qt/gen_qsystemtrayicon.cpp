@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QSystemTrayIcon>
 #include <QTimerEvent>
+#include <new>
 #include <qsystemtrayicon.h>
 #include "gen_qsystemtrayicon.h"
 

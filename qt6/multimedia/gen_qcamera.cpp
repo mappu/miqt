@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qcamera.h>
 #include "gen_qcamera.h"
 

@@ -7,6 +7,7 @@
 #include <QTextDocument>
 #include <QTextDocumentFragment>
 #include <QTextDocumentWriter>
+#include <new>
 #include <qtextdocumentwriter.h>
 #include "gen_qtextdocumentwriter.h"
 

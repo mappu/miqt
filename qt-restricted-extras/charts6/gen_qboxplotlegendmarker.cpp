@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qboxplotlegendmarker.h>
 #include "gen_qboxplotlegendmarker.h"
 

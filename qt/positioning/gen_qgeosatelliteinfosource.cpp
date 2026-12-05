@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qgeosatelliteinfosource.h>
 #include "gen_qgeosatelliteinfosource.h"
 

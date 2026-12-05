@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <abstractwidgetdatabase.h>
 #include "gen_abstractwidgetdatabase.h"
 

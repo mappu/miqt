@@ -7,6 +7,7 @@
 #include <cstring>
 #include <QVideoWidgetControl>
 #include <QWidget>
+#include <new>
 #include <qvideowidgetcontrol.h>
 #include "gen_qvideowidgetcontrol.h"
 

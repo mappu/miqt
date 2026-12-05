@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qqmlextensionplugin.h>
 #include "gen_qqmlextensionplugin.h"
 

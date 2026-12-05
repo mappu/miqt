@@ -39,6 +39,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qfontcombobox.h>
 #include "gen_qfontcombobox.h"
 

@@ -4,6 +4,7 @@
 #include <QGraphicsLayoutItem>
 #include <QRectF>
 #include <QSizeF>
+#include <new>
 #include <qgraphicslayout.h>
 #include "gen_qgraphicslayout.h"
 

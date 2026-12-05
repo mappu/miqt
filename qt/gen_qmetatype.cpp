@@ -3,6 +3,7 @@
 #include <QDebug>
 #include <QMetaObject>
 #include <QMetaType>
+#include <new>
 #include <qmetatype.h>
 #include "gen_qmetatype.h"
 

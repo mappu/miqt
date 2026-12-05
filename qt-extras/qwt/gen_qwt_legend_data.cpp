@@ -1,5 +1,6 @@
 #include <QMap>
 #include <QVariant>
+#include <new>
 #include <qwt_legend_data.h>
 #include "gen_qwt_legend_data.h"
 

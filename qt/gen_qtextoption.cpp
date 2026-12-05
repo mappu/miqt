@@ -2,6 +2,7 @@
 #include <QList>
 #include <QTextOption>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QTextOption__Tab
+#include <new>
 #include <qtextoption.h>
 #include "gen_qtextoption.h"
 

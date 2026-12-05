@@ -2,6 +2,7 @@
 #include <QQmlEngineExtensionInterface>
 #include <QQmlExtensionInterface>
 #include <QQmlTypesExtensionInterface>
+#include <new>
 #include <qqmlextensioninterface.h>
 #include "gen_qqmlextensioninterface.h"
 

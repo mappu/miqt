@@ -1,6 +1,7 @@
 #include <QBindingStatus>
 #include <QBindingStorage>
 #include <QUntypedPropertyData>
+#include <new>
 #include <qbindingstorage.h>
 #include "gen_qbindingstorage.h"
 

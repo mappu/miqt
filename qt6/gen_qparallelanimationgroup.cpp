@@ -10,6 +10,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qparallelanimationgroup.h>
 #include "gen_qparallelanimationgroup.h"
 

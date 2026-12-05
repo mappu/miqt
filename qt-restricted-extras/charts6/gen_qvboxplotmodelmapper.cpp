@@ -11,6 +11,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVBoxPlotModelMapper>
+#include <new>
 #include <qvboxplotmodelmapper.h>
 #include "gen_qvboxplotmodelmapper.h"
 

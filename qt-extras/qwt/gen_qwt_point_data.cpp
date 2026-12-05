@@ -1,6 +1,7 @@
 #include <QPointF>
 #include <QRectF>
 #include <QVector>
+#include <new>
 #include <qwt_point_data.h>
 #include "gen_qwt_point_data.h"
 

@@ -1,4 +1,5 @@
 #include <QStringConverter>
+#include <new>
 #include <qstringconverter_base.h>
 #include "gen_qstringconverter_base.h"
 

@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qnetworkcookie.h>
 #include "gen_qnetworkcookie.h"
 

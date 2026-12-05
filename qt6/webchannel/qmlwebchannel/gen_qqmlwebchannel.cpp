@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWebChannel>
+#include <new>
 #include <qqmlwebchannel.h>
 #include "gen_qqmlwebchannel.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qobjectcleanuphandler.h>
 #include "gen_qobjectcleanuphandler.h"
 

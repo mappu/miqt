@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qqmlerror.h>
 #include "gen_qqmlerror.h"
 

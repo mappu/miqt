@@ -21,6 +21,7 @@
 #include <QStyleOptionComplex>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qstyle.h>
 #include "gen_qstyle.h"
 

@@ -46,6 +46,7 @@
 #include <QTransform>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qstyleoption.h>
 #include "gen_qstyleoption.h"
 

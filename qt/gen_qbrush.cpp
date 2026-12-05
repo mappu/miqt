@@ -13,6 +13,7 @@
 #include <QTransform>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qbrush.h>
 #include "gen_qbrush.h"
 

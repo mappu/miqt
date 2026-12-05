@@ -4,6 +4,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qpixmapcache.h>
 #include "gen_qpixmapcache.h"
 

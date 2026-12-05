@@ -2,6 +2,7 @@
 #include <QLineF>
 #include <QPoint>
 #include <QPointF>
+#include <new>
 #include <qline.h>
 #include "gen_qline.h"
 

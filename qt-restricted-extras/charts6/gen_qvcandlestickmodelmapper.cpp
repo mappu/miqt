@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVCandlestickModelMapper>
+#include <new>
 #include <qvcandlestickmodelmapper.h>
 #include "gen_qvcandlestickmodelmapper.h"
 

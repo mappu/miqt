@@ -33,6 +33,7 @@
 #include <QUrl>
 #include <QUuid>
 #include <QVariant>
+#include <new>
 #include <qvariant.h>
 #include "gen_qvariant.h"
 

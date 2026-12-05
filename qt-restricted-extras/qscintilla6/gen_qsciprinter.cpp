@@ -10,6 +10,7 @@
 #include <QPrintEngine>
 #include <QPrinter>
 #include <QRect>
+#include <new>
 #include <qsciprinter.h>
 #include "gen_qsciprinter.h"
 

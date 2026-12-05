@@ -2,6 +2,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qqmlscriptstring.h>
 #include "gen_qqmlscriptstring.h"
 

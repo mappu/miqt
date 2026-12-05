@@ -6,6 +6,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVideoDeviceSelectorControl>
+#include <new>
 #include <qvideodeviceselectorcontrol.h>
 #include "gen_qvideodeviceselectorcontrol.h"
 

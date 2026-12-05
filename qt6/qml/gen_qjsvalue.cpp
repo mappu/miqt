@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qjsvalue.h>
 #include "gen_qjsvalue.h"
 

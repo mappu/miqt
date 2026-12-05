@@ -6,6 +6,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <abstractpromotioninterface.h>
 #include "gen_abstractpromotioninterface.h"
 

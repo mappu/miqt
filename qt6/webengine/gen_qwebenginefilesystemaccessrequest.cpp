@@ -1,5 +1,6 @@
 #include <QUrl>
 #include <QWebEngineFileSystemAccessRequest>
+#include <new>
 #include <qwebenginefilesystemaccessrequest.h>
 #include "gen_qwebenginefilesystemaccessrequest.h"
 

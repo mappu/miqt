@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVideoSink>
+#include <new>
 #include <qmediacapturesession.h>
 #include "gen_qmediacapturesession.h"
 

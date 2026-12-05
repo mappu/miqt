@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qmediametadata.h>
 #include "gen_qmediametadata.h"
 

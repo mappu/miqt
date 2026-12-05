@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qbarlegendmarker.h>
 #include "gen_qbarlegendmarker.h"
 

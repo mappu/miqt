@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qscriptengineagent.h>
 #include "gen_qscriptengineagent.h"
 

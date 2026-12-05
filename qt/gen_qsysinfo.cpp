@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QSysInfo>
+#include <new>
 #include <qsysinfo.h>
 #include "gen_qsysinfo.h"
 

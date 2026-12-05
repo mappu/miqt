@@ -49,6 +49,7 @@
 #include <QVector>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtreeview.h>
 #include "gen_qtreeview.h"
 

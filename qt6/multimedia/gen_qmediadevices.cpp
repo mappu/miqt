@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qmediadevices.h>
 #include "gen_qmediadevices.h"
 

@@ -3,6 +3,7 @@
 #include <QPainter>
 #include <QPalette>
 #include <QPointF>
+#include <new>
 #include <qwt_dial_needle.h>
 #include "gen_qwt_dial_needle.h"
 

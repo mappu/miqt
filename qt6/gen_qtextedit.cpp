@@ -52,6 +52,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtextedit.h>
 #include "gen_qtextedit.h"
 

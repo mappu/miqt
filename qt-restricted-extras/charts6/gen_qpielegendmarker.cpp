@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qpielegendmarker.h>
 #include "gen_qpielegendmarker.h"
 

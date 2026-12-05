@@ -14,6 +14,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qitemselectionmodel.h>
 #include "gen_qitemselectionmodel.h"
 

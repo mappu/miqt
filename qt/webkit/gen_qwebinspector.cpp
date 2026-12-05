@@ -35,6 +35,7 @@
 #include <QWebPage>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwebinspector.h>
 #include "gen_qwebinspector.h"
 

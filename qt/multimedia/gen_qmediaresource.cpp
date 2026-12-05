@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QUrl>
+#include <new>
 #include <qmediaresource.h>
 #include "gen_qmediaresource.h"
 

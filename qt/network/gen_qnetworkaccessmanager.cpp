@@ -25,6 +25,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVector>
+#include <new>
 #include <qnetworkaccessmanager.h>
 #include "gen_qnetworkaccessmanager.h"
 

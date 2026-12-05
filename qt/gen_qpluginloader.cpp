@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVector>
+#include <new>
 #include <qpluginloader.h>
 #include "gen_qpluginloader.h"
 

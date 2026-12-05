@@ -13,6 +13,7 @@
 #include <QXmlStreamReader>
 #include <QXmlStreamStringRef>
 #include <QXmlStreamWriter>
+#include <new>
 #include <qxmlstream.h>
 #include "gen_qxmlstream.h"
 

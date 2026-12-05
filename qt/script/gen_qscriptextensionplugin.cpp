@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qscriptextensionplugin.h>
 #include "gen_qscriptextensionplugin.h"
 

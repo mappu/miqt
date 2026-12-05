@@ -9,6 +9,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qlocalserver.h>
 #include "gen_qlocalserver.h"
 

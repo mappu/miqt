@@ -4,6 +4,7 @@
 #include <cstring>
 #include <QTypeRevision>
 #include <QVersionNumber>
+#include <new>
 #include <qversionnumber.h>
 #include "gen_qversionnumber.h"
 

@@ -36,6 +36,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qprogressbar.h>
 #include "gen_qprogressbar.h"
 

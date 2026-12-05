@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qwt_text.h>
 #include "gen_qwt_text.h"
 

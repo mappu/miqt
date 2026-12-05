@@ -3,6 +3,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qhstspolicy.h>
 #include "gen_qhstspolicy.h"
 

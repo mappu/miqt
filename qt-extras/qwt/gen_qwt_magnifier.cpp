@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_magnifier.h>
 #include "gen_qwt_magnifier.h"
 

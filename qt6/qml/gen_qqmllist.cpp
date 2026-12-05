@@ -3,6 +3,7 @@
 #include <QQmlEngine>
 #include <QQmlListReference>
 #include <QVariant>
+#include <new>
 #include <qqmllist.h>
 #include "gen_qqmllist.h"
 

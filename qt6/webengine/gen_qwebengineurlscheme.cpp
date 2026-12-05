@@ -1,5 +1,6 @@
 #include <QByteArray>
 #include <QWebEngineUrlScheme>
+#include <new>
 #include <qwebengineurlscheme.h>
 #include "gen_qwebengineurlscheme.h"
 

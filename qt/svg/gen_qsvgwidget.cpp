@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qsvgwidget.h>
 #include "gen_qsvgwidget.h"
 

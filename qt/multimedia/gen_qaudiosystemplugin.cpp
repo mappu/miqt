@@ -14,6 +14,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qaudiosystemplugin.h>
 #include "gen_qaudiosystemplugin.h"
 

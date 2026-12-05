@@ -15,6 +15,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qmediaplaylist.h>
 #include "gen_qmediaplaylist.h"
 

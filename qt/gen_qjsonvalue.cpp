@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qjsonvalue.h>
 #include "gen_qjsonvalue.h"
 

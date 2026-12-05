@@ -40,6 +40,7 @@
 #include <QWebSecurityOrigin>
 #include <QWebSettings>
 #include <QWidget>
+#include <new>
 #include <qwebpage.h>
 #include "gen_qwebpage.h"
 

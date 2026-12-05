@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qdiriterator.h>
 #include "gen_qdiriterator.h"
 

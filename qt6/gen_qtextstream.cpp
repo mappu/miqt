@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTextStream>
+#include <new>
 #include <qtextstream.h>
 #include "gen_qtextstream.h"
 

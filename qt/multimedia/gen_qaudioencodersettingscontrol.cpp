@@ -8,6 +8,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qaudioencodersettingscontrol.h>
 #include "gen_qaudioencodersettingscontrol.h"
 

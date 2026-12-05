@@ -34,6 +34,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QWidget>
+#include <new>
 #include <qgraphicsproxywidget.h>
 #include "gen_qgraphicsproxywidget.h"
 

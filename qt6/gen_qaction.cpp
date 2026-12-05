@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qaction.h>
 #include "gen_qaction.h"
 

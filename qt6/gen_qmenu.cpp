@@ -40,6 +40,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qmenu.h>
 #include "gen_qmenu.h"
 

@@ -39,6 +39,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtoolbutton.h>
 #include "gen_qtoolbutton.h"
 

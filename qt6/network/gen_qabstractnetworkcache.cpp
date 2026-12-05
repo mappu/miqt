@@ -14,6 +14,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qabstractnetworkcache.h>
 #include "gen_qabstractnetworkcache.h"
 

@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QUrl>
+#include <new>
 #include <qmediarecorder.h>
 #include "gen_qmediarecorder.h"
 

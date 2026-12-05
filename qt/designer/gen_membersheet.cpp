@@ -4,6 +4,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <membersheet.h>
 #include "gen_membersheet.h"
 

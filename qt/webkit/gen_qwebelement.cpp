@@ -10,6 +10,7 @@
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebElementCollection__const_iterator
 #define WORKAROUND_INNER_CLASS_DEFINITION_QWebElementCollection__iterator
 #include <QWebFrame>
+#include <new>
 #include <qwebelement.h>
 #include "gen_qwebelement.h"
 

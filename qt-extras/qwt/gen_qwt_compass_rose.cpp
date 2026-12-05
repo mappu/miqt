@@ -1,6 +1,7 @@
 #include <QPainter>
 #include <QPalette>
 #include <QPointF>
+#include <new>
 #include <qwt_compass_rose.h>
 #include "gen_qwt_compass_rose.h"
 

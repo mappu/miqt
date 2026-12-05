@@ -41,6 +41,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qmdiarea.h>
 #include "gen_qmdiarea.h"
 

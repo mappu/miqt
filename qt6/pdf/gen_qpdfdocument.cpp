@@ -17,6 +17,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qpdfdocument.h>
 #include "gen_qpdfdocument.h"
 

@@ -4,6 +4,7 @@
 #include <QRegion>
 #include <QSize>
 #include <QWindow>
+#include <new>
 #include <qbackingstore.h>
 #include "gen_qbackingstore.h"
 

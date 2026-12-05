@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsignalmapper.h>
 #include "gen_qsignalmapper.h"
 

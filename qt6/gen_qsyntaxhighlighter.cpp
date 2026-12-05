@@ -14,6 +14,7 @@
 #include <QTextCharFormat>
 #include <QTextDocument>
 #include <QTimerEvent>
+#include <new>
 #include <qsyntaxhighlighter.h>
 #include "gen_qsyntaxhighlighter.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QWindow>
+#include <new>
 #include <qaccessibleobject.h>
 #include "gen_qaccessibleobject.h"
 

@@ -9,6 +9,7 @@
 #include <cstring>
 #include <QTimeLine>
 #include <QTimerEvent>
+#include <new>
 #include <qtimeline.h>
 #include "gen_qtimeline.h"
 

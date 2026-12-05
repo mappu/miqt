@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qsignaltransition.h>
 #include "gen_qsignaltransition.h"
 

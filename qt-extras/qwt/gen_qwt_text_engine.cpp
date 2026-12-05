@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qwt_text_engine.h>
 #include "gen_qwt_text_engine.h"
 

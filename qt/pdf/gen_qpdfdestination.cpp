@@ -1,5 +1,6 @@
 #include <QPdfDestination>
 #include <QPointF>
+#include <new>
 #include <qpdfdestination.h>
 #include "gen_qpdfdestination.h"
 

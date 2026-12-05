@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qcommandlinkbutton.h>
 #include "gen_qcommandlinkbutton.h"
 

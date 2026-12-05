@@ -4,6 +4,7 @@
 #include <QEvent>
 #include <QObject>
 #include <QTimerEvent>
+#include <new>
 #include <qcoreevent.h>
 #include "gen_qcoreevent.h"
 

@@ -12,6 +12,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qmouseeventtransition.h>
 #include "gen_qmouseeventtransition.h"
 

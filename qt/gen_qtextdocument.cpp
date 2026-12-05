@@ -28,6 +28,7 @@
 #include <QUrl>
 #include <QVariant>
 #include <QVector>
+#include <new>
 #include <qtextdocument.h>
 #include "gen_qtextdocument.h"
 

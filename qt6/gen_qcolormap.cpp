@@ -1,6 +1,7 @@
 #include <QColor>
 #include <QColormap>
 #include <QList>
+#include <new>
 #include <qcolormap.h>
 #include "gen_qcolormap.h"
 

@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTransform>
+#include <new>
 #include <qwt_date_scale_draw.h>
 #include "gen_qwt_date_scale_draw.h"
 

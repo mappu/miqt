@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexermatlab.h>
 #include "gen_qscilexermatlab.h"
 

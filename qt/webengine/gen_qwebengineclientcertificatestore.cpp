@@ -2,6 +2,7 @@
 #include <QSslKey>
 #include <QVector>
 #include <QWebEngineClientCertificateStore>
+#include <new>
 #include <qwebengineclientcertificatestore.h>
 #include "gen_qwebengineclientcertificatestore.h"
 

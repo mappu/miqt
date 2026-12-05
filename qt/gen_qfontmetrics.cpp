@@ -10,6 +10,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qfontmetrics.h>
 #include "gen_qfontmetrics.h"
 

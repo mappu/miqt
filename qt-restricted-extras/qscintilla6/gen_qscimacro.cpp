@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QTimerEvent>
+#include <new>
 #include <qscimacro.h>
 #include "gen_qscimacro.h"
 

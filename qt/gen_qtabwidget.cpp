@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtabwidget.h>
 #include "gen_qtabwidget.h"
 

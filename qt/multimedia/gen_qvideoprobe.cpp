@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QVideoFrame>
 #include <QVideoProbe>
+#include <new>
 #include <qvideoprobe.h>
 #include "gen_qvideoprobe.h"
 

@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QSvgGenerator>
 #include <QTimerEvent>
+#include <new>
 #include <qwt_plot_renderer.h>
 #include "gen_qwt_plot_renderer.h"
 

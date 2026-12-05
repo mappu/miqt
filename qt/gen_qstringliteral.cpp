@@ -1,4 +1,5 @@
 #include <QStringDataPtr>
+#include <new>
 #include <qstringliteral.h>
 #include "gen_qstringliteral.h"
 

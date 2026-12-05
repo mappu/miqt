@@ -3,6 +3,7 @@
 #define WORKAROUND_INNER_CLASS_DEFINITION_QTest__QTouchEventSequence
 #define WORKAROUND_INNER_CLASS_DEFINITION_QTest__QTouchEventWidgetSequence
 #include <QWidget>
+#include <new>
 #include <qtestsupport_widgets.h>
 #include "gen_qtestsupport_widgets.h"
 

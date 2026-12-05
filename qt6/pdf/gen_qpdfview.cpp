@@ -41,6 +41,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qpdfview.h>
 #include "gen_qpdfview.h"
 

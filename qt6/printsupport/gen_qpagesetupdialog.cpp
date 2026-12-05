@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qpagesetupdialog.h>
 #include "gen_qpagesetupdialog.h"
 

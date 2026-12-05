@@ -7,6 +7,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qscriptclass.h>
 #include "gen_qscriptclass.h"
 

@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qaudiooutputselectorcontrol.h>
 #include "gen_qaudiooutputselectorcontrol.h"
 

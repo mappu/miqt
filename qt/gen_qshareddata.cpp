@@ -1,4 +1,5 @@
 #include <QSharedData>
+#include <new>
 #include <qshareddata.h>
 #include "gen_qshareddata.h"
 

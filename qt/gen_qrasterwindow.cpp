@@ -30,6 +30,7 @@
 #include <QTouchEvent>
 #include <QWheelEvent>
 #include <QWindow>
+#include <new>
 #include <qrasterwindow.h>
 #include "gen_qrasterwindow.h"
 

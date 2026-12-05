@@ -35,6 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qstatusbar.h>
 #include "gen_qstatusbar.h"
 

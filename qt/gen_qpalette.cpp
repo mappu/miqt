@@ -2,6 +2,7 @@
 #include <QColor>
 #include <QPalette>
 #include <QVariant>
+#include <new>
 #include <qpalette.h>
 #include "gen_qpalette.h"
 

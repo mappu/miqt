@@ -4,6 +4,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qssldiffiehellmanparameters.h>
 #include "gen_qssldiffiehellmanparameters.h"
 

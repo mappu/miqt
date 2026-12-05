@@ -11,6 +11,7 @@
 #include <QTimerEvent>
 #include <QXYLegendMarker>
 #include <QXYSeries>
+#include <new>
 #include <qxylegendmarker.h>
 #include "gen_qxylegendmarker.h"
 

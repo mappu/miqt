@@ -16,6 +16,7 @@
 #include <QTimerEvent>
 #include <QVariant>
 #include <QVideoFrame>
+#include <new>
 #include <qcameraimagecapture.h>
 #include "gen_qcameraimagecapture.h"
 

@@ -5,6 +5,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qstorageinfo.h>
 #include "gen_qstorageinfo.h"
 

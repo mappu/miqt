@@ -13,6 +13,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qqmlexpression.h>
 #include "gen_qqmlexpression.h"
 

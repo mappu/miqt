@@ -13,6 +13,7 @@
 #include <QTimerEvent>
 #include <set>
 #include <string>
+#include <new>
 #include <qscilexerjava.h>
 #include "gen_qscilexerjava.h"
 

@@ -5,6 +5,7 @@
 #include <cstring>
 #include <QUrl>
 #include <QWebEngineContextMenuData>
+#include <new>
 #include <qwebenginecontextmenudata.h>
 #include "gen_qwebenginecontextmenudata.h"
 

@@ -1,4 +1,5 @@
 #include <QUntypedPropertyData>
+#include <new>
 #include <qpropertyprivate.h>
 #include "gen_qpropertyprivate.h"
 

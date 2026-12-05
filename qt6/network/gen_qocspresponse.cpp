@@ -1,5 +1,6 @@
 #include <QOcspResponse>
 #include <QSslCertificate>
+#include <new>
 #include <qocspresponse.h>
 #include "gen_qocspresponse.h"
 

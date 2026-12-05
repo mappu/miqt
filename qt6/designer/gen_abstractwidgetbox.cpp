@@ -39,6 +39,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <abstractwidgetbox.h>
 #include "gen_abstractwidgetbox.h"
 

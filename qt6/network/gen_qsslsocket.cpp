@@ -23,6 +23,7 @@
 #include <QTcpSocket>
 #include <QTimerEvent>
 #include <QVariant>
+#include <new>
 #include <qsslsocket.h>
 #include "gen_qsslsocket.h"
 

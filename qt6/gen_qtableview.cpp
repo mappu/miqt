@@ -50,6 +50,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qtableview.h>
 #include "gen_qtableview.h"
 

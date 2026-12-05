@@ -17,6 +17,7 @@
 #include <QTimerEvent>
 #include <QUrl>
 #include <QVariant>
+#include <new>
 #include <qqmlcomponent.h>
 #include "gen_qqmlcomponent.h"
 

@@ -1,3 +1,4 @@
+#include <new>
 #include <qscidocument.h>
 #include "gen_qscidocument.h"
 

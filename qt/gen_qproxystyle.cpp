@@ -23,6 +23,7 @@
 #include <QStyleOptionComplex>
 #include <QTimerEvent>
 #include <QWidget>
+#include <new>
 #include <qproxystyle.h>
 #include "gen_qproxystyle.h"
 

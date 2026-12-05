@@ -8,6 +8,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qcameraexposurecontrol.h>
 #include "gen_qcameraexposurecontrol.h"
 

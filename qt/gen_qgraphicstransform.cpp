@@ -12,6 +12,7 @@
 #include <cstring>
 #include <QTimerEvent>
 #include <QVector3D>
+#include <new>
 #include <qgraphicstransform.h>
 #include "gen_qgraphicstransform.h"
 

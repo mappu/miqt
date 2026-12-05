@@ -1,4 +1,5 @@
 #include <QPointF>
+#include <new>
 #include <qwt_point_polar.h>
 #include "gen_qwt_point_polar.h"
 

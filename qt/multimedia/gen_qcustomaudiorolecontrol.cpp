@@ -7,6 +7,7 @@
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <new>
 #include <qcustomaudiorolecontrol.h>
 #include "gen_qcustomaudiorolecontrol.h"
 

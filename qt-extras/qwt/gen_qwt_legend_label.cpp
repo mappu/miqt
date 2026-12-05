@@ -37,6 +37,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 #include <QWidget>
+#include <new>
 #include <qwt_legend_label.h>
 #include "gen_qwt_legend_label.h"
 

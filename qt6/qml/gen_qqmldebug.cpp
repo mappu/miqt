@@ -5,6 +5,7 @@
 #include <QByteArray>
 #include <cstring>
 #include <QVariant>
+#include <new>
 #include <qqmldebug.h>
 #include "gen_qqmldebug.h"
 

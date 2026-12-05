@@ -8,6 +8,7 @@
 #include <QPainter>
 #include <QPoint>
 #include <QSizeF>
+#include <new>
 #include <qpagedpaintdevice.h>
 #include "gen_qpagedpaintdevice.h"
 
