@@ -61,6 +61,7 @@ func NewQSslKey() *QSslKey {
 
 // NewQSslKey2 constructs a new QSslKey object.
 func NewQSslKey2(encoded []byte, algorithm QSsl__KeyAlgorithm) *QSslKey {
+	defer runtime.KeepAlive(encoded)
 	encoded_alias := C.struct_miqt_string{}
 	if len(encoded) > 0 {
 		encoded_alias.data = (*C.char)(unsafe.Pointer(&encoded[0]))
@@ -93,6 +94,7 @@ func NewQSslKey5(other *QSslKey) *QSslKey {
 
 // NewQSslKey6 constructs a new QSslKey object.
 func NewQSslKey6(encoded []byte, algorithm QSsl__KeyAlgorithm, format QSsl__EncodingFormat) *QSslKey {
+	defer runtime.KeepAlive(encoded)
 	encoded_alias := C.struct_miqt_string{}
 	if len(encoded) > 0 {
 		encoded_alias.data = (*C.char)(unsafe.Pointer(&encoded[0]))
@@ -106,6 +108,7 @@ func NewQSslKey6(encoded []byte, algorithm QSsl__KeyAlgorithm, format QSsl__Enco
 
 // NewQSslKey7 constructs a new QSslKey object.
 func NewQSslKey7(encoded []byte, algorithm QSsl__KeyAlgorithm, format QSsl__EncodingFormat, typeVal QSsl__KeyType) *QSslKey {
+	defer runtime.KeepAlive(encoded)
 	encoded_alias := C.struct_miqt_string{}
 	if len(encoded) > 0 {
 		encoded_alias.data = (*C.char)(unsafe.Pointer(&encoded[0]))
@@ -119,6 +122,8 @@ func NewQSslKey7(encoded []byte, algorithm QSsl__KeyAlgorithm, format QSsl__Enco
 
 // NewQSslKey8 constructs a new QSslKey object.
 func NewQSslKey8(encoded []byte, algorithm QSsl__KeyAlgorithm, format QSsl__EncodingFormat, typeVal QSsl__KeyType, passPhrase []byte) *QSslKey {
+	defer runtime.KeepAlive(encoded)
+	defer runtime.KeepAlive(passPhrase)
 	encoded_alias := C.struct_miqt_string{}
 	if len(encoded) > 0 {
 		encoded_alias.data = (*C.char)(unsafe.Pointer(&encoded[0]))
@@ -151,6 +156,7 @@ func NewQSslKey10(device *qt.QIODevice, algorithm QSsl__KeyAlgorithm, format QSs
 
 // NewQSslKey11 constructs a new QSslKey object.
 func NewQSslKey11(device *qt.QIODevice, algorithm QSsl__KeyAlgorithm, format QSsl__EncodingFormat, typeVal QSsl__KeyType, passPhrase []byte) *QSslKey {
+	defer runtime.KeepAlive(passPhrase)
 	passPhrase_alias := C.struct_miqt_string{}
 	if len(passPhrase) > 0 {
 		passPhrase_alias.data = (*C.char)(unsafe.Pointer(&passPhrase[0]))
@@ -240,6 +246,7 @@ func (this *QSslKey) OperatorNotEqual(key *QSslKey) bool {
 
 func (this *QSslKey) ToPemWithPassPhrase(passPhrase []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(passPhrase)
 	passPhrase_alias := C.struct_miqt_string{}
 	if len(passPhrase) > 0 {
 		passPhrase_alias.data = (*C.char)(unsafe.Pointer(&passPhrase[0]))
@@ -255,6 +262,7 @@ func (this *QSslKey) ToPemWithPassPhrase(passPhrase []byte) []byte {
 
 func (this *QSslKey) ToDerWithPassPhrase(passPhrase []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(passPhrase)
 	passPhrase_alias := C.struct_miqt_string{}
 	if len(passPhrase) > 0 {
 		passPhrase_alias.data = (*C.char)(unsafe.Pointer(&passPhrase[0]))

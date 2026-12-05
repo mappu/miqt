@@ -101,6 +101,7 @@ func NewQMediaServiceProviderHint2(mimeType string, codecs []string) *QMediaServ
 
 // NewQMediaServiceProviderHint3 constructs a new QMediaServiceProviderHint object.
 func NewQMediaServiceProviderHint3(device []byte) *QMediaServiceProviderHint {
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -435,6 +436,7 @@ func UnsafeNewQMediaServiceSupportedDevicesInterface(h unsafe.Pointer) *QMediaSe
 
 func (this *QMediaServiceSupportedDevicesInterface) Devices(service []byte) [][]byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(service)
 	service_alias := C.struct_miqt_string{}
 	if len(service) > 0 {
 		service_alias.data = (*C.char)(unsafe.Pointer(&service[0]))
@@ -456,6 +458,8 @@ func (this *QMediaServiceSupportedDevicesInterface) Devices(service []byte) [][]
 
 func (this *QMediaServiceSupportedDevicesInterface) DeviceDescription(service []byte, device []byte) string {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(service)
+	defer runtime.KeepAlive(device)
 	service_alias := C.struct_miqt_string{}
 	if len(service) > 0 {
 		service_alias.data = (*C.char)(unsafe.Pointer(&service[0]))
@@ -542,6 +546,7 @@ func UnsafeNewQMediaServiceDefaultDeviceInterface(h unsafe.Pointer) *QMediaServi
 
 func (this *QMediaServiceDefaultDeviceInterface) DefaultDevice(service []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(service)
 	service_alias := C.struct_miqt_string{}
 	if len(service) > 0 {
 		service_alias.data = (*C.char)(unsafe.Pointer(&service[0]))
@@ -621,6 +626,7 @@ func UnsafeNewQMediaServiceCameraInfoInterface(h unsafe.Pointer) *QMediaServiceC
 
 func (this *QMediaServiceCameraInfoInterface) CameraPosition(device []byte) QCamera__Position {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -633,6 +639,7 @@ func (this *QMediaServiceCameraInfoInterface) CameraPosition(device []byte) QCam
 
 func (this *QMediaServiceCameraInfoInterface) CameraOrientation(device []byte) int {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -709,6 +716,7 @@ func UnsafeNewQMediaServiceFeaturesInterface(h unsafe.Pointer) *QMediaServiceFea
 
 func (this *QMediaServiceFeaturesInterface) SupportedFeatures(service []byte) QMediaServiceProviderHint__Feature {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(service)
 	service_alias := C.struct_miqt_string{}
 	if len(service) > 0 {
 		service_alias.data = (*C.char)(unsafe.Pointer(&service[0]))

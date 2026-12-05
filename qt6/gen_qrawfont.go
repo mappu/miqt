@@ -85,6 +85,7 @@ func NewQRawFont2(fileName string, pixelSize float64) *QRawFont {
 
 // NewQRawFont3 constructs a new QRawFont object.
 func NewQRawFont3(fontData []byte, pixelSize float64) *QRawFont {
+	defer runtime.KeepAlive(fontData)
 	fontData_alias := C.struct_miqt_string{}
 	if len(fontData) > 0 {
 		fontData_alias.data = (*C.char)(unsafe.Pointer(&fontData[0]))
@@ -115,6 +116,7 @@ func NewQRawFont5(fileName string, pixelSize float64, hintingPreference QFont__H
 
 // NewQRawFont6 constructs a new QRawFont object.
 func NewQRawFont6(fontData []byte, pixelSize float64, hintingPreference QFont__HintingPreference) *QRawFont {
+	defer runtime.KeepAlive(fontData)
 	fontData_alias := C.struct_miqt_string{}
 	if len(fontData) > 0 {
 		fontData_alias.data = (*C.char)(unsafe.Pointer(&fontData[0]))
@@ -351,6 +353,7 @@ func (this *QRawFont) LoadFromFile(fileName string, pixelSize float64, hintingPr
 
 func (this *QRawFont) LoadFromData(fontData []byte, pixelSize float64, hintingPreference QFont__HintingPreference) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(fontData)
 	fontData_alias := C.struct_miqt_string{}
 	if len(fontData) > 0 {
 		fontData_alias.data = (*C.char)(unsafe.Pointer(&fontData[0]))

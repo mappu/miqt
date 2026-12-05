@@ -73,6 +73,7 @@ func NewQCameraInfo3(other *QCameraInfo) *QCameraInfo {
 
 // NewQCameraInfo4 constructs a new QCameraInfo object.
 func NewQCameraInfo4(name []byte) *QCameraInfo {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

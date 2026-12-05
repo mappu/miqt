@@ -683,6 +683,7 @@ func (this *QImage) LoadWithFileName(fileName string) bool {
 
 func (this *QImage) LoadFromData(data []byte) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -700,6 +701,7 @@ func (this *QImage) LoadFromData2(buf *byte, lenVal int) bool {
 
 func (this *QImage) LoadFromDataWithData(data []byte) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -725,6 +727,7 @@ func (this *QImage) SaveWithDevice(device *QIODevice) bool {
 }
 
 func QImage_FromData(data []byte) *QImage {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -744,6 +747,7 @@ func QImage_FromData2(data *byte, size int) *QImage {
 }
 
 func QImage_FromDataWithData(data []byte) *QImage {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -1008,6 +1012,7 @@ func (this *QImage) Load2(fileName string, format string) bool {
 
 func (this *QImage) LoadFromData3(data []byte, format string) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -1029,6 +1034,7 @@ func (this *QImage) LoadFromData4(buf *byte, lenVal int, format string) bool {
 
 func (this *QImage) LoadFromData5(data []byte, format string) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -1078,6 +1084,7 @@ func (this *QImage) Save5(device *QIODevice, format string, quality int) bool {
 }
 
 func QImage_FromData3(data []byte, format string) *QImage {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -1101,6 +1108,7 @@ func QImage_FromData4(data *byte, size int, format string) *QImage {
 }
 
 func QImage_FromData5(data []byte, format string) *QImage {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

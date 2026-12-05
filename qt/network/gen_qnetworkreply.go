@@ -180,6 +180,7 @@ func (this *QNetworkReply) Header(header QNetworkRequest__KnownHeaders) *qt.QVar
 }
 
 func (this *QNetworkReply) HasRawHeader(headerName []byte) bool {
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -204,6 +205,7 @@ func (this *QNetworkReply) RawHeaderList() [][]byte {
 }
 
 func (this *QNetworkReply) RawHeader(headerName []byte) []byte {
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))

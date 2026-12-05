@@ -67,6 +67,7 @@ func NewQAudioBuffer2(other *QAudioBuffer) *QAudioBuffer {
 
 // NewQAudioBuffer3 constructs a new QAudioBuffer object.
 func NewQAudioBuffer3(data []byte, format *QAudioFormat) *QAudioBuffer {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(format)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
@@ -88,6 +89,7 @@ func NewQAudioBuffer4(numFrames int, format *QAudioFormat) *QAudioBuffer {
 
 // NewQAudioBuffer5 constructs a new QAudioBuffer object.
 func NewQAudioBuffer5(data []byte, format *QAudioFormat, startTime int64) *QAudioBuffer {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(format)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {

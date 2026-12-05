@@ -163,7 +163,6 @@ func (this *QVariantAnimation) SetKeyValues(values []struct {
 	First  float64
 	Second QVariant
 }) {
-	defer runtime.KeepAlive(values)
 	values_CArray_ptr := (*C.struct_miqt_map)(C.malloc(C.size_t(8 * len(values))))
 	defer C.free(unsafe.Pointer(values_CArray_ptr))
 	values_CArray := unsafe.Slice(values_CArray_ptr, len(values))

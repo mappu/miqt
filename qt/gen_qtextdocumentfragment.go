@@ -137,6 +137,7 @@ func QTextDocumentFragment_FromHtml2(html string, resourceProvider *QTextDocumen
 
 func (this *QTextDocumentFragment) ToHtmlWithEncoding(encoding []byte) string {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(encoding)
 	encoding_alias := C.struct_miqt_string{}
 	if len(encoding) > 0 {
 		encoding_alias.data = (*C.char)(unsafe.Pointer(&encoding[0]))

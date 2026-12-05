@@ -84,6 +84,7 @@ func NewQNetworkCookie2(other *QNetworkCookie) *QNetworkCookie {
 
 // NewQNetworkCookie3 constructs a new QNetworkCookie object.
 func NewQNetworkCookie3(name []byte) *QNetworkCookie {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -97,6 +98,8 @@ func NewQNetworkCookie3(name []byte) *QNetworkCookie {
 
 // NewQNetworkCookie4 constructs a new QNetworkCookie object.
 func NewQNetworkCookie4(name []byte, value []byte) *QNetworkCookie {
+	defer runtime.KeepAlive(name)
+	defer runtime.KeepAlive(value)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -231,6 +234,7 @@ func (this *QNetworkCookie) Name() []byte {
 
 func (this *QNetworkCookie) SetName(cookieName []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(cookieName)
 	cookieName_alias := C.struct_miqt_string{}
 	if len(cookieName) > 0 {
 		cookieName_alias.data = (*C.char)(unsafe.Pointer(&cookieName[0]))
@@ -251,6 +255,7 @@ func (this *QNetworkCookie) Value() []byte {
 
 func (this *QNetworkCookie) SetValue(value []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(value)
 	value_alias := C.struct_miqt_string{}
 	if len(value) > 0 {
 		value_alias.data = (*C.char)(unsafe.Pointer(&value[0]))
@@ -282,6 +287,7 @@ func (this *QNetworkCookie) Normalize(url *qt6.QUrl) {
 }
 
 func QNetworkCookie_ParseCookies(cookieString []byte) []QNetworkCookie {
+	defer runtime.KeepAlive(cookieString)
 	cookieString_alias := C.struct_miqt_string{}
 	if len(cookieString) > 0 {
 		cookieString_alias.data = (*C.char)(unsafe.Pointer(&cookieString[0]))

@@ -60,6 +60,7 @@ func NewQNetworkDatagram() *QNetworkDatagram {
 
 // NewQNetworkDatagram2 constructs a new QNetworkDatagram object.
 func NewQNetworkDatagram2(data []byte) *QNetworkDatagram {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -80,6 +81,7 @@ func NewQNetworkDatagram3(other *QNetworkDatagram) *QNetworkDatagram {
 
 // NewQNetworkDatagram4 constructs a new QNetworkDatagram object.
 func NewQNetworkDatagram4(data []byte, destinationAddress *QHostAddress) *QNetworkDatagram {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(destinationAddress)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
@@ -94,6 +96,7 @@ func NewQNetworkDatagram4(data []byte, destinationAddress *QHostAddress) *QNetwo
 
 // NewQNetworkDatagram5 constructs a new QNetworkDatagram object.
 func NewQNetworkDatagram5(data []byte, destinationAddress *QHostAddress, port uint16) *QNetworkDatagram {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(destinationAddress)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
@@ -199,6 +202,7 @@ func (this *QNetworkDatagram) Data() []byte {
 
 func (this *QNetworkDatagram) SetData(data []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -211,6 +215,7 @@ func (this *QNetworkDatagram) SetData(data []byte) {
 
 func (this *QNetworkDatagram) MakeReply(payload []byte) *QNetworkDatagram {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(payload)
 	payload_alias := C.struct_miqt_string{}
 	if len(payload) > 0 {
 		payload_alias.data = (*C.char)(unsafe.Pointer(&payload[0]))

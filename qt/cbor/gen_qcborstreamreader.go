@@ -103,6 +103,7 @@ func NewQCborStreamReader3(data *byte, lenVal int64) *QCborStreamReader {
 
 // NewQCborStreamReader4 constructs a new QCborStreamReader object.
 func NewQCborStreamReader4(data []byte) *QCborStreamReader {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -132,6 +133,7 @@ func (this *QCborStreamReader) Device() *qt.QIODevice {
 
 func (this *QCborStreamReader) AddData(data []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

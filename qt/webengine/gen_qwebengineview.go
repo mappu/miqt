@@ -125,6 +125,7 @@ func (this *QWebEngineView) SetHtml(html string) {
 }
 
 func (this *QWebEngineView) SetContent(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -470,6 +471,7 @@ func (this *QWebEngineView) SetHtml2(html string, baseUrl *qt.QUrl) {
 }
 
 func (this *QWebEngineView) SetContent2(data []byte, mimeType string) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -485,6 +487,7 @@ func (this *QWebEngineView) SetContent2(data []byte, mimeType string) {
 }
 
 func (this *QWebEngineView) SetContent3(data []byte, mimeType string, baseUrl *qt.QUrl) {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(baseUrl)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
@@ -1527,6 +1530,7 @@ func miqt_exec_callback_QWebEngineView_actionEvent(self *C.QWebEngineView, cb C.
 }
 
 func (this *QWebEngineView) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

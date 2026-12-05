@@ -125,6 +125,7 @@ func (this *QDtlsClientVerifier) CookieGeneratorParameters() *QDtlsClientVerifie
 }
 
 func (this *QDtlsClientVerifier) VerifyClient(socket *network.QUdpSocket, dgram []byte, address *network.QHostAddress, port uint16) bool {
+	defer runtime.KeepAlive(dgram)
 	defer runtime.KeepAlive(address)
 	dgram_alias := C.struct_miqt_string{}
 	if len(dgram) > 0 {
@@ -628,6 +629,7 @@ func (this *QDtls) SessionProtocol() network.QSsl__SslProtocol {
 }
 
 func (this *QDtls) WriteDatagramEncrypted(socket *network.QUdpSocket, dgram []byte) int64 {
+	defer runtime.KeepAlive(dgram)
 	dgram_alias := C.struct_miqt_string{}
 	if len(dgram) > 0 {
 		dgram_alias.data = (*C.char)(unsafe.Pointer(&dgram[0]))
@@ -639,6 +641,7 @@ func (this *QDtls) WriteDatagramEncrypted(socket *network.QUdpSocket, dgram []by
 }
 
 func (this *QDtls) DecryptDatagram(socket *network.QUdpSocket, dgram []byte) []byte {
+	defer runtime.KeepAlive(dgram)
 	dgram_alias := C.struct_miqt_string{}
 	if len(dgram) > 0 {
 		dgram_alias.data = (*C.char)(unsafe.Pointer(&dgram[0]))
@@ -757,6 +760,7 @@ func (this *QDtls) SetPeer2(address *network.QHostAddress, port uint16, verifica
 }
 
 func (this *QDtls) DoHandshake2(socket *network.QUdpSocket, dgram []byte) bool {
+	defer runtime.KeepAlive(dgram)
 	dgram_alias := C.struct_miqt_string{}
 	if len(dgram) > 0 {
 		dgram_alias.data = (*C.char)(unsafe.Pointer(&dgram[0]))
@@ -1089,6 +1093,7 @@ func NewQDtlsClientVerifier__GeneratorParameters() *QDtlsClientVerifier__Generat
 
 // NewQDtlsClientVerifier__GeneratorParameters2 constructs a new QDtlsClientVerifier::GeneratorParameters object.
 func NewQDtlsClientVerifier__GeneratorParameters2(a qt6.QCryptographicHash__Algorithm, s []byte) *QDtlsClientVerifier__GeneratorParameters {
+	defer runtime.KeepAlive(s)
 	s_alias := C.struct_miqt_string{}
 	if len(s) > 0 {
 		s_alias.data = (*C.char)(unsafe.Pointer(&s[0]))
@@ -1127,6 +1132,7 @@ func (this *QDtlsClientVerifier__GeneratorParameters) Secret() []byte {
 
 func (this *QDtlsClientVerifier__GeneratorParameters) SetSecret(secret []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(secret)
 	secret_alias := C.struct_miqt_string{}
 	if len(secret) > 0 {
 		secret_alias.data = (*C.char)(unsafe.Pointer(&secret[0]))

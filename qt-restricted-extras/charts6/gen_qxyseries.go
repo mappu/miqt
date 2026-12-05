@@ -503,7 +503,6 @@ func (this *QXYSeries) SetPointConfiguration2(index int, key QXYSeries__PointCon
 }
 
 func (this *QXYSeries) SetPointsConfiguration(pointsConfiguration map[int]map[QXYSeries__PointConfiguration]qt6.QVariant) {
-	defer runtime.KeepAlive(pointsConfiguration)
 	pointsConfiguration_Keys_CArray_ptr := (*C.int)(C.malloc(C.size_t(8 * len(pointsConfiguration))))
 	defer C.free(unsafe.Pointer(pointsConfiguration_Keys_CArray_ptr))
 	pointsConfiguration_Keys_CArray := unsafe.Slice(pointsConfiguration_Keys_CArray_ptr, len(pointsConfiguration))
@@ -1110,7 +1109,6 @@ func miqt_exec_callback_QXYSeries_bestFitLineColorChanged(cb C.intptr_t, color *
 }
 
 func (this *QXYSeries) PointsConfigurationChanged(configuration map[int]map[QXYSeries__PointConfiguration]qt6.QVariant) {
-	defer runtime.KeepAlive(configuration)
 	configuration_Keys_CArray_ptr := (*C.int)(C.malloc(C.size_t(8 * len(configuration))))
 	defer C.free(unsafe.Pointer(configuration_Keys_CArray_ptr))
 	configuration_Keys_CArray := unsafe.Slice(configuration_Keys_CArray_ptr, len(configuration))

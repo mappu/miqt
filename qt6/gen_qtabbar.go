@@ -1741,6 +1741,7 @@ func miqt_exec_callback_QTabBar_dropEvent(self *C.QTabBar, cb C.intptr_t, event 
 }
 
 func (this *QTabBar) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *uintptr) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

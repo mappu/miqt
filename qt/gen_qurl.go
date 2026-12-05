@@ -194,6 +194,7 @@ func (this *QUrl) ToEncoded() []byte {
 }
 
 func QUrl_FromEncoded(url []byte) *QUrl {
+	defer runtime.KeepAlive(url)
 	url_alias := C.struct_miqt_string{}
 	if len(url) > 0 {
 		url_alias.data = (*C.char)(unsafe.Pointer(&url[0]))
@@ -519,6 +520,7 @@ func (this *QUrl) OperatorNotEqual(url *QUrl) bool {
 }
 
 func QUrl_FromPercentEncoding(param1 []byte) string {
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))
@@ -544,6 +546,7 @@ func QUrl_ToPercentEncoding(param1 string) []byte {
 }
 
 func QUrl_FromAce(param1 []byte) string {
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))
@@ -650,6 +653,7 @@ func (this *QUrl) SetUrl2(url string, mode QUrl__ParsingMode) {
 }
 
 func QUrl_FromEncoded2(url []byte, mode QUrl__ParsingMode) *QUrl {
+	defer runtime.KeepAlive(url)
 	url_alias := C.struct_miqt_string{}
 	if len(url) > 0 {
 		url_alias.data = (*C.char)(unsafe.Pointer(&url[0]))
@@ -834,6 +838,7 @@ func (this *QUrl) SetFragment2(fragment string, mode QUrl__ParsingMode) {
 }
 
 func QUrl_ToPercentEncoding2(param1 string, exclude []byte) []byte {
+	defer runtime.KeepAlive(exclude)
 	param1_ms := C.struct_miqt_string{}
 	param1_ms.data = C.CString(param1)
 	param1_ms.len = C.size_t(len(param1))
@@ -852,6 +857,8 @@ func QUrl_ToPercentEncoding2(param1 string, exclude []byte) []byte {
 }
 
 func QUrl_ToPercentEncoding3(param1 string, exclude []byte, include []byte) []byte {
+	defer runtime.KeepAlive(exclude)
+	defer runtime.KeepAlive(include)
 	param1_ms := C.struct_miqt_string{}
 	param1_ms.data = C.CString(param1)
 	param1_ms.len = C.size_t(len(param1))

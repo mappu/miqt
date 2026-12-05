@@ -200,6 +200,7 @@ func (this *QMimeData) Data(mimetype string) []byte {
 }
 
 func (this *QMimeData) SetData(mimetype string, data []byte) {
+	defer runtime.KeepAlive(data)
 	mimetype_ms := C.struct_miqt_string{}
 	mimetype_ms.data = C.CString(mimetype)
 	mimetype_ms.len = C.size_t(len(mimetype))

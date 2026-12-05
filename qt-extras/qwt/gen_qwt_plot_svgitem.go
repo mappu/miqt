@@ -94,6 +94,7 @@ func (this *QwtPlotSvgItem) LoadFile(param1 *qt.QRectF, fileName string) bool {
 func (this *QwtPlotSvgItem) LoadData(param1 *qt.QRectF, param2 []byte) bool {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
 	param2_alias := C.struct_miqt_string{}
 	if len(param2) > 0 {
 		param2_alias.data = (*C.char)(unsafe.Pointer(&param2[0]))

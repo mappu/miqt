@@ -96,6 +96,7 @@ func (this *QCryptographicHash) AddData(data string, length int) {
 
 func (this *QCryptographicHash) AddDataWithData(data []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -120,6 +121,7 @@ func (this *QCryptographicHash) Result() []byte {
 }
 
 func QCryptographicHash_Hash(data []byte, method QCryptographicHash__Algorithm) []byte {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

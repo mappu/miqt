@@ -238,6 +238,7 @@ func NewQCborValue8(st QCborSimpleType) *QCborValue {
 
 // NewQCborValue9 constructs a new QCborValue object.
 func NewQCborValue9(ba []byte) *QCborValue {
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))
@@ -661,6 +662,7 @@ func QCborValue_FromCbor(reader *QCborStreamReader) *QCborValue {
 }
 
 func QCborValue_FromCborWithBa(ba []byte) *QCborValue {
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))
@@ -744,6 +746,7 @@ func (this *QCborValue) TaggedValueWithDefaultValue(defaultValue *QCborValue) *Q
 
 func (this *QCborValue) ToByteArrayWithDefaultValue(defaultValue []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(defaultValue)
 	defaultValue_alias := C.struct_miqt_string{}
 	if len(defaultValue) > 0 {
 		defaultValue_alias.data = (*C.char)(unsafe.Pointer(&defaultValue[0]))
@@ -802,6 +805,7 @@ func (this *QCborValue) ToUuidWithDefaultValue(defaultValue *qt.QUuid) *qt.QUuid
 }
 
 func QCborValue_FromCbor4(ba []byte, error *QCborParserError) *QCborValue {
+	defer runtime.KeepAlive(ba)
 	defer runtime.KeepAlive(error)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
@@ -1269,6 +1273,7 @@ func (this *QCborValueRef) ToDoubleWithDefaultValue(defaultValue float64) float6
 
 func (this *QCborValueRef) ToByteArrayWithDefaultValue(defaultValue []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(defaultValue)
 	defaultValue_alias := C.struct_miqt_string{}
 	if len(defaultValue) > 0 {
 		defaultValue_alias.data = (*C.char)(unsafe.Pointer(&defaultValue[0]))

@@ -332,6 +332,7 @@ func (this *QWebFrame) SetHtml(html string) {
 }
 
 func (this *QWebFrame) SetContent(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -833,6 +834,7 @@ func (this *QWebFrame) Load2(request *network.QNetworkRequest, operation network
 
 func (this *QWebFrame) Load3(request *network.QNetworkRequest, operation network.QNetworkAccessManager__Operation, body []byte) {
 	defer runtime.KeepAlive(request)
+	defer runtime.KeepAlive(body)
 	body_alias := C.struct_miqt_string{}
 	if len(body) > 0 {
 		body_alias.data = (*C.char)(unsafe.Pointer(&body[0]))
@@ -853,6 +855,7 @@ func (this *QWebFrame) SetHtml2(html string, baseUrl *qt.QUrl) {
 }
 
 func (this *QWebFrame) SetContent2(data []byte, mimeType string) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -868,6 +871,7 @@ func (this *QWebFrame) SetContent2(data []byte, mimeType string) {
 }
 
 func (this *QWebFrame) SetContent3(data []byte, mimeType string, baseUrl *qt.QUrl) {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(baseUrl)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {

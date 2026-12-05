@@ -190,6 +190,7 @@ func (this *QSplitter) SaveState() []byte {
 }
 
 func (this *QSplitter) RestoreState(state []byte) bool {
+	defer runtime.KeepAlive(state)
 	state_alias := C.struct_miqt_string{}
 	if len(state) > 0 {
 		state_alias.data = (*C.char)(unsafe.Pointer(&state[0]))
@@ -1424,6 +1425,7 @@ func miqt_exec_callback_QSplitter_hideEvent(self *C.QSplitter, cb C.intptr_t, ev
 }
 
 func (this *QSplitter) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *uintptr) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))
@@ -2947,6 +2949,7 @@ func miqt_exec_callback_QSplitterHandle_hideEvent(self *C.QSplitterHandle, cb C.
 }
 
 func (this *QSplitterHandle) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *uintptr) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

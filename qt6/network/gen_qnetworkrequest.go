@@ -217,6 +217,7 @@ func (this *QNetworkRequest) SetHeader(header QNetworkRequest__KnownHeaders, val
 
 func (this *QNetworkRequest) HasRawHeader(headerName []byte) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -243,6 +244,7 @@ func (this *QNetworkRequest) RawHeaderList() [][]byte {
 
 func (this *QNetworkRequest) RawHeader(headerName []byte) []byte {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))
@@ -258,6 +260,8 @@ func (this *QNetworkRequest) RawHeader(headerName []byte) []byte {
 
 func (this *QNetworkRequest) SetRawHeader(headerName []byte, value []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(headerName)
+	defer runtime.KeepAlive(value)
 	headerName_alias := C.struct_miqt_string{}
 	if len(headerName) > 0 {
 		headerName_alias.data = (*C.char)(unsafe.Pointer(&headerName[0]))

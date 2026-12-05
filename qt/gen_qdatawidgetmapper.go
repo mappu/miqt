@@ -153,6 +153,7 @@ func (this *QDataWidgetMapper) AddMapping(widget *QWidget, section int) {
 }
 
 func (this *QDataWidgetMapper) AddMapping2(widget *QWidget, section int, propertyName []byte) {
+	defer runtime.KeepAlive(propertyName)
 	propertyName_alias := C.struct_miqt_string{}
 	if len(propertyName) > 0 {
 		propertyName_alias.data = (*C.char)(unsafe.Pointer(&propertyName[0]))

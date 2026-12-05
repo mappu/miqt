@@ -157,6 +157,7 @@ func (this *QPdfWriter) Resolution() int {
 }
 
 func (this *QPdfWriter) SetDocumentXmpMetadata(xmpMetadata []byte) {
+	defer runtime.KeepAlive(xmpMetadata)
 	xmpMetadata_alias := C.struct_miqt_string{}
 	if len(xmpMetadata) > 0 {
 		xmpMetadata_alias.data = (*C.char)(unsafe.Pointer(&xmpMetadata[0]))
@@ -175,6 +176,7 @@ func (this *QPdfWriter) DocumentXmpMetadata() []byte {
 }
 
 func (this *QPdfWriter) AddFileAttachment(fileName string, data []byte) {
+	defer runtime.KeepAlive(data)
 	fileName_ms := C.struct_miqt_string{}
 	fileName_ms.data = C.CString(fileName)
 	fileName_ms.len = C.size_t(len(fileName))
@@ -248,6 +250,7 @@ func QPdfWriter_TrUtf83(s string, c string, n int) string {
 }
 
 func (this *QPdfWriter) AddFileAttachment2(fileName string, data []byte, mimeType string) {
+	defer runtime.KeepAlive(data)
 	fileName_ms := C.struct_miqt_string{}
 	fileName_ms.data = C.CString(fileName)
 	fileName_ms.len = C.size_t(len(fileName))

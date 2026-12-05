@@ -1171,6 +1171,7 @@ func miqt_exec_callback_QwtWidgetOverlay_hideEvent(self *C.QwtWidgetOverlay, cb 
 }
 
 func (this *QwtWidgetOverlay) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

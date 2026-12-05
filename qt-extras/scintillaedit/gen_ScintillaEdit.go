@@ -6886,6 +6886,7 @@ func miqt_exec_callback_ScintillaEditBase_updateUi(cb C.intptr_t, updated C.int)
 }
 
 func (this *ScintillaEditBase) Modified(typeVal Scintilla__ModificationFlags, position uintptr, length uintptr, linesAdded uintptr, text []byte, line uintptr, foldNow Scintilla__FoldLevel, foldPrev Scintilla__FoldLevel) {
+	defer runtime.KeepAlive(text)
 	text_alias := C.struct_miqt_string{}
 	if len(text) > 0 {
 		text_alias.data = (*C.char)(unsafe.Pointer(&text[0]))
@@ -8774,6 +8775,7 @@ func miqt_exec_callback_ScintillaEditBase_hideEvent(self *C.ScintillaEditBase, c
 }
 
 func (this *ScintillaEditBase) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))
@@ -9267,6 +9269,7 @@ func (this *ScintillaDocument) IsReadOnly() bool {
 }
 
 func (this *ScintillaDocument) InsertString(position int, str []byte) {
+	defer runtime.KeepAlive(str)
 	str_alias := C.struct_miqt_string{}
 	if len(str) > 0 {
 		str_alias.data = (*C.char)(unsafe.Pointer(&str[0]))
@@ -9406,6 +9409,7 @@ func miqt_exec_callback_ScintillaDocument_savePoint(cb C.intptr_t, atSavePoint C
 }
 
 func (this *ScintillaDocument) Modified(position int, modification_type int, text []byte, length int, linesAdded int, line int, foldLevelNow int, foldLevelPrev int) {
+	defer runtime.KeepAlive(text)
 	text_alias := C.struct_miqt_string{}
 	if len(text) > 0 {
 		text_alias.data = (*C.char)(unsafe.Pointer(&text[0]))
@@ -14779,6 +14783,7 @@ func miqt_exec_callback_ScintillaEdit_hideEvent(self *C.ScintillaEdit, cb C.intp
 }
 
 func (this *ScintillaEdit) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

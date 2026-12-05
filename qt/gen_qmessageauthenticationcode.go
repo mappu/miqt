@@ -60,6 +60,7 @@ func NewQMessageAuthenticationCode(method QCryptographicHash__Algorithm) *QMessa
 
 // NewQMessageAuthenticationCode2 constructs a new QMessageAuthenticationCode object.
 func NewQMessageAuthenticationCode2(method QCryptographicHash__Algorithm, key []byte) *QMessageAuthenticationCode {
+	defer runtime.KeepAlive(key)
 	key_alias := C.struct_miqt_string{}
 	if len(key) > 0 {
 		key_alias.data = (*C.char)(unsafe.Pointer(&key[0]))
@@ -78,6 +79,7 @@ func (this *QMessageAuthenticationCode) Reset() {
 
 func (this *QMessageAuthenticationCode) SetKey(key []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(key)
 	key_alias := C.struct_miqt_string{}
 	if len(key) > 0 {
 		key_alias.data = (*C.char)(unsafe.Pointer(&key[0]))
@@ -97,6 +99,7 @@ func (this *QMessageAuthenticationCode) AddData(data string, length int) {
 
 func (this *QMessageAuthenticationCode) AddDataWithData(data []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -121,6 +124,8 @@ func (this *QMessageAuthenticationCode) Result() []byte {
 }
 
 func QMessageAuthenticationCode_Hash(message []byte, key []byte, method QCryptographicHash__Algorithm) []byte {
+	defer runtime.KeepAlive(message)
+	defer runtime.KeepAlive(key)
 	message_alias := C.struct_miqt_string{}
 	if len(message) > 0 {
 		message_alias.data = (*C.char)(unsafe.Pointer(&message[0]))

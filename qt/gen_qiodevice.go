@@ -267,6 +267,7 @@ func (this *QIODevice) WriteWithData(data string) int64 {
 }
 
 func (this *QIODevice) Write2(data []byte) int64 {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

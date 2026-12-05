@@ -922,6 +922,7 @@ func (this *QTextDocument) CloneWithParent(parent *QObject) *QTextDocument {
 }
 
 func (this *QTextDocument) ToHtmlWithEncoding(encoding []byte) string {
+	defer runtime.KeepAlive(encoding)
 	encoding_alias := C.struct_miqt_string{}
 	if len(encoding) > 0 {
 		encoding_alias.data = (*C.char)(unsafe.Pointer(&encoding[0]))

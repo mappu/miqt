@@ -266,6 +266,7 @@ func (this *QWebSocket) SendTextMessage(message string) int64 {
 }
 
 func (this *QWebSocket) SendBinaryMessage(data []byte) int64 {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -502,6 +503,7 @@ func miqt_exec_callback_QWebSocket_textFrameReceived(cb C.intptr_t, frame C.stru
 }
 
 func (this *QWebSocket) BinaryFrameReceived(frame []byte, isLastFrame bool) {
+	defer runtime.KeepAlive(frame)
 	frame_alias := C.struct_miqt_string{}
 	if len(frame) > 0 {
 		frame_alias.data = (*C.char)(unsafe.Pointer(&frame[0]))
@@ -560,6 +562,7 @@ func miqt_exec_callback_QWebSocket_textMessageReceived(cb C.intptr_t, message C.
 }
 
 func (this *QWebSocket) BinaryMessageReceived(message []byte) {
+	defer runtime.KeepAlive(message)
 	message_alias := C.struct_miqt_string{}
 	if len(message) > 0 {
 		message_alias.data = (*C.char)(unsafe.Pointer(&message[0]))
@@ -610,6 +613,7 @@ func miqt_exec_callback_QWebSocket_errorWithError(cb C.intptr_t, error C.int) {
 }
 
 func (this *QWebSocket) Pong(elapsedTime uint64, payload []byte) {
+	defer runtime.KeepAlive(payload)
 	payload_alias := C.struct_miqt_string{}
 	if len(payload) > 0 {
 		payload_alias.data = (*C.char)(unsafe.Pointer(&payload[0]))
@@ -775,6 +779,7 @@ func (this *QWebSocket) Close2(closeCode QWebSocketProtocol__CloseCode, reason s
 }
 
 func (this *QWebSocket) PingWithPayload(payload []byte) {
+	defer runtime.KeepAlive(payload)
 	payload_alias := C.struct_miqt_string{}
 	if len(payload) > 0 {
 		payload_alias.data = (*C.char)(unsafe.Pointer(&payload[0]))

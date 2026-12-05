@@ -69,6 +69,7 @@ func NewQImageWriter() *QImageWriter {
 
 // NewQImageWriter2 constructs a new QImageWriter object.
 func NewQImageWriter2(device *QIODevice, format []byte) *QImageWriter {
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -92,6 +93,7 @@ func NewQImageWriter3(fileName string) *QImageWriter {
 
 // NewQImageWriter4 constructs a new QImageWriter object.
 func NewQImageWriter4(fileName string, format []byte) *QImageWriter {
+	defer runtime.KeepAlive(format)
 	fileName_ms := C.struct_miqt_string{}
 	fileName_ms.data = C.CString(fileName)
 	fileName_ms.len = C.size_t(len(fileName))
@@ -118,6 +120,7 @@ func QImageWriter_Tr(sourceText string) string {
 
 func (this *QImageWriter) SetFormat(format []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(format)
 	format_alias := C.struct_miqt_string{}
 	if len(format) > 0 {
 		format_alias.data = (*C.char)(unsafe.Pointer(&format[0]))
@@ -185,6 +188,7 @@ func (this *QImageWriter) Compression() int {
 
 func (this *QImageWriter) SetSubType(typeVal []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(typeVal)
 	typeVal_alias := C.struct_miqt_string{}
 	if len(typeVal) > 0 {
 		typeVal_alias.data = (*C.char)(unsafe.Pointer(&typeVal[0]))
@@ -316,6 +320,7 @@ func QImageWriter_SupportedMimeTypes() [][]byte {
 }
 
 func QImageWriter_ImageFormatsForMimeType(mimeType []byte) [][]byte {
+	defer runtime.KeepAlive(mimeType)
 	mimeType_alias := C.struct_miqt_string{}
 	if len(mimeType) > 0 {
 		mimeType_alias.data = (*C.char)(unsafe.Pointer(&mimeType[0]))

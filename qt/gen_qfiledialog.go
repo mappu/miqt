@@ -443,6 +443,7 @@ func (this *QFileDialog) SaveState() []byte {
 }
 
 func (this *QFileDialog) RestoreState(state []byte) bool {
+	defer runtime.KeepAlive(state)
 	state_alias := C.struct_miqt_string{}
 	if len(state) > 0 {
 		state_alias.data = (*C.char)(unsafe.Pointer(&state[0]))
@@ -904,6 +905,7 @@ func QFileDialog_GetOpenFileUrls() []QUrl {
 }
 
 func QFileDialog_SaveFileContent(fileContent []byte, fileNameHint string) {
+	defer runtime.KeepAlive(fileContent)
 	fileContent_alias := C.struct_miqt_string{}
 	if len(fileContent) > 0 {
 		fileContent_alias.data = (*C.char)(unsafe.Pointer(&fileContent[0]))
@@ -2581,6 +2583,7 @@ func miqt_exec_callback_QFileDialog_hideEvent(self *C.QFileDialog, cb C.intptr_t
 }
 
 func (this *QFileDialog) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

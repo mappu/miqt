@@ -189,6 +189,7 @@ func (this *QQmlApplicationEngine) SetExtraFileSelectors(extraFileSelectors []st
 }
 
 func (this *QQmlApplicationEngine) LoadData(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -266,6 +267,7 @@ func QQmlApplicationEngine_Tr3(s string, c string, n int) string {
 }
 
 func (this *QQmlApplicationEngine) LoadData2(data []byte, url *qt6.QUrl) {
+	defer runtime.KeepAlive(data)
 	defer runtime.KeepAlive(url)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {

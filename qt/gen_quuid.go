@@ -114,6 +114,7 @@ func NewQUuid4(param1 string) *QUuid {
 
 // NewQUuid5 constructs a new QUuid object.
 func NewQUuid5(param1 []byte) *QUuid {
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))
@@ -173,6 +174,7 @@ func (this *QUuid) ToRfc4122() []byte {
 }
 
 func QUuid_FromRfc4122(param1 []byte) *QUuid {
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))
@@ -222,6 +224,7 @@ func QUuid_CreateUuid() *QUuid {
 
 func QUuid_CreateUuidV3(ns *QUuid, baseData []byte) *QUuid {
 	defer runtime.KeepAlive(ns)
+	defer runtime.KeepAlive(baseData)
 	baseData_alias := C.struct_miqt_string{}
 	if len(baseData) > 0 {
 		baseData_alias.data = (*C.char)(unsafe.Pointer(&baseData[0]))
@@ -236,6 +239,7 @@ func QUuid_CreateUuidV3(ns *QUuid, baseData []byte) *QUuid {
 
 func QUuid_CreateUuidV5(ns *QUuid, baseData []byte) *QUuid {
 	defer runtime.KeepAlive(ns)
+	defer runtime.KeepAlive(baseData)
 	baseData_alias := C.struct_miqt_string{}
 	if len(baseData) > 0 {
 		baseData_alias.data = (*C.char)(unsafe.Pointer(&baseData[0]))

@@ -586,6 +586,7 @@ func NewQXmlStreamReader2(device *QIODevice) *QXmlStreamReader {
 
 // NewQXmlStreamReader3 constructs a new QXmlStreamReader object.
 func NewQXmlStreamReader3(data []byte) *QXmlStreamReader {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
@@ -627,6 +628,7 @@ func (this *QXmlStreamReader) Device() *QIODevice {
 
 func (this *QXmlStreamReader) AddData(data []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

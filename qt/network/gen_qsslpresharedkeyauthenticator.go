@@ -87,6 +87,7 @@ func (this *QSslPreSharedKeyAuthenticator) IdentityHint() []byte {
 
 func (this *QSslPreSharedKeyAuthenticator) SetIdentity(identity []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(identity)
 	identity_alias := C.struct_miqt_string{}
 	if len(identity) > 0 {
 		identity_alias.data = (*C.char)(unsafe.Pointer(&identity[0]))
@@ -112,6 +113,7 @@ func (this *QSslPreSharedKeyAuthenticator) MaximumIdentityLength() int {
 
 func (this *QSslPreSharedKeyAuthenticator) SetPreSharedKey(preSharedKey []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(preSharedKey)
 	preSharedKey_alias := C.struct_miqt_string{}
 	if len(preSharedKey) > 0 {
 		preSharedKey_alias.data = (*C.char)(unsafe.Pointer(&preSharedKey[0]))

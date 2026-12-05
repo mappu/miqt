@@ -350,6 +350,7 @@ func (this *QSslConfiguration) SessionTicket() []byte {
 
 func (this *QSslConfiguration) SetSessionTicket(sessionTicket []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(sessionTicket)
 	sessionTicket_alias := C.struct_miqt_string{}
 	if len(sessionTicket) > 0 {
 		sessionTicket_alias.data = (*C.char)(unsafe.Pointer(&sessionTicket[0]))
@@ -420,6 +421,7 @@ func (this *QSslConfiguration) PreSharedKeyIdentityHint() []byte {
 
 func (this *QSslConfiguration) SetPreSharedKeyIdentityHint(hint []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(hint)
 	hint_alias := C.struct_miqt_string{}
 	if len(hint) > 0 {
 		hint_alias.data = (*C.char)(unsafe.Pointer(&hint[0]))
@@ -445,6 +447,7 @@ func (this *QSslConfiguration) SetDiffieHellmanParameters(dhparams *QSslDiffieHe
 
 func (this *QSslConfiguration) SetBackendConfigurationOption(name []byte, value *qt6.QVariant) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(name)
 	defer runtime.KeepAlive(value)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {

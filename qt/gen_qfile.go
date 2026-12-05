@@ -145,6 +145,7 @@ func QFile_EncodeName(fileName string) []byte {
 }
 
 func QFile_DecodeName(localFileName []byte) string {
+	defer runtime.KeepAlive(localFileName)
 	localFileName_alias := C.struct_miqt_string{}
 	if len(localFileName) > 0 {
 		localFileName_alias.data = (*C.char)(unsafe.Pointer(&localFileName[0]))

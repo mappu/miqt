@@ -86,6 +86,7 @@ func (this *QCborStreamWriter) AppendWithQCborNegativeInteger(n QCborNegativeInt
 
 func (this *QCborStreamWriter) AppendWithBa(ba []byte) {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))

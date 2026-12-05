@@ -142,6 +142,7 @@ func NewQCamera() *QCamera {
 
 // NewQCamera2 constructs a new QCamera object.
 func NewQCamera2(deviceName []byte) *QCamera {
+	defer runtime.KeepAlive(deviceName)
 	deviceName_alias := C.struct_miqt_string{}
 	if len(deviceName) > 0 {
 		deviceName_alias.data = (*C.char)(unsafe.Pointer(&deviceName[0]))
@@ -174,6 +175,7 @@ func NewQCamera5(parent *qt.QObject) *QCamera {
 
 // NewQCamera6 constructs a new QCamera object.
 func NewQCamera6(deviceName []byte, parent *qt.QObject) *QCamera {
+	defer runtime.KeepAlive(deviceName)
 	deviceName_alias := C.struct_miqt_string{}
 	if len(deviceName) > 0 {
 		deviceName_alias.data = (*C.char)(unsafe.Pointer(&deviceName[0]))
@@ -240,6 +242,7 @@ func QCamera_AvailableDevices() [][]byte {
 }
 
 func QCamera_DeviceDescription(device []byte) string {
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -693,6 +696,7 @@ func (this *QCamera) SupportedViewfinderPixelFormatsWithSettings(settings *QCame
 
 // AddPropertyWatch can only be called from a QCamera that was directly constructed.
 func (this *QCamera) AddPropertyWatch(name []byte) {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -712,6 +716,7 @@ func (this *QCamera) AddPropertyWatch(name []byte) {
 
 // RemovePropertyWatch can only be called from a QCamera that was directly constructed.
 func (this *QCamera) RemovePropertyWatch(name []byte) {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

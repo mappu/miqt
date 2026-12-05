@@ -201,6 +201,7 @@ func (this *QStringDecoder) RequiredSpace(inputLength int64) int64 {
 func (this *QStringDecoder) AppendToBuffer(out *QChar, ba []byte) *QChar {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(out)
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))
@@ -212,6 +213,7 @@ func (this *QStringDecoder) AppendToBuffer(out *QChar, ba []byte) *QChar {
 }
 
 func QStringDecoder_DecoderForHtml(data []byte) *QStringDecoder {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))

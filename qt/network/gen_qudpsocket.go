@@ -165,6 +165,7 @@ func (this *QUdpSocket) WriteDatagram2(data string, lenVal int64, host *QHostAdd
 }
 
 func (this *QUdpSocket) WriteDatagram3(datagram []byte, host *QHostAddress, port uint16) int64 {
+	defer runtime.KeepAlive(datagram)
 	defer runtime.KeepAlive(host)
 	datagram_alias := C.struct_miqt_string{}
 	if len(datagram) > 0 {

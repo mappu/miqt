@@ -1304,6 +1304,7 @@ func miqt_exec_callback_QSlider_hideEvent(self *C.QSlider, cb C.intptr_t, event 
 }
 
 func (this *QSlider) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *int64) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

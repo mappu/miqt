@@ -70,6 +70,7 @@ func (this *QAudioSystemFactoryInterface) AvailableDevices(param1 QAudio__Mode) 
 
 func (this *QAudioSystemFactoryInterface) CreateInput(device []byte) *QAbstractAudioInput {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -82,6 +83,7 @@ func (this *QAudioSystemFactoryInterface) CreateInput(device []byte) *QAbstractA
 
 func (this *QAudioSystemFactoryInterface) CreateOutput(device []byte) *QAbstractAudioOutput {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -94,6 +96,7 @@ func (this *QAudioSystemFactoryInterface) CreateOutput(device []byte) *QAbstract
 
 func (this *QAudioSystemFactoryInterface) CreateDeviceInfo(device []byte, mode QAudio__Mode) *QAbstractAudioDeviceInfo {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -230,6 +233,7 @@ func (this *QAudioSystemPlugin) AvailableDevices(param1 QAudio__Mode) [][]byte {
 }
 
 func (this *QAudioSystemPlugin) CreateInput(device []byte) *QAbstractAudioInput {
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -241,6 +245,7 @@ func (this *QAudioSystemPlugin) CreateInput(device []byte) *QAbstractAudioInput 
 }
 
 func (this *QAudioSystemPlugin) CreateOutput(device []byte) *QAbstractAudioOutput {
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))
@@ -252,6 +257,7 @@ func (this *QAudioSystemPlugin) CreateOutput(device []byte) *QAbstractAudioOutpu
 }
 
 func (this *QAudioSystemPlugin) CreateDeviceInfo(device []byte, mode QAudio__Mode) *QAbstractAudioDeviceInfo {
+	defer runtime.KeepAlive(device)
 	device_alias := C.struct_miqt_string{}
 	if len(device) > 0 {
 		device_alias.data = (*C.char)(unsafe.Pointer(&device[0]))

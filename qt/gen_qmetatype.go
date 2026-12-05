@@ -209,6 +209,7 @@ func QMetaType_RegisterTypedef(typeName string, aliasId int) int {
 }
 
 func QMetaType_RegisterNormalizedTypedef(normalizedTypeName []byte, aliasId int) int {
+	defer runtime.KeepAlive(normalizedTypeName)
 	normalizedTypeName_alias := C.struct_miqt_string{}
 	if len(normalizedTypeName) > 0 {
 		normalizedTypeName_alias.data = (*C.char)(unsafe.Pointer(&normalizedTypeName[0]))
@@ -226,6 +227,7 @@ func QMetaType_Type(typeName string) int {
 }
 
 func QMetaType_TypeWithTypeName(typeName []byte) int {
+	defer runtime.KeepAlive(typeName)
 	typeName_alias := C.struct_miqt_string{}
 	if len(typeName) > 0 {
 		typeName_alias.data = (*C.char)(unsafe.Pointer(&typeName[0]))

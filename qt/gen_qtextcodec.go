@@ -62,6 +62,7 @@ func UnsafeNewQTextCodec(h unsafe.Pointer) *QTextCodec {
 }
 
 func QTextCodec_CodecForName(name []byte) *QTextCodec {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))
@@ -115,6 +116,7 @@ func QTextCodec_SetCodecForLocale(c *QTextCodec) {
 }
 
 func QTextCodec_CodecForHtml(ba []byte) *QTextCodec {
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))
@@ -126,6 +128,7 @@ func QTextCodec_CodecForHtml(ba []byte) *QTextCodec {
 }
 
 func QTextCodec_CodecForHtml2(ba []byte, defaultCodec *QTextCodec) *QTextCodec {
+	defer runtime.KeepAlive(ba)
 	defer runtime.KeepAlive(defaultCodec)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
@@ -138,6 +141,7 @@ func QTextCodec_CodecForHtml2(ba []byte, defaultCodec *QTextCodec) *QTextCodec {
 }
 
 func QTextCodec_CodecForUtfText(ba []byte) *QTextCodec {
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))
@@ -149,6 +153,7 @@ func QTextCodec_CodecForUtfText(ba []byte) *QTextCodec {
 }
 
 func QTextCodec_CodecForUtfText2(ba []byte, defaultCodec *QTextCodec) *QTextCodec {
+	defer runtime.KeepAlive(ba)
 	defer runtime.KeepAlive(defaultCodec)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
@@ -177,6 +182,7 @@ func (this *QTextCodec) CanEncodeWithQString(param1 string) bool {
 
 func (this *QTextCodec) ToUnicode(param1 []byte) string {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(param1)
 	param1_alias := C.struct_miqt_string{}
 	if len(param1) > 0 {
 		param1_alias.data = (*C.char)(unsafe.Pointer(&param1[0]))
@@ -462,6 +468,7 @@ func (this *QTextDecoder) ToUnicode(chars string, lenVal int) string {
 
 func (this *QTextDecoder) ToUnicodeWithBa(ba []byte) string {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(ba)
 	ba_alias := C.struct_miqt_string{}
 	if len(ba) > 0 {
 		ba_alias.data = (*C.char)(unsafe.Pointer(&ba[0]))

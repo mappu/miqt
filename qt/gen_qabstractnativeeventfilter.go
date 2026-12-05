@@ -61,6 +61,7 @@ func NewQAbstractNativeEventFilter() *QAbstractNativeEventFilter {
 
 func (this *QAbstractNativeEventFilter) NativeEventFilter(eventType []byte, message unsafe.Pointer, result *int64) bool {
 	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

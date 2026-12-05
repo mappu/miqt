@@ -190,6 +190,7 @@ func NewQMetaType3(param1 *QMetaType) *QMetaType {
 }
 
 func QMetaType_RegisterNormalizedTypedef(normalizedTypeName []byte, typeVal QMetaType) {
+	defer runtime.KeepAlive(normalizedTypeName)
 	defer runtime.KeepAlive(typeVal)
 	normalizedTypeName_alias := C.struct_miqt_string{}
 	if len(normalizedTypeName) > 0 {
@@ -208,6 +209,7 @@ func QMetaType_Type(typeName string) int {
 }
 
 func QMetaType_TypeWithTypeName(typeName []byte) int {
+	defer runtime.KeepAlive(typeName)
 	typeName_alias := C.struct_miqt_string{}
 	if len(typeName) > 0 {
 		typeName_alias.data = (*C.char)(unsafe.Pointer(&typeName[0]))
@@ -366,6 +368,7 @@ func QMetaType_Load2(stream *QDataStream, typeVal int, data unsafe.Pointer) bool
 }
 
 func QMetaType_FromName(name []byte) *QMetaType {
+	defer runtime.KeepAlive(name)
 	name_alias := C.struct_miqt_string{}
 	if len(name) > 0 {
 		name_alias.data = (*C.char)(unsafe.Pointer(&name[0]))

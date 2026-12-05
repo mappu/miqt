@@ -1026,6 +1026,7 @@ func (this *QWidget) SaveGeometry() []byte {
 }
 
 func (this *QWidget) RestoreGeometry(geometry []byte) bool {
+	defer runtime.KeepAlive(geometry)
 	geometry_alias := C.struct_miqt_string{}
 	if len(geometry) > 0 {
 		geometry_alias.data = (*C.char)(unsafe.Pointer(&geometry[0]))
@@ -2623,6 +2624,7 @@ func miqt_exec_callback_QWidget_hideEvent(self *C.QWidget, cb C.intptr_t, event 
 }
 
 func (this *QWidget) callVirtualBase_NativeEvent(eventType []byte, message unsafe.Pointer, result *uintptr) bool {
+	defer runtime.KeepAlive(eventType)
 	eventType_alias := C.struct_miqt_string{}
 	if len(eventType) > 0 {
 		eventType_alias.data = (*C.char)(unsafe.Pointer(&eventType[0]))

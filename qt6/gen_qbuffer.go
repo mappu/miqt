@@ -104,6 +104,7 @@ func (this *QBuffer) Buffer2() []byte {
 }
 
 func (this *QBuffer) SetData(data []byte) {
+	defer runtime.KeepAlive(data)
 	data_alias := C.struct_miqt_string{}
 	if len(data) > 0 {
 		data_alias.data = (*C.char)(unsafe.Pointer(&data[0]))
