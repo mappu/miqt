@@ -776,6 +776,12 @@ func parseMethod(node *AstNode, mm *CppMethod) error {
 				// for actually using the 'virtual' keyword
 				mm.IsVirtual = true
 
+			case "DeprecatedAttr":
+				mm.IsDeprecated = true
+				if message, ok := methodObj.Fields["message"].(string); ok {
+					mm.DeprecatedMessage = message
+				}
+
 			default:
 				// Something else inside a declaration??
 				log.Printf("==> NOT IMPLEMENTED CXXMethodDecl->%q\n", methodObj.Kind)
