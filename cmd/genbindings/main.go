@@ -18,8 +18,12 @@ const (
 	BaseModule              = "github.com/mappu/miqt"
 )
 
+// CacheSubdir is the subdirectory under cachedir/ used to isolate Qt version caches.
+// Set by ProcessLibraries based on the version flag.
+var CacheSubdir = ""
+
 func cacheFileRoot(inputHeader string) string {
-	return filepath.Join("cachedir", strings.Replace(inputHeader, `/`, `__`, -1))
+	return filepath.Join("cachedir", CacheSubdir, strings.Replace(inputHeader, `/`, `__`, -1))
 }
 
 func parsedPath(inputHeader string) string {

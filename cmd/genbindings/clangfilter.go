@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -211,10 +212,14 @@ func filterAst(in io.Reader) (*AstNode, error) {
 }
 
 func writeCache(ast *AstNode, inputHeader string) {
+	// Create parent directory for the cache file (handles versioned subdir like qt5.15/)
+	astPath := filteredAstPath(inputHeader)
+	if err := os.MkdirAll(filepath.Dir(astPath), 0755); err != nil {
+		panic("could not create cache directory for " + inputHeader + ": " + err.Error())
+	}
 	// Write a compressed version of the AST to disk - the AST is generally
 	// highly redundant a compresses by a factor of 10-20x - the typical Qt file
 	// is 5-10MB and compresses to ~300-600kB
-	astPath := filteredAstPath(inputHeader)
 	compressedFile, err := os.Create(astPath)
 	if err != nil {
 		panic("could not create filtered AST cache for " + inputHeader + ": " + err.Error())
