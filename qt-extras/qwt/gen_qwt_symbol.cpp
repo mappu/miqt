@@ -6,6 +6,7 @@
 #include <QPen>
 #include <QPixmap>
 #include <QPointF>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QSize>
@@ -224,6 +225,10 @@ void QwtSymbol_drawSymbol(const QwtSymbol* self, QPainter* param1, QRectF* param
 
 void QwtSymbol_drawSymbol2(const QwtSymbol* self, QPainter* param1, QPointF* param2) {
 	self->drawSymbol(param1, *param2);
+}
+
+void QwtSymbol_drawSymbols(const QwtSymbol* self, QPainter* param1, QPolygonF* param2) {
+	self->drawSymbols(param1, *param2);
 }
 
 void QwtSymbol_drawSymbols2(const QwtSymbol* self, QPainter* param1, QPointF* param2, int numPoints) {

@@ -7,6 +7,8 @@
 #include <QPixmap>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QSize>
@@ -103,8 +105,24 @@ void QwtPainter_drawLine3(QPainter* param1, QLineF* param2) {
 	QwtPainter::drawLine(param1, *param2);
 }
 
+void QwtPainter_drawPolygon(QPainter* param1, QPolygonF* param2) {
+	QwtPainter::drawPolygon(param1, *param2);
+}
+
+void QwtPainter_drawPolyline(QPainter* param1, QPolygonF* param2) {
+	QwtPainter::drawPolyline(param1, *param2);
+}
+
 void QwtPainter_drawPolyline2(QPainter* param1, QPointF* param2, int pointCount) {
 	QwtPainter::drawPolyline(param1, param2, static_cast<int>(pointCount));
+}
+
+void QwtPainter_drawPolygon2(QPainter* param1, QPolygon* param2) {
+	QwtPainter::drawPolygon(param1, *param2);
+}
+
+void QwtPainter_drawPolyline3(QPainter* param1, QPolygon* param2) {
+	QwtPainter::drawPolyline(param1, *param2);
 }
 
 void QwtPainter_drawPolyline4(QPainter* param1, QPoint* param2, int pointCount) {
@@ -113,6 +131,10 @@ void QwtPainter_drawPolyline4(QPainter* param1, QPoint* param2, int pointCount) 
 
 void QwtPainter_drawPoint(QPainter* param1, QPoint* param2) {
 	QwtPainter::drawPoint(param1, *param2);
+}
+
+void QwtPainter_drawPoints(QPainter* param1, QPolygon* param2) {
+	QwtPainter::drawPoints(param1, *param2);
 }
 
 void QwtPainter_drawPoints2(QPainter* param1, QPoint* param2, int pointCount) {
@@ -125,6 +147,10 @@ void QwtPainter_drawPoint2(QPainter* param1, double x, double y) {
 
 void QwtPainter_drawPoint3(QPainter* param1, QPointF* param2) {
 	QwtPainter::drawPoint(param1, *param2);
+}
+
+void QwtPainter_drawPoints3(QPainter* param1, QPolygonF* param2) {
+	QwtPainter::drawPoints(param1, *param2);
 }
 
 void QwtPainter_drawPoints4(QPainter* param1, QPointF* param2, int pointCount) {

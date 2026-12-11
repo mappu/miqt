@@ -274,6 +274,25 @@ func (this *QTransform) RotateRadians(a float64) *QTransform {
 	return _ret
 }
 
+func QTransform_SquareToQuad(square *QPolygonF, result *QTransform) bool {
+	defer runtime.KeepAlive(square)
+	defer runtime.KeepAlive(result)
+	return (bool)(C.QTransform_squareToQuad(square.cPointer(), result.cPointer()))
+}
+
+func QTransform_QuadToSquare(quad *QPolygonF, result *QTransform) bool {
+	defer runtime.KeepAlive(quad)
+	defer runtime.KeepAlive(result)
+	return (bool)(C.QTransform_quadToSquare(quad.cPointer(), result.cPointer()))
+}
+
+func QTransform_QuadToQuad(one *QPolygonF, two *QPolygonF, result *QTransform) bool {
+	defer runtime.KeepAlive(one)
+	defer runtime.KeepAlive(two)
+	defer runtime.KeepAlive(result)
+	return (bool)(C.QTransform_quadToQuad(one.cPointer(), two.cPointer(), result.cPointer()))
+}
+
 func (this *QTransform) OperatorEqual(param1 *QTransform) bool {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(param1)
@@ -346,6 +365,22 @@ func (this *QTransform) MapWithQLineF(l *QLineF) *QLineF {
 	return _goptr
 }
 
+func (this *QTransform) MapWithQPolygonF(a *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(a)
+	_goptr := newQPolygonF(C.QTransform_mapWithQPolygonF(this.h, a.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QTransform) MapWithQPolygon(a *QPolygon) *QPolygon {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(a)
+	_goptr := newQPolygon(C.QTransform_mapWithQPolygon(this.h, a.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QTransform) MapWithQRegion(r *QRegion) *QRegion {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(r)
@@ -358,6 +393,14 @@ func (this *QTransform) MapWithQPainterPath(p *QPainterPath) *QPainterPath {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(p)
 	_goptr := newQPainterPath(C.QTransform_mapWithQPainterPath(this.h, p.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QTransform) MapToPolygon(r *QRect) *QPolygon {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(r)
+	_goptr := newQPolygon(C.QTransform_mapToPolygon(this.h, r.cPointer()))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }

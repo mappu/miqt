@@ -3,6 +3,8 @@
 #include <QPainterPath>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QRegion>
@@ -179,6 +181,18 @@ QTransform* QTransform_rotateRadians(QTransform* self, double a) {
 	return &_ret;
 }
 
+bool QTransform_squareToQuad(QPolygonF* square, QTransform* result) {
+	return QTransform::squareToQuad(*square, *result);
+}
+
+bool QTransform_quadToSquare(QPolygonF* quad, QTransform* result) {
+	return QTransform::quadToSquare(*quad, *result);
+}
+
+bool QTransform_quadToQuad(QPolygonF* one, QPolygonF* two, QTransform* result) {
+	return QTransform::quadToQuad(*one, *two, *result);
+}
+
 bool QTransform_operatorEqual(const QTransform* self, QTransform* param1) {
 	return (*self == *param1);
 }
@@ -221,12 +235,24 @@ QLineF* QTransform_mapWithQLineF(const QTransform* self, QLineF* l) {
 	return new QLineF(self->map(*l));
 }
 
+QPolygonF* QTransform_mapWithQPolygonF(const QTransform* self, QPolygonF* a) {
+	return new QPolygonF(self->map(*a));
+}
+
+QPolygon* QTransform_mapWithQPolygon(const QTransform* self, QPolygon* a) {
+	return new QPolygon(self->map(*a));
+}
+
 QRegion* QTransform_mapWithQRegion(const QTransform* self, QRegion* r) {
 	return new QRegion(self->map(*r));
 }
 
 QPainterPath* QTransform_mapWithQPainterPath(const QTransform* self, QPainterPath* p) {
 	return new QPainterPath(self->map(*p));
+}
+
+QPolygon* QTransform_mapToPolygon(const QTransform* self, QRect* r) {
+	return new QPolygon(self->mapToPolygon(*r));
 }
 
 QRect* QTransform_mapRect(const QTransform* self, QRect* param1) {

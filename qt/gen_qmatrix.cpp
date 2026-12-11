@@ -4,6 +4,8 @@
 #include <QPainterPath>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QRegion>
@@ -106,12 +108,24 @@ QLineF* QMatrix_mapWithQLineF(const QMatrix* self, QLineF* l) {
 	return new QLineF(self->map(*l));
 }
 
+QPolygonF* QMatrix_mapWithQPolygonF(const QMatrix* self, QPolygonF* a) {
+	return new QPolygonF(self->map(*a));
+}
+
+QPolygon* QMatrix_mapWithQPolygon(const QMatrix* self, QPolygon* a) {
+	return new QPolygon(self->map(*a));
+}
+
 QRegion* QMatrix_mapWithQRegion(const QMatrix* self, QRegion* r) {
 	return new QRegion(self->map(*r));
 }
 
 QPainterPath* QMatrix_mapWithQPainterPath(const QMatrix* self, QPainterPath* p) {
 	return new QPainterPath(self->map(*p));
+}
+
+QPolygon* QMatrix_mapToPolygon(const QMatrix* self, QRect* r) {
+	return new QPolygon(self->mapToPolygon(*r));
 }
 
 void QMatrix_reset(QMatrix* self) {

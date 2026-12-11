@@ -176,6 +176,22 @@ func (this *QMatrix) MapWithQLineF(l *QLineF) *QLineF {
 	return _goptr
 }
 
+func (this *QMatrix) MapWithQPolygonF(a *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(a)
+	_goptr := newQPolygonF(C.QMatrix_mapWithQPolygonF(this.h, a.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QMatrix) MapWithQPolygon(a *QPolygon) *QPolygon {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(a)
+	_goptr := newQPolygon(C.QMatrix_mapWithQPolygon(this.h, a.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QMatrix) MapWithQRegion(r *QRegion) *QRegion {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(r)
@@ -188,6 +204,14 @@ func (this *QMatrix) MapWithQPainterPath(p *QPainterPath) *QPainterPath {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(p)
 	_goptr := newQPainterPath(C.QMatrix_mapWithQPainterPath(this.h, p.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QMatrix) MapToPolygon(r *QRect) *QPolygon {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(r)
+	_goptr := newQPolygon(C.QMatrix_mapToPolygon(this.h, r.cPointer()))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }

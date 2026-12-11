@@ -15,11 +15,13 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+class QPolygonF;
 class QRectF;
 class QSize;
 class QwtInterval;
 class QwtRasterData;
 #else
+typedef struct QPolygonF QPolygonF;
 typedef struct QRectF QRectF;
 typedef struct QSize QSize;
 typedef struct QwtInterval QwtInterval;
@@ -33,6 +35,7 @@ QRectF* QwtRasterData_pixelHint(const QwtRasterData* self, QRectF* param1);
 void QwtRasterData_initRaster(QwtRasterData* self, QRectF* param1, QSize* raster);
 void QwtRasterData_discardRaster(QwtRasterData* self);
 double QwtRasterData_value(const QwtRasterData* self, double x, double y);
+struct miqt_map /* of double to QPolygonF* */  QwtRasterData_contourLines(const QwtRasterData* self, QRectF* rect, QSize* raster, struct miqt_array /* of double */  levels, int param4);
 
 bool QwtRasterData_override_virtual_setInterval(void* self, intptr_t slot);
 void QwtRasterData_virtualbase_setInterval(void* self, int param1, QwtInterval* param2);
@@ -44,7 +47,10 @@ bool QwtRasterData_override_virtual_discardRaster(void* self, intptr_t slot);
 void QwtRasterData_virtualbase_discardRaster(void* self);
 bool QwtRasterData_override_virtual_value(void* self, intptr_t slot);
 double QwtRasterData_virtualbase_value(const void* self, double x, double y);
+bool QwtRasterData_override_virtual_contourLines(void* self, intptr_t slot);
+struct miqt_map /* of double to QPolygonF* */  QwtRasterData_virtualbase_contourLines(const void* self, QRectF* rect, QSize* raster, struct miqt_array /* of double */  levels, int param4);
 QRectF* QwtRasterData_virtualreturncopy_QRectF(QRectF* src);
+QPolygonF* QwtRasterData_virtualreturncopy_QPolygonF(QPolygonF* src);
 
 void QwtRasterData_delete(QwtRasterData* self);
 

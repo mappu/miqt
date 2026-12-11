@@ -1,5 +1,6 @@
 #include <QBitmap>
 #include <QPoint>
+#include <QPolygon>
 #include <QRect>
 #include <QRegion>
 #include <QVariant>
@@ -27,20 +28,28 @@ QRegion* QRegion_new3(QRect* r) {
 	return new (std::nothrow) QRegion(*r);
 }
 
-QRegion* QRegion_new4(QRegion* region) {
+QRegion* QRegion_new4(QPolygon* pa) {
+	return new (std::nothrow) QRegion(*pa);
+}
+
+QRegion* QRegion_new5(QRegion* region) {
 	return new (std::nothrow) QRegion(*region);
 }
 
-QRegion* QRegion_new5(QBitmap* bitmap) {
+QRegion* QRegion_new6(QBitmap* bitmap) {
 	return new (std::nothrow) QRegion(*bitmap);
 }
 
-QRegion* QRegion_new6(int x, int y, int w, int h, int t) {
+QRegion* QRegion_new7(int x, int y, int w, int h, int t) {
 	return new (std::nothrow) QRegion(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), static_cast<QRegion::RegionType>(t));
 }
 
-QRegion* QRegion_new7(QRect* r, int t) {
+QRegion* QRegion_new8(QRect* r, int t) {
 	return new (std::nothrow) QRegion(*r, static_cast<QRegion::RegionType>(t));
+}
+
+QRegion* QRegion_new9(QPolygon* pa, int fillRule) {
+	return new (std::nothrow) QRegion(*pa, static_cast<Qt::FillRule>(fillRule));
 }
 
 void QRegion_operatorAssign(QRegion* self, QRegion* param1) {

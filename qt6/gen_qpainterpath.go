@@ -217,6 +217,12 @@ func (this *QPainterPath) AddEllipse3(center *QPointF, rx float64, ry float64) {
 	C.QPainterPath_addEllipse3(this.h, center.cPointer(), (C.double)(rx), (C.double)(ry))
 }
 
+func (this *QPainterPath) AddPolygon(polygon *QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainterPath_addPolygon(this.h, polygon.cPointer())
+}
+
 func (this *QPainterPath) AddText(point *QPointF, f *QFont, text string) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(point)
@@ -343,6 +349,39 @@ func (this *QPainterPath) IsEmpty() bool {
 func (this *QPainterPath) ToReversed() *QPainterPath {
 	defer runtime.KeepAlive(this)
 	_goptr := newQPainterPath(C.QPainterPath_toReversed(this.h))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QPainterPath) ToSubpathPolygons() []QPolygonF {
+	defer runtime.KeepAlive(this)
+	var _ma C.struct_miqt_array = C.QPainterPath_toSubpathPolygons(this.h)
+	_ret := make([]QPolygonF, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QPolygonF)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_lv_goptr := newQPolygonF(_outCast[i])
+		_lv_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+		_ret[i] = *_lv_goptr
+	}
+	return _ret
+}
+
+func (this *QPainterPath) ToFillPolygons() []QPolygonF {
+	defer runtime.KeepAlive(this)
+	var _ma C.struct_miqt_array = C.QPainterPath_toFillPolygons(this.h)
+	_ret := make([]QPolygonF, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QPolygonF)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_lv_goptr := newQPolygonF(_outCast[i])
+		_lv_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+		_ret[i] = *_lv_goptr
+	}
+	return _ret
+}
+
+func (this *QPainterPath) ToFillPolygon() *QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := newQPolygonF(C.QPainterPath_toFillPolygon(this.h))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }
@@ -515,6 +554,42 @@ func (this *QPainterPath) AddRoundedRect3(rect *QRectF, xRadius float64, yRadius
 func (this *QPainterPath) AddRoundedRect4(x float64, y float64, w float64, h float64, xRadius float64, yRadius float64, mode SizeMode) {
 	defer runtime.KeepAlive(this)
 	C.QPainterPath_addRoundedRect4(this.h, (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h), (C.double)(xRadius), (C.double)(yRadius), (C.int)(mode))
+}
+
+func (this *QPainterPath) ToSubpathPolygonsWithMatrix(matrix *QTransform) []QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(matrix)
+	var _ma C.struct_miqt_array = C.QPainterPath_toSubpathPolygonsWithMatrix(this.h, matrix.cPointer())
+	_ret := make([]QPolygonF, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QPolygonF)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_lv_goptr := newQPolygonF(_outCast[i])
+		_lv_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+		_ret[i] = *_lv_goptr
+	}
+	return _ret
+}
+
+func (this *QPainterPath) ToFillPolygonsWithMatrix(matrix *QTransform) []QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(matrix)
+	var _ma C.struct_miqt_array = C.QPainterPath_toFillPolygonsWithMatrix(this.h, matrix.cPointer())
+	_ret := make([]QPolygonF, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QPolygonF)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_lv_goptr := newQPolygonF(_outCast[i])
+		_lv_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+		_ret[i] = *_lv_goptr
+	}
+	return _ret
+}
+
+func (this *QPainterPath) ToFillPolygonWithMatrix(matrix *QTransform) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(matrix)
+	_goptr := newQPolygonF(C.QPainterPath_toFillPolygonWithMatrix(this.h, matrix.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
 }
 
 // Delete this object from C++ memory.

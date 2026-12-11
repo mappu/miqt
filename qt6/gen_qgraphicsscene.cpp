@@ -9,6 +9,7 @@
 #include <QGraphicsLineItem>
 #include <QGraphicsPathItem>
 #include <QGraphicsPixmapItem>
+#include <QGraphicsPolygonItem>
 #include <QGraphicsProxyWidget>
 #include <QGraphicsRectItem>
 #include <QGraphicsScene>
@@ -34,6 +35,7 @@
 #include <QPen>
 #include <QPixmap>
 #include <QPointF>
+#include <QPolygonF>
 #include <QRectF>
 #include <QString>
 #include <QByteArray>
@@ -707,6 +709,19 @@ struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_itemsWithRect(const QG
 	return _out;
 }
 
+struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_itemsWithPolygon(const QGraphicsScene* self, QPolygonF* polygon) {
+	QList<QGraphicsItem *> _ret = self->items(*polygon);
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = _ret[i];
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
 struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_itemsWithPath(const QGraphicsScene* self, QPainterPath* path) {
 	QList<QGraphicsItem *> _ret = self->items(*path);
 	// Convert QList<> from C++ memory to manually-managed C memory
@@ -811,6 +826,10 @@ QGraphicsPathItem* QGraphicsScene_addPath(QGraphicsScene* self, QPainterPath* pa
 
 QGraphicsPixmapItem* QGraphicsScene_addPixmap(QGraphicsScene* self, QPixmap* pixmap) {
 	return self->addPixmap(*pixmap);
+}
+
+QGraphicsPolygonItem* QGraphicsScene_addPolygon(QGraphicsScene* self, QPolygonF* polygon) {
+	return self->addPolygon(*polygon);
 }
 
 QGraphicsRectItem* QGraphicsScene_addRect(QGraphicsScene* self, QRectF* rect) {
@@ -1193,6 +1212,45 @@ struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_items8(const QGraphics
 	return _out;
 }
 
+struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_items9(const QGraphicsScene* self, QPolygonF* polygon, int mode) {
+	QList<QGraphicsItem *> _ret = self->items(*polygon, static_cast<Qt::ItemSelectionMode>(mode));
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = _ret[i];
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_items10(const QGraphicsScene* self, QPolygonF* polygon, int mode, int order) {
+	QList<QGraphicsItem *> _ret = self->items(*polygon, static_cast<Qt::ItemSelectionMode>(mode), static_cast<Qt::SortOrder>(order));
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = _ret[i];
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_items11(const QGraphicsScene* self, QPolygonF* polygon, int mode, int order, QTransform* deviceTransform) {
+	QList<QGraphicsItem *> _ret = self->items(*polygon, static_cast<Qt::ItemSelectionMode>(mode), static_cast<Qt::SortOrder>(order), *deviceTransform);
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = _ret[i];
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
 struct miqt_array /* of QGraphicsItem* */  QGraphicsScene_items12(const QGraphicsScene* self, QPainterPath* path, int mode) {
 	QList<QGraphicsItem *> _ret = self->items(*path, static_cast<Qt::ItemSelectionMode>(mode));
 	// Convert QList<> from C++ memory to manually-managed C memory
@@ -1288,6 +1346,14 @@ QGraphicsPathItem* QGraphicsScene_addPath2(QGraphicsScene* self, QPainterPath* p
 
 QGraphicsPathItem* QGraphicsScene_addPath3(QGraphicsScene* self, QPainterPath* path, QPen* pen, QBrush* brush) {
 	return self->addPath(*path, *pen, *brush);
+}
+
+QGraphicsPolygonItem* QGraphicsScene_addPolygon2(QGraphicsScene* self, QPolygonF* polygon, QPen* pen) {
+	return self->addPolygon(*polygon, *pen);
+}
+
+QGraphicsPolygonItem* QGraphicsScene_addPolygon3(QGraphicsScene* self, QPolygonF* polygon, QPen* pen, QBrush* brush) {
+	return self->addPolygon(*polygon, *pen, *brush);
 }
 
 QGraphicsRectItem* QGraphicsScene_addRect3(QGraphicsScene* self, QRectF* rect, QPen* pen) {

@@ -931,6 +931,31 @@ func (this *QGraphicsItem) MapToScene(point *QPointF) *QPointF {
 	return _goptr
 }
 
+func (this *QGraphicsItem) MapToItem2(item *QGraphicsItem, rect *QRectF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(item)
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToItem2(this.h, item.cPointer(), rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToParentWithRect(rect *QRectF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToParentWithRect(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToSceneWithRect(rect *QRectF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToSceneWithRect(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QGraphicsItem) MapRectToItem(item *QGraphicsItem, rect *QRectF) *QRectF {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(item)
@@ -952,6 +977,31 @@ func (this *QGraphicsItem) MapRectToScene(rect *QRectF) *QRectF {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(rect)
 	_goptr := newQRectF(C.QGraphicsItem_mapRectToScene(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToItem3(item *QGraphicsItem, polygon *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(item)
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToItem3(this.h, item.cPointer(), polygon.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToParentWithPolygon(polygon *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToParentWithPolygon(this.h, polygon.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToSceneWithPolygon(polygon *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToSceneWithPolygon(this.h, polygon.cPointer()))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }
@@ -1006,6 +1056,31 @@ func (this *QGraphicsItem) MapFromScene(point *QPointF) *QPointF {
 	return _goptr
 }
 
+func (this *QGraphicsItem) MapFromItem2(item *QGraphicsItem, rect *QRectF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(item)
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromItem2(this.h, item.cPointer(), rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromParentWithRect(rect *QRectF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromParentWithRect(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromSceneWithRect(rect *QRectF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromSceneWithRect(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QGraphicsItem) MapRectFromItem(item *QGraphicsItem, rect *QRectF) *QRectF {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(item)
@@ -1027,6 +1102,31 @@ func (this *QGraphicsItem) MapRectFromScene(rect *QRectF) *QRectF {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(rect)
 	_goptr := newQRectF(C.QGraphicsItem_mapRectFromScene(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromItem3(item *QGraphicsItem, polygon *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(item)
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromItem3(this.h, item.cPointer(), polygon.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromParentWithPolygon(polygon *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromParentWithPolygon(this.h, polygon.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromSceneWithPolygon(polygon *QPolygonF) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromSceneWithPolygon(this.h, polygon.cPointer()))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }
@@ -1078,6 +1178,28 @@ func (this *QGraphicsItem) MapToScene2(x float64, y float64) *QPointF {
 	return _goptr
 }
 
+func (this *QGraphicsItem) MapToItem6(item *QGraphicsItem, x float64, y float64, w float64, h float64) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(item)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToItem6(this.h, item.cPointer(), (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToParent3(x float64, y float64, w float64, h float64) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToParent3(this.h, (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapToScene3(x float64, y float64, w float64, h float64) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapToScene3(this.h, (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QGraphicsItem) MapRectToItem2(item *QGraphicsItem, x float64, y float64, w float64, h float64) *QRectF {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(item)
@@ -1118,6 +1240,28 @@ func (this *QGraphicsItem) MapFromParent2(x float64, y float64) *QPointF {
 func (this *QGraphicsItem) MapFromScene2(x float64, y float64) *QPointF {
 	defer runtime.KeepAlive(this)
 	_goptr := newQPointF(C.QGraphicsItem_mapFromScene2(this.h, (C.double)(x), (C.double)(y)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromItem6(item *QGraphicsItem, x float64, y float64, w float64, h float64) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(item)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromItem6(this.h, item.cPointer(), (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromParent3(x float64, y float64, w float64, h float64) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromParent3(this.h, (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsItem) MapFromScene3(x float64, y float64, w float64, h float64) *QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := newQPolygonF(C.QGraphicsItem_mapFromScene3(this.h, (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }
@@ -8928,10 +9072,38 @@ func NewQGraphicsPolygonItem() *QGraphicsPolygonItem {
 }
 
 // NewQGraphicsPolygonItem2 constructs a new QGraphicsPolygonItem object.
-func NewQGraphicsPolygonItem2(parent *QGraphicsItem) *QGraphicsPolygonItem {
+func NewQGraphicsPolygonItem2(polygon *QPolygonF) *QGraphicsPolygonItem {
+	defer runtime.KeepAlive(polygon)
+
+	return newQGraphicsPolygonItem(C.QGraphicsPolygonItem_new2(polygon.cPointer()))
+}
+
+// NewQGraphicsPolygonItem3 constructs a new QGraphicsPolygonItem object.
+func NewQGraphicsPolygonItem3(parent *QGraphicsItem) *QGraphicsPolygonItem {
 	defer runtime.KeepAlive(parent)
 
-	return newQGraphicsPolygonItem(C.QGraphicsPolygonItem_new2(parent.cPointer()))
+	return newQGraphicsPolygonItem(C.QGraphicsPolygonItem_new3(parent.cPointer()))
+}
+
+// NewQGraphicsPolygonItem4 constructs a new QGraphicsPolygonItem object.
+func NewQGraphicsPolygonItem4(polygon *QPolygonF, parent *QGraphicsItem) *QGraphicsPolygonItem {
+	defer runtime.KeepAlive(polygon)
+	defer runtime.KeepAlive(parent)
+
+	return newQGraphicsPolygonItem(C.QGraphicsPolygonItem_new4(polygon.cPointer(), parent.cPointer()))
+}
+
+func (this *QGraphicsPolygonItem) Polygon() *QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := newQPolygonF(C.QGraphicsPolygonItem_polygon(this.h))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsPolygonItem) SetPolygon(polygon *QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QGraphicsPolygonItem_setPolygon(this.h, polygon.cPointer())
 }
 
 func (this *QGraphicsPolygonItem) FillRule() FillRule {

@@ -33,6 +33,8 @@
 #include <QPainterPath>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QResizeEvent>
@@ -1379,6 +1381,19 @@ struct miqt_array /* of QGraphicsItem* */  QGraphicsView_items3(const QGraphicsV
 	return _out;
 }
 
+struct miqt_array /* of QGraphicsItem* */  QGraphicsView_itemsWithPolygon(const QGraphicsView* self, QPolygon* polygon) {
+	QList<QGraphicsItem *> _ret = self->items(*polygon);
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = _ret[i];
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
 struct miqt_array /* of QGraphicsItem* */  QGraphicsView_itemsWithPath(const QGraphicsView* self, QPainterPath* path) {
 	QList<QGraphicsItem *> _ret = self->items(*path);
 	// Convert QList<> from C++ memory to manually-managed C memory
@@ -1404,12 +1419,28 @@ QPointF* QGraphicsView_mapToScene(const QGraphicsView* self, QPoint* point) {
 	return new QPointF(self->mapToScene(*point));
 }
 
+QPolygonF* QGraphicsView_mapToSceneWithRect(const QGraphicsView* self, QRect* rect) {
+	return new QPolygonF(self->mapToScene(*rect));
+}
+
+QPolygonF* QGraphicsView_mapToSceneWithPolygon(const QGraphicsView* self, QPolygon* polygon) {
+	return new QPolygonF(self->mapToScene(*polygon));
+}
+
 QPainterPath* QGraphicsView_mapToSceneWithPath(const QGraphicsView* self, QPainterPath* path) {
 	return new QPainterPath(self->mapToScene(*path));
 }
 
 QPoint* QGraphicsView_mapFromScene(const QGraphicsView* self, QPointF* point) {
 	return new QPoint(self->mapFromScene(*point));
+}
+
+QPolygon* QGraphicsView_mapFromSceneWithRect(const QGraphicsView* self, QRectF* rect) {
+	return new QPolygon(self->mapFromScene(*rect));
+}
+
+QPolygon* QGraphicsView_mapFromSceneWithPolygon(const QGraphicsView* self, QPolygonF* polygon) {
+	return new QPolygon(self->mapFromScene(*polygon));
 }
 
 QPainterPath* QGraphicsView_mapFromSceneWithPath(const QGraphicsView* self, QPainterPath* path) {
@@ -1420,8 +1451,16 @@ QPointF* QGraphicsView_mapToScene2(const QGraphicsView* self, int x, int y) {
 	return new QPointF(self->mapToScene(static_cast<int>(x), static_cast<int>(y)));
 }
 
+QPolygonF* QGraphicsView_mapToScene3(const QGraphicsView* self, int x, int y, int w, int h) {
+	return new QPolygonF(self->mapToScene(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h)));
+}
+
 QPoint* QGraphicsView_mapFromScene2(const QGraphicsView* self, double x, double y) {
 	return new QPoint(self->mapFromScene(static_cast<qreal>(x), static_cast<qreal>(y)));
+}
+
+QPolygon* QGraphicsView_mapFromScene3(const QGraphicsView* self, double x, double y, double w, double h) {
+	return new QPolygon(self->mapFromScene(static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
 }
 
 QVariant* QGraphicsView_inputMethodQuery(const QGraphicsView* self, int query) {
@@ -1598,6 +1637,19 @@ struct miqt_array /* of QGraphicsItem* */  QGraphicsView_items4(const QGraphicsV
 
 struct miqt_array /* of QGraphicsItem* */  QGraphicsView_items5(const QGraphicsView* self, int x, int y, int w, int h, int mode) {
 	QList<QGraphicsItem *> _ret = self->items(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), static_cast<Qt::ItemSelectionMode>(mode));
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = _ret[i];
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+struct miqt_array /* of QGraphicsItem* */  QGraphicsView_items6(const QGraphicsView* self, QPolygon* polygon, int mode) {
+	QList<QGraphicsItem *> _ret = self->items(*polygon, static_cast<Qt::ItemSelectionMode>(mode));
 	// Convert QList<> from C++ memory to manually-managed C memory
 	QGraphicsItem** _arr = static_cast<QGraphicsItem**>(malloc(sizeof(QGraphicsItem*) * _ret.length()));
 	for (size_t i = 0, e = _ret.length(); i < e; ++i) {

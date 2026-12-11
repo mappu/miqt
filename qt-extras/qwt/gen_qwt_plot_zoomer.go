@@ -309,6 +309,20 @@ func (this *QwtPlotZoomer) TrackerOverlay() *QwtWidgetOverlay {
 
 }
 
+// PickedPoints can only be called from a QwtPlotZoomer that was directly constructed.
+func (this *QwtPlotZoomer) PickedPoints() *qt.QPolygon {
+
+	var _dynamic_cast_ok C.bool = false
+	_method_ret := qt.UnsafeNewQPolygon(unsafe.Pointer(C.QwtPlotZoomer_protectedbase_pickedPoints(&_dynamic_cast_ok, unsafe.Pointer(this.h))))
+
+	if !_dynamic_cast_ok {
+		panic("miqt: can only call protected methods for directly constructed types")
+	}
+
+	return _method_ret
+
+}
+
 // Sender can only be called from a QwtPlotZoomer that was directly constructed.
 func (this *QwtPlotZoomer) Sender() *qt.QObject {
 
@@ -685,6 +699,35 @@ func miqt_exec_callback_QwtPlotZoomer_end(self *C.QwtPlotZoomer, cb C.intptr_t, 
 
 }
 
+func (this *QwtPlotZoomer) callVirtualBase_Accept(param1 *qt.QPolygon) bool {
+	defer runtime.KeepAlive(param1)
+
+	return (bool)(C.QwtPlotZoomer_virtualbase_accept(unsafe.Pointer(this.h), (*C.QPolygon)(param1.UnsafePointer())))
+
+}
+func (this *QwtPlotZoomer) OnAccept(slot func(super func(param1 *qt.QPolygon) bool, param1 *qt.QPolygon) bool) {
+	ok := C.QwtPlotZoomer_override_virtual_accept(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtPlotZoomer_accept
+func miqt_exec_callback_QwtPlotZoomer_accept(self *C.QwtPlotZoomer, cb C.intptr_t, param1 *C.QPolygon) C.bool {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(param1 *qt.QPolygon) bool, param1 *qt.QPolygon) bool)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygon(unsafe.Pointer(param1))
+
+	virtualReturn := gofunc((&QwtPlotZoomer{h: self}).callVirtualBase_Accept, slotval1)
+
+	return (C.bool)(virtualReturn)
+
+}
+
 func (this *QwtPlotZoomer) callVirtualBase_TrackerText(param1 *qt.QPoint) *QwtText {
 	defer runtime.KeepAlive(param1)
 
@@ -973,6 +1016,38 @@ func miqt_exec_callback_QwtPlotZoomer_trackerRect(self *C.QwtPlotZoomer, cb C.in
 	defer runtime.KeepAlive(virtualReturn)
 
 	return C.QwtPlotZoomer_virtualreturncopy_QRect((*C.QRect)(virtualReturn.UnsafePointer()))
+
+}
+
+func (this *QwtPlotZoomer) callVirtualBase_AdjustedPoints(param1 *qt.QPolygon) *qt.QPolygon {
+	defer runtime.KeepAlive(param1)
+
+	_goptr := qt.UnsafeNewQPolygon(unsafe.Pointer(C.QwtPlotZoomer_virtualbase_adjustedPoints(unsafe.Pointer(this.h), (*C.QPolygon)(param1.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+
+}
+func (this *QwtPlotZoomer) OnAdjustedPoints(slot func(super func(param1 *qt.QPolygon) *qt.QPolygon, param1 *qt.QPolygon) *qt.QPolygon) {
+	ok := C.QwtPlotZoomer_override_virtual_adjustedPoints(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtPlotZoomer_adjustedPoints
+func miqt_exec_callback_QwtPlotZoomer_adjustedPoints(self *C.QwtPlotZoomer, cb C.intptr_t, param1 *C.QPolygon) *C.QPolygon {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(param1 *qt.QPolygon) *qt.QPolygon, param1 *qt.QPolygon) *qt.QPolygon)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygon(unsafe.Pointer(param1))
+
+	virtualReturn := gofunc((&QwtPlotZoomer{h: self}).callVirtualBase_AdjustedPoints, slotval1)
+	defer runtime.KeepAlive(virtualReturn)
+
+	return C.QwtPlotZoomer_virtualreturncopy_QPolygon((*C.QPolygon)(virtualReturn.UnsafePointer()))
 
 }
 

@@ -79,30 +79,44 @@ func NewQRegion3(r *QRect) *QRegion {
 }
 
 // NewQRegion4 constructs a new QRegion object.
-func NewQRegion4(region *QRegion) *QRegion {
-	defer runtime.KeepAlive(region)
+func NewQRegion4(pa *QPolygon) *QRegion {
+	defer runtime.KeepAlive(pa)
 
-	return newQRegion(C.QRegion_new4(region.cPointer()))
+	return newQRegion(C.QRegion_new4(pa.cPointer()))
 }
 
 // NewQRegion5 constructs a new QRegion object.
-func NewQRegion5(bitmap *QBitmap) *QRegion {
-	defer runtime.KeepAlive(bitmap)
+func NewQRegion5(region *QRegion) *QRegion {
+	defer runtime.KeepAlive(region)
 
-	return newQRegion(C.QRegion_new5(bitmap.cPointer()))
+	return newQRegion(C.QRegion_new5(region.cPointer()))
 }
 
 // NewQRegion6 constructs a new QRegion object.
-func NewQRegion6(x int, y int, w int, h int, t QRegion__RegionType) *QRegion {
+func NewQRegion6(bitmap *QBitmap) *QRegion {
+	defer runtime.KeepAlive(bitmap)
 
-	return newQRegion(C.QRegion_new6((C.int)(x), (C.int)(y), (C.int)(w), (C.int)(h), (C.int)(t)))
+	return newQRegion(C.QRegion_new6(bitmap.cPointer()))
 }
 
 // NewQRegion7 constructs a new QRegion object.
-func NewQRegion7(r *QRect, t QRegion__RegionType) *QRegion {
+func NewQRegion7(x int, y int, w int, h int, t QRegion__RegionType) *QRegion {
+
+	return newQRegion(C.QRegion_new7((C.int)(x), (C.int)(y), (C.int)(w), (C.int)(h), (C.int)(t)))
+}
+
+// NewQRegion8 constructs a new QRegion object.
+func NewQRegion8(r *QRect, t QRegion__RegionType) *QRegion {
 	defer runtime.KeepAlive(r)
 
-	return newQRegion(C.QRegion_new7(r.cPointer(), (C.int)(t)))
+	return newQRegion(C.QRegion_new8(r.cPointer(), (C.int)(t)))
+}
+
+// NewQRegion9 constructs a new QRegion object.
+func NewQRegion9(pa *QPolygon, fillRule FillRule) *QRegion {
+	defer runtime.KeepAlive(pa)
+
+	return newQRegion(C.QRegion_new9(pa.cPointer(), (C.int)(fillRule)))
 }
 
 func (this *QRegion) OperatorAssign(param1 *QRegion) {

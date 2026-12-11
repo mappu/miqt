@@ -1,7 +1,9 @@
 #include <QBrush>
 #include <QColor>
 #include <QList>
+#include <QMap>
 #include <QPen>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QSize>

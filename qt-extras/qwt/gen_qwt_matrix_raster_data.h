@@ -15,12 +15,14 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+class QPolygonF;
 class QRectF;
 class QSize;
 class QwtInterval;
 class QwtMatrixRasterData;
 class QwtRasterData;
 #else
+typedef struct QPolygonF QPolygonF;
 typedef struct QRectF QRectF;
 typedef struct QSize QSize;
 typedef struct QwtInterval QwtInterval;
@@ -51,7 +53,10 @@ bool QwtMatrixRasterData_override_virtual_initRaster(void* self, intptr_t slot);
 void QwtMatrixRasterData_virtualbase_initRaster(void* self, QRectF* param1, QSize* raster);
 bool QwtMatrixRasterData_override_virtual_discardRaster(void* self, intptr_t slot);
 void QwtMatrixRasterData_virtualbase_discardRaster(void* self);
+bool QwtMatrixRasterData_override_virtual_contourLines(void* self, intptr_t slot);
+struct miqt_map /* of double to QPolygonF* */  QwtMatrixRasterData_virtualbase_contourLines(const void* self, QRectF* rect, QSize* raster, struct miqt_array /* of double */  levels, int param4);
 QRectF* QwtMatrixRasterData_virtualreturncopy_QRectF(QRectF* src);
+QPolygonF* QwtMatrixRasterData_virtualreturncopy_QPolygonF(QPolygonF* src);
 
 void QwtMatrixRasterData_delete(QwtMatrixRasterData* self);
 

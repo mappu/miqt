@@ -15,8 +15,10 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+class QPolygonF;
 class QwtSpline;
 #else
+typedef struct QPolygonF QPolygonF;
 typedef struct QwtSpline QwtSpline;
 #endif
 
@@ -25,6 +27,8 @@ QwtSpline* QwtSpline_new2(QwtSpline* param1);
 void QwtSpline_operatorAssign(QwtSpline* self, QwtSpline* param1);
 void QwtSpline_setSplineType(QwtSpline* self, int splineType);
 int QwtSpline_splineType(const QwtSpline* self);
+bool QwtSpline_setPoints(QwtSpline* self, QPolygonF* points);
+QPolygonF* QwtSpline_points(const QwtSpline* self);
 void QwtSpline_reset(QwtSpline* self);
 bool QwtSpline_isValid(const QwtSpline* self);
 double QwtSpline_value(const QwtSpline* self, double x);

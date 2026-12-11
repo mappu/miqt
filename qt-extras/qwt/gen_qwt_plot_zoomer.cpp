@@ -10,6 +10,7 @@
 #include <QPainterPath>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
 #include <QRect>
 #include <QRectF>
 #include <QRegion>
@@ -44,6 +45,7 @@ void miqt_exec_callback_QwtPlotZoomer_widgetMouseReleaseEvent(QwtPlotZoomer*, in
 void miqt_exec_callback_QwtPlotZoomer_widgetKeyPressEvent(QwtPlotZoomer*, intptr_t, QKeyEvent*);
 void miqt_exec_callback_QwtPlotZoomer_begin(QwtPlotZoomer*, intptr_t);
 bool miqt_exec_callback_QwtPlotZoomer_end(QwtPlotZoomer*, intptr_t, bool);
+bool miqt_exec_callback_QwtPlotZoomer_accept(const QwtPlotZoomer*, intptr_t, QPolygon*);
 QwtText* miqt_exec_callback_QwtPlotZoomer_trackerText(const QwtPlotZoomer*, intptr_t, QPoint*);
 QwtText* miqt_exec_callback_QwtPlotZoomer_trackerTextF(const QwtPlotZoomer*, intptr_t, QPointF*);
 void miqt_exec_callback_QwtPlotZoomer_move(QwtPlotZoomer*, intptr_t, QPoint*);
@@ -54,6 +56,7 @@ void miqt_exec_callback_QwtPlotZoomer_drawRubberBand(const QwtPlotZoomer*, intpt
 void miqt_exec_callback_QwtPlotZoomer_drawTracker(const QwtPlotZoomer*, intptr_t, QPainter*);
 QRegion* miqt_exec_callback_QwtPlotZoomer_rubberBandMask(const QwtPlotZoomer*, intptr_t);
 QRect* miqt_exec_callback_QwtPlotZoomer_trackerRect(const QwtPlotZoomer*, intptr_t, QFont*);
+QPolygon* miqt_exec_callback_QwtPlotZoomer_adjustedPoints(const QwtPlotZoomer*, intptr_t, QPolygon*);
 void miqt_exec_callback_QwtPlotZoomer_transition(QwtPlotZoomer*, intptr_t, QEvent*);
 void miqt_exec_callback_QwtPlotZoomer_remove(QwtPlotZoomer*, intptr_t);
 void miqt_exec_callback_QwtPlotZoomer_reset(QwtPlotZoomer*, intptr_t);
@@ -297,6 +300,24 @@ public:
 	friend bool QwtPlotZoomer_virtualbase_end(void* self, bool ok);
 
 	// cgo.Handle value for overwritten implementation
+	intptr_t handle__accept = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual bool accept(QPolygon& param1) const override {
+		if (handle__accept == 0) {
+			return QwtPlotZoomer::accept(param1);
+		}
+
+		QPolygon& param1_ret = param1;
+		// Cast returned reference into pointer
+		QPolygon* sigval1 = &param1_ret;
+		bool callback_return_value = miqt_exec_callback_QwtPlotZoomer_accept(this, handle__accept, sigval1);
+		return callback_return_value;
+	}
+
+	friend bool QwtPlotZoomer_virtualbase_accept(const void* self, QPolygon* param1);
+
+	// cgo.Handle value for overwritten implementation
 	intptr_t handle__trackerText = 0;
 
 	// Subclass to allow providing a Go implementation
@@ -478,6 +499,26 @@ public:
 	}
 
 	friend QRect* QwtPlotZoomer_virtualbase_trackerRect(const void* self, QFont* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__adjustedPoints = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual QPolygon adjustedPoints(const QPolygon& param1) const override {
+		if (handle__adjustedPoints == 0) {
+			return QwtPlotZoomer::adjustedPoints(param1);
+		}
+
+		const QPolygon& param1_ret = param1;
+		// Cast returned reference into pointer
+		QPolygon* sigval1 = const_cast<QPolygon*>(&param1_ret);
+		QPolygon* callback_return_value = miqt_exec_callback_QwtPlotZoomer_adjustedPoints(this, handle__adjustedPoints, sigval1);
+		QPolygon callback_return_value_ret = *callback_return_value;
+		delete callback_return_value;
+		return callback_return_value_ret;
+	}
+
+	friend QPolygon* QwtPlotZoomer_virtualbase_adjustedPoints(const void* self, QPolygon* param1);
 
 	// cgo.Handle value for overwritten implementation
 	intptr_t handle__transition = 0;
@@ -834,6 +875,7 @@ public:
 	friend QRect* QwtPlotZoomer_protectedbase_transform(bool* _dynamic_cast_ok, const void* self, QRectF* param1);
 	friend QwtWidgetOverlay* QwtPlotZoomer_protectedbase_rubberBandOverlay(bool* _dynamic_cast_ok, const void* self);
 	friend QwtWidgetOverlay* QwtPlotZoomer_protectedbase_trackerOverlay(bool* _dynamic_cast_ok, const void* self);
+	friend QPolygon* QwtPlotZoomer_protectedbase_pickedPoints(bool* _dynamic_cast_ok, const void* self);
 	friend QObject* QwtPlotZoomer_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
 	friend int QwtPlotZoomer_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
 	friend int QwtPlotZoomer_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
@@ -1164,6 +1206,20 @@ bool QwtPlotZoomer_virtualbase_end(void* self, bool ok) {
 	return static_cast<MiqtVirtualQwtPlotZoomer*>(self)->QwtPlotZoomer::end(ok);
 }
 
+bool QwtPlotZoomer_override_virtual_accept(void* self, intptr_t slot) {
+	MiqtVirtualQwtPlotZoomer* self_cast = dynamic_cast<MiqtVirtualQwtPlotZoomer*>( (QwtPlotZoomer*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__accept = slot;
+	return true;
+}
+
+bool QwtPlotZoomer_virtualbase_accept(const void* self, QPolygon* param1) {
+	return static_cast<const MiqtVirtualQwtPlotZoomer*>(self)->QwtPlotZoomer::accept(*param1);
+}
+
 bool QwtPlotZoomer_override_virtual_trackerText(void* self, intptr_t slot) {
 	MiqtVirtualQwtPlotZoomer* self_cast = dynamic_cast<MiqtVirtualQwtPlotZoomer*>( (QwtPlotZoomer*)(self) );
 	if (self_cast == nullptr) {
@@ -1302,6 +1358,20 @@ bool QwtPlotZoomer_override_virtual_trackerRect(void* self, intptr_t slot) {
 
 QRect* QwtPlotZoomer_virtualbase_trackerRect(const void* self, QFont* param1) {
 	return new QRect(static_cast<const MiqtVirtualQwtPlotZoomer*>(self)->QwtPlotZoomer::trackerRect(*param1));
+}
+
+bool QwtPlotZoomer_override_virtual_adjustedPoints(void* self, intptr_t slot) {
+	MiqtVirtualQwtPlotZoomer* self_cast = dynamic_cast<MiqtVirtualQwtPlotZoomer*>( (QwtPlotZoomer*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__adjustedPoints = slot;
+	return true;
+}
+
+QPolygon* QwtPlotZoomer_virtualbase_adjustedPoints(const void* self, QPolygon* param1) {
+	return new QPolygon(static_cast<const MiqtVirtualQwtPlotZoomer*>(self)->QwtPlotZoomer::adjustedPoints(*param1));
 }
 
 bool QwtPlotZoomer_override_virtual_transition(void* self, intptr_t slot) {
@@ -1604,6 +1674,10 @@ QRect* QwtPlotZoomer_virtualreturncopy_QRect(QRect* src) {
 	return new QRect(*src);
 }
 
+QPolygon* QwtPlotZoomer_virtualreturncopy_QPolygon(QPolygon* src) {
+	return new QPolygon(*src);
+}
+
 QRectF* QwtPlotZoomer_protectedbase_scaleRect(bool* _dynamic_cast_ok, const void* self) {
 	MiqtVirtualQwtPlotZoomer* self_cast = dynamic_cast<MiqtVirtualQwtPlotZoomer*>( (QwtPlotZoomer*)(self) );
 	if (self_cast == nullptr) {
@@ -1657,6 +1731,19 @@ QwtWidgetOverlay* QwtPlotZoomer_protectedbase_trackerOverlay(bool* _dynamic_cast
 
 	*_dynamic_cast_ok = true;
 	return (QwtWidgetOverlay*) self_cast->trackerOverlay();
+}
+
+QPolygon* QwtPlotZoomer_protectedbase_pickedPoints(bool* _dynamic_cast_ok, const void* self) {
+	MiqtVirtualQwtPlotZoomer* self_cast = dynamic_cast<MiqtVirtualQwtPlotZoomer*>( (QwtPlotZoomer*)(self) );
+	if (self_cast == nullptr) {
+		*_dynamic_cast_ok = false;
+		return nullptr;
+	}
+
+	*_dynamic_cast_ok = true;
+	const QPolygon& _ret = self_cast->pickedPoints();
+	// Cast returned reference into pointer
+	return const_cast<QPolygon*>(&_ret);
 }
 
 QObject* QwtPlotZoomer_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {

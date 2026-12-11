@@ -263,6 +263,12 @@ func (this *QwtPicker) TrackerRect(param1 *qt.QFont) *qt.QRect {
 	return _goptr
 }
 
+func (this *QwtPicker) Selection() *qt.QPolygon {
+	_goptr := qt.UnsafeNewQPolygon(unsafe.Pointer(C.QwtPicker_selection(this.h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QwtPicker) SetEnabled(enabled bool) {
 	C.QwtPicker_setEnabled(this.h, (C.bool)(enabled))
 }
@@ -283,6 +289,27 @@ func miqt_exec_callback_QwtPicker_activated(cb C.intptr_t, on C.bool) {
 
 	// Convert all CABI parameters to Go parameters
 	slotval1 := (bool)(on)
+
+	gofunc(slotval1)
+}
+
+func (this *QwtPicker) Selected(polygon *qt.QPolygon) {
+	defer runtime.KeepAlive(polygon)
+	C.QwtPicker_selected(this.h, (*C.QPolygon)(polygon.UnsafePointer()))
+}
+func (this *QwtPicker) OnSelected(slot func(polygon *qt.QPolygon)) {
+	C.QwtPicker_connect_selected(this.h, C.intptr_t(cgo.NewHandle(slot)))
+}
+
+//export miqt_exec_callback_QwtPicker_selected
+func miqt_exec_callback_QwtPicker_selected(cb C.intptr_t, polygon *C.QPolygon) {
+	gofunc, ok := cgo.Handle(cb).Value().(func(polygon *qt.QPolygon))
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygon(unsafe.Pointer(polygon))
 
 	gofunc(slotval1)
 }
@@ -350,6 +377,27 @@ func miqt_exec_callback_QwtPicker_removed(cb C.intptr_t, pos *C.QPoint) {
 	gofunc(slotval1)
 }
 
+func (this *QwtPicker) Changed(selection *qt.QPolygon) {
+	defer runtime.KeepAlive(selection)
+	C.QwtPicker_changed(this.h, (*C.QPolygon)(selection.UnsafePointer()))
+}
+func (this *QwtPicker) OnChanged(slot func(selection *qt.QPolygon)) {
+	C.QwtPicker_connect_changed(this.h, C.intptr_t(cgo.NewHandle(slot)))
+}
+
+//export miqt_exec_callback_QwtPicker_changed
+func miqt_exec_callback_QwtPicker_changed(cb C.intptr_t, selection *C.QPolygon) {
+	gofunc, ok := cgo.Handle(cb).Value().(func(selection *qt.QPolygon))
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygon(unsafe.Pointer(selection))
+
+	gofunc(slotval1)
+}
+
 func QwtPicker_Tr2(s string, c string) string {
 	s_Cstring := C.CString(s)
 	defer C.free(unsafe.Pointer(s_Cstring))
@@ -413,6 +461,20 @@ func (this *QwtPicker) TrackerOverlay() *QwtWidgetOverlay {
 
 	var _dynamic_cast_ok C.bool = false
 	_method_ret := newQwtWidgetOverlay(C.QwtPicker_protectedbase_trackerOverlay(&_dynamic_cast_ok, unsafe.Pointer(this.h)))
+
+	if !_dynamic_cast_ok {
+		panic("miqt: can only call protected methods for directly constructed types")
+	}
+
+	return _method_ret
+
+}
+
+// PickedPoints can only be called from a QwtPicker that was directly constructed.
+func (this *QwtPicker) PickedPoints() *qt.QPolygon {
+
+	var _dynamic_cast_ok C.bool = false
+	_method_ret := qt.UnsafeNewQPolygon(unsafe.Pointer(C.QwtPicker_protectedbase_pickedPoints(&_dynamic_cast_ok, unsafe.Pointer(this.h))))
 
 	if !_dynamic_cast_ok {
 		panic("miqt: can only call protected methods for directly constructed types")
@@ -686,6 +748,38 @@ func miqt_exec_callback_QwtPicker_trackerRect(self *C.QwtPicker, cb C.intptr_t, 
 
 }
 
+func (this *QwtPicker) callVirtualBase_AdjustedPoints(param1 *qt.QPolygon) *qt.QPolygon {
+	defer runtime.KeepAlive(param1)
+
+	_goptr := qt.UnsafeNewQPolygon(unsafe.Pointer(C.QwtPicker_virtualbase_adjustedPoints(unsafe.Pointer(this.h), (*C.QPolygon)(param1.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+
+}
+func (this *QwtPicker) OnAdjustedPoints(slot func(super func(param1 *qt.QPolygon) *qt.QPolygon, param1 *qt.QPolygon) *qt.QPolygon) {
+	ok := C.QwtPicker_override_virtual_adjustedPoints(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtPicker_adjustedPoints
+func miqt_exec_callback_QwtPicker_adjustedPoints(self *C.QwtPicker, cb C.intptr_t, param1 *C.QPolygon) *C.QPolygon {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(param1 *qt.QPolygon) *qt.QPolygon, param1 *qt.QPolygon) *qt.QPolygon)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygon(unsafe.Pointer(param1))
+
+	virtualReturn := gofunc((&QwtPicker{h: self}).callVirtualBase_AdjustedPoints, slotval1)
+	defer runtime.KeepAlive(virtualReturn)
+
+	return C.QwtPicker_virtualreturncopy_QPolygon((*C.QPolygon)(virtualReturn.UnsafePointer()))
+
+}
+
 func (this *QwtPicker) callVirtualBase_Transition(param1 *qt.QEvent) {
 	defer runtime.KeepAlive(param1)
 
@@ -836,6 +930,35 @@ func miqt_exec_callback_QwtPicker_end(self *C.QwtPicker, cb C.intptr_t, ok C.boo
 	slotval1 := (bool)(ok)
 
 	virtualReturn := gofunc((&QwtPicker{h: self}).callVirtualBase_End, slotval1)
+
+	return (C.bool)(virtualReturn)
+
+}
+
+func (this *QwtPicker) callVirtualBase_Accept(param1 *qt.QPolygon) bool {
+	defer runtime.KeepAlive(param1)
+
+	return (bool)(C.QwtPicker_virtualbase_accept(unsafe.Pointer(this.h), (*C.QPolygon)(param1.UnsafePointer())))
+
+}
+func (this *QwtPicker) OnAccept(slot func(super func(param1 *qt.QPolygon) bool, param1 *qt.QPolygon) bool) {
+	ok := C.QwtPicker_override_virtual_accept(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtPicker_accept
+func miqt_exec_callback_QwtPicker_accept(self *C.QwtPicker, cb C.intptr_t, param1 *C.QPolygon) C.bool {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(param1 *qt.QPolygon) bool, param1 *qt.QPolygon) bool)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygon(unsafe.Pointer(param1))
+
+	virtualReturn := gofunc((&QwtPicker{h: self}).callVirtualBase_Accept, slotval1)
 
 	return (C.bool)(virtualReturn)
 
