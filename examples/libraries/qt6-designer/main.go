@@ -34,7 +34,7 @@ func main() {
 		layout.AddWidget(form)
 		widget.Resize(850, 550)
 	} else {
-		label := qt.NewQLabel5("### Failed to open form file: " + FormFile, widget)
+		label := qt.NewQLabel5("### Failed to open form file: "+FormFile, widget)
 		label.SetTextFormat(qt.MarkdownText)
 		label.SetAlignment(qt.AlignCenter)
 		layout.AddWidget(label.QFrame.QWidget)
