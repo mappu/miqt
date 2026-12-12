@@ -22,6 +22,8 @@ func ProcessLibraries(clangBin, outDir, extraLibsDir string) {
 	flushKnownTypes()
 	InsertTypedefs(false)
 
+	CacheSubdir = "qt5.15"
+
 	generate(
 		"qt",
 		[]string{
@@ -360,6 +362,9 @@ func ProcessLibraries(clangBin, outDir, extraLibsDir string) {
 	InsertTypedefs(true)
 
 	// Qt 6
+
+	CacheSubdir = "qt6.4"
+
 	generate(
 		"qt6",
 		[]string{
