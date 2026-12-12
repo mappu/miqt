@@ -230,6 +230,17 @@ func (this *QGraphicsScene) ItemsWithRect(rect *QRectF) []*QGraphicsItem {
 	return _ret
 }
 
+func (this *QGraphicsScene) ItemsWithPolygon(polygon *QPolygonF) []*QGraphicsItem {
+	defer runtime.KeepAlive(polygon)
+	var _ma C.struct_miqt_array = C.QGraphicsScene_itemsWithPolygon(this.h, polygon.cPointer())
+	_ret := make([]*QGraphicsItem, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_ret[i] = newQGraphicsItem(_outCast[i])
+	}
+	return _ret
+}
+
 func (this *QGraphicsScene) ItemsWithPath(path *QPainterPath) []*QGraphicsItem {
 	defer runtime.KeepAlive(path)
 	var _ma C.struct_miqt_array = C.QGraphicsScene_itemsWithPath(this.h, path.cPointer())
@@ -345,6 +356,11 @@ func (this *QGraphicsScene) AddPath(path *QPainterPath) *QGraphicsPathItem {
 func (this *QGraphicsScene) AddPixmap(pixmap *QPixmap) *QGraphicsPixmapItem {
 	defer runtime.KeepAlive(pixmap)
 	return newQGraphicsPixmapItem(C.QGraphicsScene_addPixmap(this.h, pixmap.cPointer()))
+}
+
+func (this *QGraphicsScene) AddPolygon(polygon *QPolygonF) *QGraphicsPolygonItem {
+	defer runtime.KeepAlive(polygon)
+	return newQGraphicsPolygonItem(C.QGraphicsScene_addPolygon(this.h, polygon.cPointer()))
 }
 
 func (this *QGraphicsScene) AddRect(rect *QRectF) *QGraphicsRectItem {
@@ -803,6 +819,40 @@ func (this *QGraphicsScene) Items8(rect *QRectF, mode ItemSelectionMode, order S
 	return _ret
 }
 
+func (this *QGraphicsScene) Items9(polygon *QPolygonF, mode ItemSelectionMode) []*QGraphicsItem {
+	defer runtime.KeepAlive(polygon)
+	var _ma C.struct_miqt_array = C.QGraphicsScene_items9(this.h, polygon.cPointer(), (C.int)(mode))
+	_ret := make([]*QGraphicsItem, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_ret[i] = newQGraphicsItem(_outCast[i])
+	}
+	return _ret
+}
+
+func (this *QGraphicsScene) Items10(polygon *QPolygonF, mode ItemSelectionMode, order SortOrder) []*QGraphicsItem {
+	defer runtime.KeepAlive(polygon)
+	var _ma C.struct_miqt_array = C.QGraphicsScene_items10(this.h, polygon.cPointer(), (C.int)(mode), (C.int)(order))
+	_ret := make([]*QGraphicsItem, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_ret[i] = newQGraphicsItem(_outCast[i])
+	}
+	return _ret
+}
+
+func (this *QGraphicsScene) Items11(polygon *QPolygonF, mode ItemSelectionMode, order SortOrder, deviceTransform *QTransform) []*QGraphicsItem {
+	defer runtime.KeepAlive(polygon)
+	defer runtime.KeepAlive(deviceTransform)
+	var _ma C.struct_miqt_array = C.QGraphicsScene_items11(this.h, polygon.cPointer(), (C.int)(mode), (C.int)(order), deviceTransform.cPointer())
+	_ret := make([]*QGraphicsItem, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_ret[i] = newQGraphicsItem(_outCast[i])
+	}
+	return _ret
+}
+
 func (this *QGraphicsScene) Items12(path *QPainterPath, mode ItemSelectionMode) []*QGraphicsItem {
 	defer runtime.KeepAlive(path)
 	var _ma C.struct_miqt_array = C.QGraphicsScene_items12(this.h, path.cPointer(), (C.int)(mode))
@@ -911,6 +961,19 @@ func (this *QGraphicsScene) AddPath3(path *QPainterPath, pen *QPen, brush *QBrus
 	defer runtime.KeepAlive(pen)
 	defer runtime.KeepAlive(brush)
 	return newQGraphicsPathItem(C.QGraphicsScene_addPath3(this.h, path.cPointer(), pen.cPointer(), brush.cPointer()))
+}
+
+func (this *QGraphicsScene) AddPolygon2(polygon *QPolygonF, pen *QPen) *QGraphicsPolygonItem {
+	defer runtime.KeepAlive(polygon)
+	defer runtime.KeepAlive(pen)
+	return newQGraphicsPolygonItem(C.QGraphicsScene_addPolygon2(this.h, polygon.cPointer(), pen.cPointer()))
+}
+
+func (this *QGraphicsScene) AddPolygon3(polygon *QPolygonF, pen *QPen, brush *QBrush) *QGraphicsPolygonItem {
+	defer runtime.KeepAlive(polygon)
+	defer runtime.KeepAlive(pen)
+	defer runtime.KeepAlive(brush)
+	return newQGraphicsPolygonItem(C.QGraphicsScene_addPolygon3(this.h, polygon.cPointer(), pen.cPointer(), brush.cPointer()))
 }
 
 func (this *QGraphicsScene) AddRect3(rect *QRectF, pen *QPen) *QGraphicsRectItem {

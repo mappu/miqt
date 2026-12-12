@@ -288,6 +288,85 @@ func miqt_exec_callback_QwtMatrixRasterData_discardRaster(self *C.QwtMatrixRaste
 
 }
 
+func (this *QwtMatrixRasterData) callVirtualBase_ContourLines(rect *qt.QRectF, raster *qt.QSize, levels []float64, param4 QwtRasterData__ConrecFlag) map[float64]qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(rect)
+	defer runtime.KeepAlive(raster)
+	levels_CArray_ptr := (*C.double)(C.malloc(C.size_t(8 * len(levels))))
+	defer C.free(unsafe.Pointer(levels_CArray_ptr))
+	levels_CArray := unsafe.Slice(levels_CArray_ptr, len(levels))
+	for i := range levels {
+		levels_CArray[i] = (C.double)(levels[i])
+	}
+	levels_ma := C.struct_miqt_array{len: C.size_t(len(levels)), data: unsafe.Pointer(levels_CArray_ptr)}
+
+	var _mm C.struct_miqt_map = C.QwtMatrixRasterData_virtualbase_contourLines(unsafe.Pointer(this.h), (*C.QRectF)(rect.UnsafePointer()), (*C.QSize)(raster.UnsafePointer()), levels_ma, (C.int)(param4))
+	_ret := make(map[float64]qt.QPolygonF, int(_mm.len))
+	_Keys := unsafe.Slice((*C.double)(unsafe.Pointer(_mm.keys)), int(_mm.len))
+	_Values := unsafe.Slice((**C.QPolygonF)(unsafe.Pointer(_mm.values)), int(_mm.len))
+	for i := 0; i < int(_mm.len); i++ {
+		_entry_Key := (float64)(_Keys[i])
+
+		_mapval_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(_Values[i]))
+		_mapval_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+		_entry_Value := *_mapval_goptr
+
+		_ret[_entry_Key] = _entry_Value
+	}
+	return _ret
+
+}
+func (this *QwtMatrixRasterData) OnContourLines(slot func(super func(rect *qt.QRectF, raster *qt.QSize, levels []float64, param4 QwtRasterData__ConrecFlag) map[float64]qt.QPolygonF, rect *qt.QRectF, raster *qt.QSize, levels []float64, param4 QwtRasterData__ConrecFlag) map[float64]qt.QPolygonF) {
+	ok := C.QwtMatrixRasterData_override_virtual_contourLines(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtMatrixRasterData_contourLines
+func miqt_exec_callback_QwtMatrixRasterData_contourLines(self *C.QwtMatrixRasterData, cb C.intptr_t, rect *C.QRectF, raster *C.QSize, levels C.struct_miqt_array, param4 C.int) C.struct_miqt_map {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(rect *qt.QRectF, raster *qt.QSize, levels []float64, param4 QwtRasterData__ConrecFlag) map[float64]qt.QPolygonF, rect *qt.QRectF, raster *qt.QSize, levels []float64, param4 QwtRasterData__ConrecFlag) map[float64]qt.QPolygonF)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQRectF(unsafe.Pointer(rect))
+
+	slotval2 := qt.UnsafeNewQSize(unsafe.Pointer(raster))
+
+	var levels_ma C.struct_miqt_array = levels
+	levels_ret := make([]float64, int(levels_ma.len))
+	levels_outCast := unsafe.Slice((*C.double)(unsafe.Pointer(levels_ma.data)), int(levels_ma.len))
+	for i := 0; i < int(levels_ma.len); i++ {
+		levels_ret[i] = (float64)(levels_outCast[i])
+	}
+	slotval3 := levels_ret
+
+	slotval4 := (QwtRasterData__ConrecFlag)(param4)
+
+	virtualReturn := gofunc((&QwtMatrixRasterData{h: self}).callVirtualBase_ContourLines, slotval1, slotval2, slotval3, slotval4)
+	defer runtime.KeepAlive(virtualReturn)
+	virtualReturn_Keys_CArray_ptr := (*C.double)(C.malloc(C.size_t(8 * len(virtualReturn))))
+	virtualReturn_Keys_CArray := unsafe.Slice(virtualReturn_Keys_CArray_ptr, len(virtualReturn))
+	virtualReturn_Values_CArray_ptr := (**C.QPolygonF)(C.malloc(C.size_t(8 * len(virtualReturn))))
+	virtualReturn_Values_CArray := unsafe.Slice(virtualReturn_Values_CArray_ptr, len(virtualReturn))
+	virtualReturn_ctr := 0
+	for virtualReturn_k, virtualReturn_v := range virtualReturn {
+		virtualReturn_Keys_CArray[virtualReturn_ctr] = (C.double)(virtualReturn_k)
+		virtualReturn_Values_CArray[virtualReturn_ctr] = C.QwtMatrixRasterData_virtualreturncopy_QPolygonF((*C.QPolygonF)(virtualReturn_v.UnsafePointer()))
+		virtualReturn_ctr++
+	}
+	virtualReturn_mm := C.struct_miqt_map{
+		len:    C.size_t(len(virtualReturn)),
+		keys:   unsafe.Pointer(virtualReturn_Keys_CArray_ptr),
+		values: unsafe.Pointer(virtualReturn_Values_CArray_ptr),
+	}
+
+	return virtualReturn_mm
+
+}
+
 // Delete this object from C++ memory.
 func (this *QwtMatrixRasterData) Delete() {
 	C.QwtMatrixRasterData_delete(this.h)

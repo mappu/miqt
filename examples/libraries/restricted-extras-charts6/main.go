@@ -4,8 +4,8 @@ import (
 	"math"
 	"os"
 
-	qt "github.com/mappu/miqt/qt6"
 	charts "github.com/mappu/miqt/qt-restricted-extras/charts6"
+	qt "github.com/mappu/miqt/qt6"
 )
 
 func main() {

@@ -77,6 +77,19 @@ func (this *QPdfSelection) IsValid() bool {
 	return (bool)(C.QPdfSelection_isValid(this.h))
 }
 
+func (this *QPdfSelection) Bounds() []qt6.QPolygonF {
+	defer runtime.KeepAlive(this)
+	var _ma C.struct_miqt_array = C.QPdfSelection_bounds(this.h)
+	_ret := make([]qt6.QPolygonF, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QPolygonF)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_lv_goptr := qt6.UnsafeNewQPolygonF(unsafe.Pointer(_outCast[i]))
+		_lv_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+		_ret[i] = *_lv_goptr
+	}
+	return _ret
+}
+
 func (this *QPdfSelection) Text() string {
 	defer runtime.KeepAlive(this)
 	var _ms C.struct_miqt_string = C.QPdfSelection_text(this.h)

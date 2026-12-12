@@ -18,6 +18,7 @@ extern "C" {
 class QBrush;
 class QColor;
 class QPen;
+class QPolygonF;
 class QRect;
 class QRectF;
 class QSize;
@@ -33,6 +34,7 @@ class QwtRasterData;
 typedef struct QBrush QBrush;
 typedef struct QColor QColor;
 typedef struct QPen QPen;
+typedef struct QPolygonF QPolygonF;
 typedef struct QRect QRect;
 typedef struct QRectF QRectF;
 typedef struct QSize QSize;
@@ -68,6 +70,7 @@ void QwtPlotSpectrogram_setContourLevels(QwtPlotSpectrogram* self, struct miqt_a
 struct miqt_array /* of double */  QwtPlotSpectrogram_contourLevels(const QwtPlotSpectrogram* self);
 int QwtPlotSpectrogram_rtti(const QwtPlotSpectrogram* self);
 QSize* QwtPlotSpectrogram_contourRasterSize(const QwtPlotSpectrogram* self, QRectF* param1, QRect* param2);
+struct miqt_map /* of double to QPolygonF* */  QwtPlotSpectrogram_renderContourLines(const QwtPlotSpectrogram* self, QRectF* rect, QSize* raster);
 void QwtPlotSpectrogram_setDisplayMode2(QwtPlotSpectrogram* self, int param1, bool on);
 void QwtPlotSpectrogram_setDefaultContourPen2(QwtPlotSpectrogram* self, QColor* param1, double width);
 void QwtPlotSpectrogram_setDefaultContourPen3(QwtPlotSpectrogram* self, QColor* param1, double width, int param3);

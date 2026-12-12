@@ -25,8 +25,10 @@ class QPainterPath__Element;
 class QPainterPathStroker;
 class QPen;
 class QPointF;
+class QPolygonF;
 class QRectF;
 class QRegion;
+class QTransform;
 #else
 typedef struct QFont QFont;
 typedef struct QPainterPath QPainterPath;
@@ -34,8 +36,10 @@ typedef struct QPainterPath__Element QPainterPath__Element;
 typedef struct QPainterPathStroker QPainterPathStroker;
 typedef struct QPen QPen;
 typedef struct QPointF QPointF;
+typedef struct QPolygonF QPolygonF;
 typedef struct QRectF QRectF;
 typedef struct QRegion QRegion;
+typedef struct QTransform QTransform;
 #endif
 
 QPainterPath* QPainterPath_new();
@@ -65,6 +69,7 @@ void QPainterPath_addRect2(QPainterPath* self, double x, double y, double w, dou
 void QPainterPath_addEllipse(QPainterPath* self, QRectF* rect);
 void QPainterPath_addEllipse2(QPainterPath* self, double x, double y, double w, double h);
 void QPainterPath_addEllipse3(QPainterPath* self, QPointF* center, double rx, double ry);
+void QPainterPath_addPolygon(QPainterPath* self, QPolygonF* polygon);
 void QPainterPath_addText(QPainterPath* self, QPointF* point, QFont* f, struct miqt_string text);
 void QPainterPath_addText2(QPainterPath* self, double x, double y, QFont* f, struct miqt_string text);
 void QPainterPath_addPath(QPainterPath* self, QPainterPath* path);
@@ -85,6 +90,9 @@ int QPainterPath_fillRule(const QPainterPath* self);
 void QPainterPath_setFillRule(QPainterPath* self, int fillRule);
 bool QPainterPath_isEmpty(const QPainterPath* self);
 QPainterPath* QPainterPath_toReversed(const QPainterPath* self);
+struct miqt_array /* of QPolygonF* */  QPainterPath_toSubpathPolygons(const QPainterPath* self);
+struct miqt_array /* of QPolygonF* */  QPainterPath_toFillPolygons(const QPainterPath* self);
+QPolygonF* QPainterPath_toFillPolygon(const QPainterPath* self);
 int QPainterPath_elementCount(const QPainterPath* self);
 QPainterPath__Element* QPainterPath_elementAt(const QPainterPath* self, int i);
 void QPainterPath_setElementPositionAt(QPainterPath* self, int i, double x, double y);
@@ -111,6 +119,9 @@ QPainterPath* QPainterPath_operatorPlusAssign(QPainterPath* self, QPainterPath* 
 QPainterPath* QPainterPath_operatorMinusAssign(QPainterPath* self, QPainterPath* other);
 void QPainterPath_addRoundedRect3(QPainterPath* self, QRectF* rect, double xRadius, double yRadius, int mode);
 void QPainterPath_addRoundedRect4(QPainterPath* self, double x, double y, double w, double h, double xRadius, double yRadius, int mode);
+struct miqt_array /* of QPolygonF* */  QPainterPath_toSubpathPolygonsWithMatrix(const QPainterPath* self, QTransform* matrix);
+struct miqt_array /* of QPolygonF* */  QPainterPath_toFillPolygonsWithMatrix(const QPainterPath* self, QTransform* matrix);
+QPolygonF* QPainterPath_toFillPolygonWithMatrix(const QPainterPath* self, QTransform* matrix);
 
 void QPainterPath_delete(QPainterPath* self);
 

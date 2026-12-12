@@ -273,6 +273,13 @@ func (this *QwtSymbol) DrawSymbol2(param1 *qt.QPainter, param2 *qt.QPointF) {
 	C.QwtSymbol_drawSymbol2(this.h, (*C.QPainter)(param1.UnsafePointer()), (*C.QPointF)(param2.UnsafePointer()))
 }
 
+func (this *QwtSymbol) DrawSymbols(param1 *qt.QPainter, param2 *qt.QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtSymbol_drawSymbols(this.h, (*C.QPainter)(param1.UnsafePointer()), (*C.QPolygonF)(param2.UnsafePointer()))
+}
+
 func (this *QwtSymbol) DrawSymbols2(param1 *qt.QPainter, param2 *qt.QPointF, numPoints int) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(param1)

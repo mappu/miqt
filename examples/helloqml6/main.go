@@ -37,7 +37,7 @@ func main() {
 
 	engine.RootContext().SetContextProperty("myModel", model.QObject)
 
-	engine.Load(url);
+	engine.Load(url)
 
 	qt.QApplication_Exec()
 }

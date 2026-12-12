@@ -17,12 +17,14 @@ extern "C" {
 #ifdef __cplusplus
 class QBitmap;
 class QPoint;
+class QPolygon;
 class QRect;
 class QRegion;
 class QVariant;
 #else
 typedef struct QBitmap QBitmap;
 typedef struct QPoint QPoint;
+typedef struct QPolygon QPolygon;
 typedef struct QRect QRect;
 typedef struct QRegion QRegion;
 typedef struct QVariant QVariant;
@@ -31,10 +33,12 @@ typedef struct QVariant QVariant;
 QRegion* QRegion_new();
 QRegion* QRegion_new2(int x, int y, int w, int h);
 QRegion* QRegion_new3(QRect* r);
-QRegion* QRegion_new4(QRegion* region);
-QRegion* QRegion_new5(QBitmap* bitmap);
-QRegion* QRegion_new6(int x, int y, int w, int h, int t);
-QRegion* QRegion_new7(QRect* r, int t);
+QRegion* QRegion_new4(QPolygon* pa);
+QRegion* QRegion_new5(QRegion* region);
+QRegion* QRegion_new6(QBitmap* bitmap);
+QRegion* QRegion_new7(int x, int y, int w, int h, int t);
+QRegion* QRegion_new8(QRect* r, int t);
+QRegion* QRegion_new9(QPolygon* pa, int fillRule);
 void QRegion_operatorAssign(QRegion* self, QRegion* param1);
 void QRegion_swap(QRegion* self, QRegion* other);
 bool QRegion_isEmpty(const QRegion* self);

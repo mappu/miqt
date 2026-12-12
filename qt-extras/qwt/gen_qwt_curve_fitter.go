@@ -9,7 +9,9 @@ package qwt
 import "C"
 
 import (
+	"github.com/mappu/miqt/qt"
 	"runtime"
+	"runtime/cgo"
 	"unsafe"
 )
 
@@ -58,6 +60,14 @@ func newQwtCurveFitter(h *C.QwtCurveFitter) *QwtCurveFitter {
 // UnsafeNewQwtCurveFitter constructs the type using only unsafe pointers.
 func UnsafeNewQwtCurveFitter(h unsafe.Pointer) *QwtCurveFitter {
 	return newQwtCurveFitter((*C.QwtCurveFitter)(h))
+}
+
+func (this *QwtCurveFitter) FitCurve(polygon *qt.QPolygonF) *qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(C.QwtCurveFitter_fitCurve(this.h, (*C.QPolygonF)(polygon.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
 }
 
 // Delete this object from C++ memory.
@@ -169,6 +179,47 @@ func (this *QwtSplineCurveFitter) SplineSize() int {
 	return (int)(C.QwtSplineCurveFitter_splineSize(this.h))
 }
 
+func (this *QwtSplineCurveFitter) FitCurve(param1 *qt.QPolygonF) *qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(param1)
+	_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(C.QwtSplineCurveFitter_fitCurve(this.h, (*C.QPolygonF)(param1.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QwtSplineCurveFitter) callVirtualBase_FitCurve(param1 *qt.QPolygonF) *qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(param1)
+
+	_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(C.QwtSplineCurveFitter_virtualbase_fitCurve(unsafe.Pointer(this.h), (*C.QPolygonF)(param1.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+
+}
+func (this *QwtSplineCurveFitter) OnFitCurve(slot func(super func(param1 *qt.QPolygonF) *qt.QPolygonF, param1 *qt.QPolygonF) *qt.QPolygonF) {
+	ok := C.QwtSplineCurveFitter_override_virtual_fitCurve(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtSplineCurveFitter_fitCurve
+func miqt_exec_callback_QwtSplineCurveFitter_fitCurve(self *C.QwtSplineCurveFitter, cb C.intptr_t, param1 *C.QPolygonF) *C.QPolygonF {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(param1 *qt.QPolygonF) *qt.QPolygonF, param1 *qt.QPolygonF) *qt.QPolygonF)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygonF(unsafe.Pointer(param1))
+
+	virtualReturn := gofunc((&QwtSplineCurveFitter{h: self}).callVirtualBase_FitCurve, slotval1)
+	defer runtime.KeepAlive(virtualReturn)
+
+	return C.QwtSplineCurveFitter_virtualreturncopy_QPolygonF((*C.QPolygonF)(virtualReturn.UnsafePointer()))
+
+}
+
 // Delete this object from C++ memory.
 func (this *QwtSplineCurveFitter) Delete() {
 	C.QwtSplineCurveFitter_delete(this.h)
@@ -262,6 +313,47 @@ func (this *QwtWeedingCurveFitter) SetChunkSize(chunkSize uint) {
 func (this *QwtWeedingCurveFitter) ChunkSize() uint {
 	defer runtime.KeepAlive(this)
 	return (uint)(C.QwtWeedingCurveFitter_chunkSize(this.h))
+}
+
+func (this *QwtWeedingCurveFitter) FitCurve(param1 *qt.QPolygonF) *qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(param1)
+	_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(C.QwtWeedingCurveFitter_fitCurve(this.h, (*C.QPolygonF)(param1.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QwtWeedingCurveFitter) callVirtualBase_FitCurve(param1 *qt.QPolygonF) *qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(param1)
+
+	_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(C.QwtWeedingCurveFitter_virtualbase_fitCurve(unsafe.Pointer(this.h), (*C.QPolygonF)(param1.UnsafePointer()))))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+
+}
+func (this *QwtWeedingCurveFitter) OnFitCurve(slot func(super func(param1 *qt.QPolygonF) *qt.QPolygonF, param1 *qt.QPolygonF) *qt.QPolygonF) {
+	ok := C.QwtWeedingCurveFitter_override_virtual_fitCurve(unsafe.Pointer(this.h), C.intptr_t(cgo.NewHandle(slot)))
+	if !ok {
+		panic("miqt: can only override virtual methods for directly constructed types")
+	}
+}
+
+//export miqt_exec_callback_QwtWeedingCurveFitter_fitCurve
+func miqt_exec_callback_QwtWeedingCurveFitter_fitCurve(self *C.QwtWeedingCurveFitter, cb C.intptr_t, param1 *C.QPolygonF) *C.QPolygonF {
+	gofunc, ok := cgo.Handle(cb).Value().(func(super func(param1 *qt.QPolygonF) *qt.QPolygonF, param1 *qt.QPolygonF) *qt.QPolygonF)
+	if !ok {
+		panic("miqt: callback of non-callback type (heap corruption?)")
+	}
+
+	// Convert all CABI parameters to Go parameters
+	slotval1 := qt.UnsafeNewQPolygonF(unsafe.Pointer(param1))
+
+	virtualReturn := gofunc((&QwtWeedingCurveFitter{h: self}).callVirtualBase_FitCurve, slotval1)
+	defer runtime.KeepAlive(virtualReturn)
+
+	return C.QwtWeedingCurveFitter_virtualreturncopy_QPolygonF((*C.QPolygonF)(virtualReturn.UnsafePointer()))
+
 }
 
 // Delete this object from C++ memory.

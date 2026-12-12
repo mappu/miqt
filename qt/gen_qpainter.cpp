@@ -18,6 +18,8 @@
 #include <QPixmap>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
+#include <QPolygonF>
 #include <QRect>
 #include <QRectF>
 #include <QRegion>
@@ -388,8 +390,16 @@ void QPainter_drawPoints(QPainter* self, QPointF* points, int pointCount) {
 	self->drawPoints(points, static_cast<int>(pointCount));
 }
 
+void QPainter_drawPointsWithPoints(QPainter* self, QPolygonF* points) {
+	self->drawPoints(*points);
+}
+
 void QPainter_drawPoints2(QPainter* self, QPoint* points, int pointCount) {
 	self->drawPoints(points, static_cast<int>(pointCount));
+}
+
+void QPainter_drawPoints3(QPainter* self, QPolygon* points) {
+	self->drawPoints(*points);
 }
 
 void QPainter_drawLine(QPainter* self, QLineF* line) {
@@ -532,24 +542,48 @@ void QPainter_drawPolyline(QPainter* self, QPointF* points, int pointCount) {
 	self->drawPolyline(points, static_cast<int>(pointCount));
 }
 
+void QPainter_drawPolylineWithPolyline(QPainter* self, QPolygonF* polyline) {
+	self->drawPolyline(*polyline);
+}
+
 void QPainter_drawPolyline2(QPainter* self, QPoint* points, int pointCount) {
 	self->drawPolyline(points, static_cast<int>(pointCount));
+}
+
+void QPainter_drawPolylineWithPolygon(QPainter* self, QPolygon* polygon) {
+	self->drawPolyline(*polygon);
 }
 
 void QPainter_drawPolygon(QPainter* self, QPointF* points, int pointCount) {
 	self->drawPolygon(points, static_cast<int>(pointCount));
 }
 
+void QPainter_drawPolygonWithPolygon(QPainter* self, QPolygonF* polygon) {
+	self->drawPolygon(*polygon);
+}
+
 void QPainter_drawPolygon2(QPainter* self, QPoint* points, int pointCount) {
 	self->drawPolygon(points, static_cast<int>(pointCount));
+}
+
+void QPainter_drawPolygon3(QPainter* self, QPolygon* polygon) {
+	self->drawPolygon(*polygon);
 }
 
 void QPainter_drawConvexPolygon(QPainter* self, QPointF* points, int pointCount) {
 	self->drawConvexPolygon(points, static_cast<int>(pointCount));
 }
 
+void QPainter_drawConvexPolygonWithPolygon(QPainter* self, QPolygonF* polygon) {
+	self->drawConvexPolygon(*polygon);
+}
+
 void QPainter_drawConvexPolygon2(QPainter* self, QPoint* points, int pointCount) {
 	self->drawConvexPolygon(points, static_cast<int>(pointCount));
+}
+
+void QPainter_drawConvexPolygon3(QPainter* self, QPolygon* polygon) {
+	self->drawConvexPolygon(*polygon);
 }
 
 void QPainter_drawArc(QPainter* self, QRectF* rect, int a, int alen) {
@@ -970,8 +1004,16 @@ void QPainter_drawPolygon4(QPainter* self, QPointF* points, int pointCount, int 
 	self->drawPolygon(points, static_cast<int>(pointCount), static_cast<Qt::FillRule>(fillRule));
 }
 
+void QPainter_drawPolygon5(QPainter* self, QPolygonF* polygon, int fillRule) {
+	self->drawPolygon(*polygon, static_cast<Qt::FillRule>(fillRule));
+}
+
 void QPainter_drawPolygon6(QPainter* self, QPoint* points, int pointCount, int fillRule) {
 	self->drawPolygon(points, static_cast<int>(pointCount), static_cast<Qt::FillRule>(fillRule));
+}
+
+void QPainter_drawPolygon7(QPainter* self, QPolygon* polygon, int fillRule) {
+	self->drawPolygon(*polygon, static_cast<Qt::FillRule>(fillRule));
 }
 
 void QPainter_drawRoundedRect4(QPainter* self, QRectF* rect, double xRadius, double yRadius, int mode) {

@@ -1,3 +1,6 @@
+#include <QList>
+#include <QMap>
+#include <QPolygonF>
 #include <QRectF>
 #include <QSize>
 #include <new>
@@ -13,6 +16,7 @@ QRectF* miqt_exec_callback_QwtRasterData_pixelHint(const QwtRasterData*, intptr_
 void miqt_exec_callback_QwtRasterData_initRaster(QwtRasterData*, intptr_t, QRectF*, QSize*);
 void miqt_exec_callback_QwtRasterData_discardRaster(QwtRasterData*, intptr_t);
 double miqt_exec_callback_QwtRasterData_value(const QwtRasterData*, intptr_t, double, double);
+struct miqt_map /* of double to QPolygonF* */  miqt_exec_callback_QwtRasterData_contourLines(const QwtRasterData*, intptr_t, QRectF*, QSize*, struct miqt_array /* of double */ , int);
 #ifdef __cplusplus
 } /* extern C */
 #endif
@@ -118,6 +122,51 @@ public:
 		return static_cast<double>(callback_return_value);
 	}
 
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__contourLines = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual QwtRasterData::ContourLines contourLines(const QRectF& rect, const QSize& raster, const QList<double>& levels, QwtRasterData::ConrecFlags param4) const override {
+		if (handle__contourLines == 0) {
+			return QwtRasterData::contourLines(rect, raster, levels, param4);
+		}
+
+		const QRectF& rect_ret = rect;
+		// Cast returned reference into pointer
+		QRectF* sigval1 = const_cast<QRectF*>(&rect_ret);
+		const QSize& raster_ret = raster;
+		// Cast returned reference into pointer
+		QSize* sigval2 = const_cast<QSize*>(&raster_ret);
+		const QList<double>& levels_ret = levels;
+		// Convert QList<> from C++ memory to manually-managed C memory
+		double* levels_arr = static_cast<double*>(malloc(sizeof(double) * levels_ret.length()));
+		for (size_t i = 0, e = levels_ret.length(); i < e; ++i) {
+			levels_arr[i] = levels_ret[i];
+		}
+		struct miqt_array levels_out;
+		levels_out.len = levels_ret.length();
+		levels_out.data = static_cast<void*>(levels_arr);
+		struct miqt_array /* of double */  sigval3 = levels_out;
+		QwtRasterData::ConrecFlags param4_ret = param4;
+		int sigval4 = static_cast<int>(param4_ret);
+		struct miqt_map /* of double to QPolygonF* */  callback_return_value = miqt_exec_callback_QwtRasterData_contourLines(this, handle__contourLines, sigval1, sigval2, sigval3, sigval4);
+		QwtRasterData::ContourLines callback_return_value_QMap;
+		double* callback_return_value_karr = static_cast<double*>(callback_return_value.keys);
+		QPolygonF** callback_return_value_varr = static_cast<QPolygonF**>(callback_return_value.values);
+		for(size_t i = 0; i < callback_return_value.len; ++i) {
+			callback_return_value_QMap[static_cast<double>(callback_return_value_karr[i])] = *(callback_return_value_varr[i]);
+		}
+		QPolygonF** callback_return_value_free_varr = static_cast<QPolygonF**>(callback_return_value.values);
+		for(size_t i = 0; i < callback_return_value.len; ++i) {
+			delete callback_return_value_free_varr[i];
+		}
+		free(callback_return_value.keys);
+		free(callback_return_value.values);
+		return callback_return_value_QMap;
+	}
+
+	friend struct miqt_map /* of double to QPolygonF* */  QwtRasterData_virtualbase_contourLines(const void* self, QRectF* rect, QSize* raster, struct miqt_array /* of double */  levels, int param4);
+
 };
 
 QwtRasterData* QwtRasterData_new() {
@@ -148,6 +197,30 @@ void QwtRasterData_discardRaster(QwtRasterData* self) {
 
 double QwtRasterData_value(const QwtRasterData* self, double x, double y) {
 	return self->value(static_cast<double>(x), static_cast<double>(y));
+}
+
+struct miqt_map /* of double to QPolygonF* */  QwtRasterData_contourLines(const QwtRasterData* self, QRectF* rect, QSize* raster, struct miqt_array /* of double */  levels, int param4) {
+	QList<double> levels_QList;
+	levels_QList.reserve(levels.len);
+	double* levels_arr = static_cast<double*>(levels.data);
+	for(size_t i = 0; i < levels.len; ++i) {
+		levels_QList.push_back(static_cast<double>(levels_arr[i]));
+	}
+	QwtRasterData::ContourLines _ret = self->contourLines(*rect, *raster, levels_QList, static_cast<QwtRasterData::ConrecFlags>(param4));
+	// Convert QMap<> from C++ memory to manually-managed C memory
+	double* _karr = static_cast<double*>(malloc(sizeof(double) * _ret.size()));
+	QPolygonF** _varr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.size()));
+	int _ctr = 0;
+	for (auto _itr = _ret.keyValueBegin(); _itr != _ret.keyValueEnd(); ++_itr) {
+		_karr[_ctr] = _itr->first;
+		_varr[_ctr] = new QPolygonF(_itr->second);
+		_ctr++;
+	}
+	struct miqt_map _out;
+	_out.len = _ret.size();
+	_out.keys = static_cast<void*>(_karr);
+	_out.values = static_cast<void*>(_varr);
+	return _out;
 }
 
 bool QwtRasterData_override_virtual_setInterval(void* self, intptr_t slot) {
@@ -216,8 +289,46 @@ bool QwtRasterData_override_virtual_value(void* self, intptr_t slot) {
 	return true;
 }
 
+bool QwtRasterData_override_virtual_contourLines(void* self, intptr_t slot) {
+	MiqtVirtualQwtRasterData* self_cast = dynamic_cast<MiqtVirtualQwtRasterData*>( (QwtRasterData*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__contourLines = slot;
+	return true;
+}
+
+struct miqt_map /* of double to QPolygonF* */  QwtRasterData_virtualbase_contourLines(const void* self, QRectF* rect, QSize* raster, struct miqt_array /* of double */  levels, int param4) {
+	QList<double> levels_QList;
+	levels_QList.reserve(levels.len);
+	double* levels_arr = static_cast<double*>(levels.data);
+	for(size_t i = 0; i < levels.len; ++i) {
+		levels_QList.push_back(static_cast<double>(levels_arr[i]));
+	}
+	MiqtVirtualQwtRasterData::ContourLines _ret = static_cast<const MiqtVirtualQwtRasterData*>(self)->QwtRasterData::contourLines(*rect, *raster, levels_QList, static_cast<MiqtVirtualQwtRasterData::ConrecFlags>(param4));
+	// Convert QMap<> from C++ memory to manually-managed C memory
+	double* _karr = static_cast<double*>(malloc(sizeof(double) * _ret.size()));
+	QPolygonF** _varr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.size()));
+	int _ctr = 0;
+	for (auto _itr = _ret.keyValueBegin(); _itr != _ret.keyValueEnd(); ++_itr) {
+		_karr[_ctr] = _itr->first;
+		_varr[_ctr] = new QPolygonF(_itr->second);
+		_ctr++;
+	}
+	struct miqt_map _out;
+	_out.len = _ret.size();
+	_out.keys = static_cast<void*>(_karr);
+	_out.values = static_cast<void*>(_varr);
+	return _out;
+}
+
 QRectF* QwtRasterData_virtualreturncopy_QRectF(QRectF* src) {
 	return new QRectF(*src);
+}
+
+QPolygonF* QwtRasterData_virtualreturncopy_QPolygonF(QPolygonF* src) {
+	return new QPolygonF(*src);
 }
 
 void QwtRasterData_delete(QwtRasterData* self) {

@@ -9,6 +9,7 @@ package qwt
 import "C"
 
 import (
+	"github.com/mappu/miqt/qt"
 	"runtime"
 	"unsafe"
 )
@@ -86,6 +87,19 @@ func (this *QwtSpline) SetSplineType(splineType QwtSpline__SplineType) {
 func (this *QwtSpline) SplineType() QwtSpline__SplineType {
 	defer runtime.KeepAlive(this)
 	return (QwtSpline__SplineType)(C.QwtSpline_splineType(this.h))
+}
+
+func (this *QwtSpline) SetPoints(points *qt.QPolygonF) bool {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(points)
+	return (bool)(C.QwtSpline_setPoints(this.h, (*C.QPolygonF)(points.UnsafePointer())))
+}
+
+func (this *QwtSpline) Points() *qt.QPolygonF {
+	defer runtime.KeepAlive(this)
+	_goptr := qt.UnsafeNewQPolygonF(unsafe.Pointer(C.QwtSpline_points(this.h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
 }
 
 func (this *QwtSpline) Reset() {

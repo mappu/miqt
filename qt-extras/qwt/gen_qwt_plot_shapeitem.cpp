@@ -2,6 +2,7 @@
 #include <QColor>
 #include <QPainterPath>
 #include <QPen>
+#include <QPolygonF>
 #include <QRectF>
 #include <QSizeF>
 #include <QString>
@@ -55,6 +56,10 @@ int QwtPlotShapeItem_legendMode(const QwtPlotShapeItem* self) {
 
 void QwtPlotShapeItem_setRect(QwtPlotShapeItem* self, QRectF* rect) {
 	self->setRect(*rect);
+}
+
+void QwtPlotShapeItem_setPolygon(QwtPlotShapeItem* self, QPolygonF* polygon) {
+	self->setPolygon(*polygon);
 }
 
 void QwtPlotShapeItem_setShape(QwtPlotShapeItem* self, QPainterPath* shape) {

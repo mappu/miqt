@@ -166,10 +166,34 @@ func QwtPainter_DrawLine3(param1 *qt.QPainter, param2 *qt.QLineF) {
 	C.QwtPainter_drawLine3((*C.QPainter)(param1.UnsafePointer()), (*C.QLineF)(param2.UnsafePointer()))
 }
 
+func QwtPainter_DrawPolygon(param1 *qt.QPainter, param2 *qt.QPolygonF) {
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtPainter_drawPolygon((*C.QPainter)(param1.UnsafePointer()), (*C.QPolygonF)(param2.UnsafePointer()))
+}
+
+func QwtPainter_DrawPolyline(param1 *qt.QPainter, param2 *qt.QPolygonF) {
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtPainter_drawPolyline((*C.QPainter)(param1.UnsafePointer()), (*C.QPolygonF)(param2.UnsafePointer()))
+}
+
 func QwtPainter_DrawPolyline2(param1 *qt.QPainter, param2 *qt.QPointF, pointCount int) {
 	defer runtime.KeepAlive(param1)
 	defer runtime.KeepAlive(param2)
 	C.QwtPainter_drawPolyline2((*C.QPainter)(param1.UnsafePointer()), (*C.QPointF)(param2.UnsafePointer()), (C.int)(pointCount))
+}
+
+func QwtPainter_DrawPolygon2(param1 *qt.QPainter, param2 *qt.QPolygon) {
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtPainter_drawPolygon2((*C.QPainter)(param1.UnsafePointer()), (*C.QPolygon)(param2.UnsafePointer()))
+}
+
+func QwtPainter_DrawPolyline3(param1 *qt.QPainter, param2 *qt.QPolygon) {
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtPainter_drawPolyline3((*C.QPainter)(param1.UnsafePointer()), (*C.QPolygon)(param2.UnsafePointer()))
 }
 
 func QwtPainter_DrawPolyline4(param1 *qt.QPainter, param2 *qt.QPoint, pointCount int) {
@@ -182,6 +206,12 @@ func QwtPainter_DrawPoint(param1 *qt.QPainter, param2 *qt.QPoint) {
 	defer runtime.KeepAlive(param1)
 	defer runtime.KeepAlive(param2)
 	C.QwtPainter_drawPoint((*C.QPainter)(param1.UnsafePointer()), (*C.QPoint)(param2.UnsafePointer()))
+}
+
+func QwtPainter_DrawPoints(param1 *qt.QPainter, param2 *qt.QPolygon) {
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtPainter_drawPoints((*C.QPainter)(param1.UnsafePointer()), (*C.QPolygon)(param2.UnsafePointer()))
 }
 
 func QwtPainter_DrawPoints2(param1 *qt.QPainter, param2 *qt.QPoint, pointCount int) {
@@ -199,6 +229,12 @@ func QwtPainter_DrawPoint3(param1 *qt.QPainter, param2 *qt.QPointF) {
 	defer runtime.KeepAlive(param1)
 	defer runtime.KeepAlive(param2)
 	C.QwtPainter_drawPoint3((*C.QPainter)(param1.UnsafePointer()), (*C.QPointF)(param2.UnsafePointer()))
+}
+
+func QwtPainter_DrawPoints3(param1 *qt.QPainter, param2 *qt.QPolygonF) {
+	defer runtime.KeepAlive(param1)
+	defer runtime.KeepAlive(param2)
+	C.QwtPainter_drawPoints3((*C.QPainter)(param1.UnsafePointer()), (*C.QPolygonF)(param2.UnsafePointer()))
 }
 
 func QwtPainter_DrawPoints4(param1 *qt.QPainter, param2 *qt.QPointF, pointCount int) {

@@ -10,6 +10,7 @@
 #include <QPainterPath>
 #include <QPoint>
 #include <QPointF>
+#include <QPolygon>
 #include <QRect>
 #include <QRectF>
 #include <QRegion>
@@ -48,9 +49,11 @@ void miqt_exec_callback_QwtPlotPicker_drawRubberBand(const QwtPlotPicker*, intpt
 void miqt_exec_callback_QwtPlotPicker_drawTracker(const QwtPlotPicker*, intptr_t, QPainter*);
 QRegion* miqt_exec_callback_QwtPlotPicker_rubberBandMask(const QwtPlotPicker*, intptr_t);
 QRect* miqt_exec_callback_QwtPlotPicker_trackerRect(const QwtPlotPicker*, intptr_t, QFont*);
+QPolygon* miqt_exec_callback_QwtPlotPicker_adjustedPoints(const QwtPlotPicker*, intptr_t, QPolygon*);
 void miqt_exec_callback_QwtPlotPicker_transition(QwtPlotPicker*, intptr_t, QEvent*);
 void miqt_exec_callback_QwtPlotPicker_begin(QwtPlotPicker*, intptr_t);
 void miqt_exec_callback_QwtPlotPicker_remove(QwtPlotPicker*, intptr_t);
+bool miqt_exec_callback_QwtPlotPicker_accept(const QwtPlotPicker*, intptr_t, QPolygon*);
 void miqt_exec_callback_QwtPlotPicker_reset(QwtPlotPicker*, intptr_t);
 void miqt_exec_callback_QwtPlotPicker_widgetMousePressEvent(QwtPlotPicker*, intptr_t, QMouseEvent*);
 void miqt_exec_callback_QwtPlotPicker_widgetMouseReleaseEvent(QwtPlotPicker*, intptr_t, QMouseEvent*);
@@ -302,6 +305,26 @@ public:
 	friend QRect* QwtPlotPicker_virtualbase_trackerRect(const void* self, QFont* param1);
 
 	// cgo.Handle value for overwritten implementation
+	intptr_t handle__adjustedPoints = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual QPolygon adjustedPoints(const QPolygon& param1) const override {
+		if (handle__adjustedPoints == 0) {
+			return QwtPlotPicker::adjustedPoints(param1);
+		}
+
+		const QPolygon& param1_ret = param1;
+		// Cast returned reference into pointer
+		QPolygon* sigval1 = const_cast<QPolygon*>(&param1_ret);
+		QPolygon* callback_return_value = miqt_exec_callback_QwtPlotPicker_adjustedPoints(this, handle__adjustedPoints, sigval1);
+		QPolygon callback_return_value_ret = *callback_return_value;
+		delete callback_return_value;
+		return callback_return_value_ret;
+	}
+
+	friend QPolygon* QwtPlotPicker_virtualbase_adjustedPoints(const void* self, QPolygon* param1);
+
+	// cgo.Handle value for overwritten implementation
 	intptr_t handle__transition = 0;
 
 	// Subclass to allow providing a Go implementation
@@ -349,6 +372,24 @@ public:
 	}
 
 	friend void QwtPlotPicker_virtualbase_remove(void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__accept = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual bool accept(QPolygon& param1) const override {
+		if (handle__accept == 0) {
+			return QwtPlotPicker::accept(param1);
+		}
+
+		QPolygon& param1_ret = param1;
+		// Cast returned reference into pointer
+		QPolygon* sigval1 = &param1_ret;
+		bool callback_return_value = miqt_exec_callback_QwtPlotPicker_accept(this, handle__accept, sigval1);
+		return callback_return_value;
+	}
+
+	friend bool QwtPlotPicker_virtualbase_accept(const void* self, QPolygon* param1);
 
 	// cgo.Handle value for overwritten implementation
 	intptr_t handle__reset = 0;
@@ -708,6 +749,7 @@ public:
 	friend QPoint* QwtPlotPicker_protectedbase_transformWithQPointF(bool* _dynamic_cast_ok, const void* self, QPointF* param1);
 	friend QwtWidgetOverlay* QwtPlotPicker_protectedbase_rubberBandOverlay(bool* _dynamic_cast_ok, const void* self);
 	friend QwtWidgetOverlay* QwtPlotPicker_protectedbase_trackerOverlay(bool* _dynamic_cast_ok, const void* self);
+	friend QPolygon* QwtPlotPicker_protectedbase_pickedPoints(bool* _dynamic_cast_ok, const void* self);
 	friend QObject* QwtPlotPicker_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
 	friend int QwtPlotPicker_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
 	friend int QwtPlotPicker_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
@@ -1078,6 +1120,20 @@ QRect* QwtPlotPicker_virtualbase_trackerRect(const void* self, QFont* param1) {
 	return new QRect(static_cast<const MiqtVirtualQwtPlotPicker*>(self)->QwtPlotPicker::trackerRect(*param1));
 }
 
+bool QwtPlotPicker_override_virtual_adjustedPoints(void* self, intptr_t slot) {
+	MiqtVirtualQwtPlotPicker* self_cast = dynamic_cast<MiqtVirtualQwtPlotPicker*>( (QwtPlotPicker*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__adjustedPoints = slot;
+	return true;
+}
+
+QPolygon* QwtPlotPicker_virtualbase_adjustedPoints(const void* self, QPolygon* param1) {
+	return new QPolygon(static_cast<const MiqtVirtualQwtPlotPicker*>(self)->QwtPlotPicker::adjustedPoints(*param1));
+}
+
 bool QwtPlotPicker_override_virtual_transition(void* self, intptr_t slot) {
 	MiqtVirtualQwtPlotPicker* self_cast = dynamic_cast<MiqtVirtualQwtPlotPicker*>( (QwtPlotPicker*)(self) );
 	if (self_cast == nullptr) {
@@ -1118,6 +1174,20 @@ bool QwtPlotPicker_override_virtual_remove(void* self, intptr_t slot) {
 
 void QwtPlotPicker_virtualbase_remove(void* self) {
 	static_cast<MiqtVirtualQwtPlotPicker*>(self)->QwtPlotPicker::remove();
+}
+
+bool QwtPlotPicker_override_virtual_accept(void* self, intptr_t slot) {
+	MiqtVirtualQwtPlotPicker* self_cast = dynamic_cast<MiqtVirtualQwtPlotPicker*>( (QwtPlotPicker*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__accept = slot;
+	return true;
+}
+
+bool QwtPlotPicker_virtualbase_accept(const void* self, QPolygon* param1) {
+	return static_cast<const MiqtVirtualQwtPlotPicker*>(self)->QwtPlotPicker::accept(*param1);
 }
 
 bool QwtPlotPicker_override_virtual_reset(void* self, intptr_t slot) {
@@ -1416,6 +1486,10 @@ QRect* QwtPlotPicker_virtualreturncopy_QRect(QRect* src) {
 	return new QRect(*src);
 }
 
+QPolygon* QwtPlotPicker_virtualreturncopy_QPolygon(QPolygon* src) {
+	return new QPolygon(*src);
+}
+
 QRectF* QwtPlotPicker_protectedbase_scaleRect(bool* _dynamic_cast_ok, const void* self) {
 	MiqtVirtualQwtPlotPicker* self_cast = dynamic_cast<MiqtVirtualQwtPlotPicker*>( (QwtPlotPicker*)(self) );
 	if (self_cast == nullptr) {
@@ -1491,6 +1565,19 @@ QwtWidgetOverlay* QwtPlotPicker_protectedbase_trackerOverlay(bool* _dynamic_cast
 
 	*_dynamic_cast_ok = true;
 	return (QwtWidgetOverlay*) self_cast->trackerOverlay();
+}
+
+QPolygon* QwtPlotPicker_protectedbase_pickedPoints(bool* _dynamic_cast_ok, const void* self) {
+	MiqtVirtualQwtPlotPicker* self_cast = dynamic_cast<MiqtVirtualQwtPlotPicker*>( (QwtPlotPicker*)(self) );
+	if (self_cast == nullptr) {
+		*_dynamic_cast_ok = false;
+		return nullptr;
+	}
+
+	*_dynamic_cast_ok = true;
+	const QPolygon& _ret = self_cast->pickedPoints();
+	// Cast returned reference into pointer
+	return const_cast<QPolygon*>(&_ret);
 }
 
 QObject* QwtPlotPicker_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {

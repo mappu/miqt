@@ -1,4 +1,6 @@
+#include <QList>
 #include <QPdfSelection>
+#include <QPolygonF>
 #include <QRectF>
 #include <QString>
 #include <QByteArray>
@@ -29,6 +31,19 @@ void QPdfSelection_swap(QPdfSelection* self, QPdfSelection* other) {
 
 bool QPdfSelection_isValid(const QPdfSelection* self) {
 	return self->isValid();
+}
+
+struct miqt_array /* of QPolygonF* */  QPdfSelection_bounds(const QPdfSelection* self) {
+	QList<QPolygonF> _ret = self->bounds();
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QPolygonF** _arr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = new QPolygonF(_ret[i]);
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
 }
 
 struct miqt_string QPdfSelection_text(const QPdfSelection* self) {

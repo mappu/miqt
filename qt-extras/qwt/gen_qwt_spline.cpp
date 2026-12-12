@@ -1,3 +1,4 @@
+#include <QPolygonF>
 #include <QVector>
 #include <new>
 #include <qwt_spline.h>
@@ -30,6 +31,14 @@ void QwtSpline_setSplineType(QwtSpline* self, int splineType) {
 int QwtSpline_splineType(const QwtSpline* self) {
 	QwtSpline::SplineType _ret = self->splineType();
 	return static_cast<int>(_ret);
+}
+
+bool QwtSpline_setPoints(QwtSpline* self, QPolygonF* points) {
+	return self->setPoints(*points);
+}
+
+QPolygonF* QwtSpline_points(const QwtSpline* self) {
+	return new QPolygonF(self->points());
 }
 
 void QwtSpline_reset(QwtSpline* self) {

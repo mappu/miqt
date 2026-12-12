@@ -120,6 +120,12 @@ func (this *QwtPlotShapeItem) SetRect(rect *qt.QRectF) {
 	C.QwtPlotShapeItem_setRect(this.h, (*C.QRectF)(rect.UnsafePointer()))
 }
 
+func (this *QwtPlotShapeItem) SetPolygon(polygon *qt.QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QwtPlotShapeItem_setPolygon(this.h, (*C.QPolygonF)(polygon.UnsafePointer()))
+}
+
 func (this *QwtPlotShapeItem) SetShape(shape *qt.QPainterPath) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(shape)

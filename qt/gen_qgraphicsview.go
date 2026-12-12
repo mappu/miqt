@@ -434,6 +434,17 @@ func (this *QGraphicsView) Items3(x int, y int, w int, h int) []*QGraphicsItem {
 	return _ret
 }
 
+func (this *QGraphicsView) ItemsWithPolygon(polygon *QPolygon) []*QGraphicsItem {
+	defer runtime.KeepAlive(polygon)
+	var _ma C.struct_miqt_array = C.QGraphicsView_itemsWithPolygon(this.h, polygon.cPointer())
+	_ret := make([]*QGraphicsItem, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_ret[i] = newQGraphicsItem(_outCast[i])
+	}
+	return _ret
+}
+
 func (this *QGraphicsView) ItemsWithPath(path *QPainterPath) []*QGraphicsItem {
 	defer runtime.KeepAlive(path)
 	var _ma C.struct_miqt_array = C.QGraphicsView_itemsWithPath(this.h, path.cPointer())
@@ -461,6 +472,20 @@ func (this *QGraphicsView) MapToScene(point *QPoint) *QPointF {
 	return _goptr
 }
 
+func (this *QGraphicsView) MapToSceneWithRect(rect *QRect) *QPolygonF {
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygonF(C.QGraphicsView_mapToSceneWithRect(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsView) MapToSceneWithPolygon(polygon *QPolygon) *QPolygonF {
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygonF(C.QGraphicsView_mapToSceneWithPolygon(this.h, polygon.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QGraphicsView) MapToSceneWithPath(path *QPainterPath) *QPainterPath {
 	defer runtime.KeepAlive(path)
 	_goptr := newQPainterPath(C.QGraphicsView_mapToSceneWithPath(this.h, path.cPointer()))
@@ -471,6 +496,20 @@ func (this *QGraphicsView) MapToSceneWithPath(path *QPainterPath) *QPainterPath 
 func (this *QGraphicsView) MapFromScene(point *QPointF) *QPoint {
 	defer runtime.KeepAlive(point)
 	_goptr := newQPoint(C.QGraphicsView_mapFromScene(this.h, point.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsView) MapFromSceneWithRect(rect *QRectF) *QPolygon {
+	defer runtime.KeepAlive(rect)
+	_goptr := newQPolygon(C.QGraphicsView_mapFromSceneWithRect(this.h, rect.cPointer()))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsView) MapFromSceneWithPolygon(polygon *QPolygonF) *QPolygon {
+	defer runtime.KeepAlive(polygon)
+	_goptr := newQPolygon(C.QGraphicsView_mapFromSceneWithPolygon(this.h, polygon.cPointer()))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }
@@ -488,8 +527,20 @@ func (this *QGraphicsView) MapToScene2(x int, y int) *QPointF {
 	return _goptr
 }
 
+func (this *QGraphicsView) MapToScene3(x int, y int, w int, h int) *QPolygonF {
+	_goptr := newQPolygonF(C.QGraphicsView_mapToScene3(this.h, (C.int)(x), (C.int)(y), (C.int)(w), (C.int)(h)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
 func (this *QGraphicsView) MapFromScene2(x float64, y float64) *QPoint {
 	_goptr := newQPoint(C.QGraphicsView_mapFromScene2(this.h, (C.double)(x), (C.double)(y)))
+	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
+	return _goptr
+}
+
+func (this *QGraphicsView) MapFromScene3(x float64, y float64, w float64, h float64) *QPolygon {
+	_goptr := newQPolygon(C.QGraphicsView_mapFromScene3(this.h, (C.double)(x), (C.double)(y), (C.double)(w), (C.double)(h)))
 	_goptr.GoGC() // Qt uses pass-by-value semantics for this type. Mimic with finalizer
 	return _goptr
 }
@@ -713,6 +764,17 @@ func (this *QGraphicsView) Items4(rect *QRect, mode ItemSelectionMode) []*QGraph
 
 func (this *QGraphicsView) Items5(x int, y int, w int, h int, mode ItemSelectionMode) []*QGraphicsItem {
 	var _ma C.struct_miqt_array = C.QGraphicsView_items5(this.h, (C.int)(x), (C.int)(y), (C.int)(w), (C.int)(h), (C.int)(mode))
+	_ret := make([]*QGraphicsItem, int(_ma.len))
+	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
+	for i := 0; i < int(_ma.len); i++ {
+		_ret[i] = newQGraphicsItem(_outCast[i])
+	}
+	return _ret
+}
+
+func (this *QGraphicsView) Items6(polygon *QPolygon, mode ItemSelectionMode) []*QGraphicsItem {
+	defer runtime.KeepAlive(polygon)
+	var _ma C.struct_miqt_array = C.QGraphicsView_items6(this.h, polygon.cPointer(), (C.int)(mode))
 	_ret := make([]*QGraphicsItem, int(_ma.len))
 	_outCast := unsafe.Slice((**C.QGraphicsItem)(unsafe.Pointer(_ma.data)), int(_ma.len))
 	for i := 0; i < int(_ma.len); i++ {

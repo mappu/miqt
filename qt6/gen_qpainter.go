@@ -528,10 +528,22 @@ func (this *QPainter) DrawPoints(points *QPointF, pointCount int) {
 	C.QPainter_drawPoints(this.h, points.cPointer(), (C.int)(pointCount))
 }
 
+func (this *QPainter) DrawPointsWithPoints(points *QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(points)
+	C.QPainter_drawPointsWithPoints(this.h, points.cPointer())
+}
+
 func (this *QPainter) DrawPoints2(points *QPoint, pointCount int) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(points)
 	C.QPainter_drawPoints2(this.h, points.cPointer(), (C.int)(pointCount))
+}
+
+func (this *QPainter) DrawPoints3(points *QPolygon) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(points)
+	C.QPainter_drawPoints3(this.h, points.cPointer())
 }
 
 func (this *QPainter) DrawLine(line *QLineF) {
@@ -731,10 +743,22 @@ func (this *QPainter) DrawPolyline(points *QPointF, pointCount int) {
 	C.QPainter_drawPolyline(this.h, points.cPointer(), (C.int)(pointCount))
 }
 
+func (this *QPainter) DrawPolylineWithPolyline(polyline *QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polyline)
+	C.QPainter_drawPolylineWithPolyline(this.h, polyline.cPointer())
+}
+
 func (this *QPainter) DrawPolyline2(points *QPoint, pointCount int) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(points)
 	C.QPainter_drawPolyline2(this.h, points.cPointer(), (C.int)(pointCount))
+}
+
+func (this *QPainter) DrawPolylineWithPolygon(polygon *QPolygon) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawPolylineWithPolygon(this.h, polygon.cPointer())
 }
 
 func (this *QPainter) DrawPolygon(points *QPointF, pointCount int) {
@@ -743,10 +767,22 @@ func (this *QPainter) DrawPolygon(points *QPointF, pointCount int) {
 	C.QPainter_drawPolygon(this.h, points.cPointer(), (C.int)(pointCount))
 }
 
+func (this *QPainter) DrawPolygonWithPolygon(polygon *QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawPolygonWithPolygon(this.h, polygon.cPointer())
+}
+
 func (this *QPainter) DrawPolygon2(points *QPoint, pointCount int) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(points)
 	C.QPainter_drawPolygon2(this.h, points.cPointer(), (C.int)(pointCount))
+}
+
+func (this *QPainter) DrawPolygon3(polygon *QPolygon) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawPolygon3(this.h, polygon.cPointer())
 }
 
 func (this *QPainter) DrawConvexPolygon(points *QPointF, pointCount int) {
@@ -755,10 +791,22 @@ func (this *QPainter) DrawConvexPolygon(points *QPointF, pointCount int) {
 	C.QPainter_drawConvexPolygon(this.h, points.cPointer(), (C.int)(pointCount))
 }
 
+func (this *QPainter) DrawConvexPolygonWithPolygon(polygon *QPolygonF) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawConvexPolygonWithPolygon(this.h, polygon.cPointer())
+}
+
 func (this *QPainter) DrawConvexPolygon2(points *QPoint, pointCount int) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(points)
 	C.QPainter_drawConvexPolygon2(this.h, points.cPointer(), (C.int)(pointCount))
+}
+
+func (this *QPainter) DrawConvexPolygon3(polygon *QPolygon) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawConvexPolygon3(this.h, polygon.cPointer())
 }
 
 func (this *QPainter) DrawArc(rect *QRectF, a int, alen int) {
@@ -1391,10 +1439,22 @@ func (this *QPainter) DrawPolygon4(points *QPointF, pointCount int, fillRule Fil
 	C.QPainter_drawPolygon4(this.h, points.cPointer(), (C.int)(pointCount), (C.int)(fillRule))
 }
 
+func (this *QPainter) DrawPolygon5(polygon *QPolygonF, fillRule FillRule) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawPolygon5(this.h, polygon.cPointer(), (C.int)(fillRule))
+}
+
 func (this *QPainter) DrawPolygon6(points *QPoint, pointCount int, fillRule FillRule) {
 	defer runtime.KeepAlive(this)
 	defer runtime.KeepAlive(points)
 	C.QPainter_drawPolygon6(this.h, points.cPointer(), (C.int)(pointCount), (C.int)(fillRule))
+}
+
+func (this *QPainter) DrawPolygon7(polygon *QPolygon, fillRule FillRule) {
+	defer runtime.KeepAlive(this)
+	defer runtime.KeepAlive(polygon)
+	C.QPainter_drawPolygon7(this.h, polygon.cPointer(), (C.int)(fillRule))
 }
 
 func (this *QPainter) DrawRoundedRect4(rect *QRectF, xRadius float64, yRadius float64, mode SizeMode) {

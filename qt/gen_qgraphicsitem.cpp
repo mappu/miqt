@@ -39,6 +39,7 @@
 #include <QPen>
 #include <QPixmap>
 #include <QPointF>
+#include <QPolygonF>
 #include <QRectF>
 #include <QRegion>
 #include <QSize>
@@ -1707,6 +1708,18 @@ QPointF* QGraphicsItem_mapToScene(const QGraphicsItem* self, QPointF* point) {
 	return new QPointF(self->mapToScene(*point));
 }
 
+QPolygonF* QGraphicsItem_mapToItem2(const QGraphicsItem* self, QGraphicsItem* item, QRectF* rect) {
+	return new QPolygonF(self->mapToItem(item, *rect));
+}
+
+QPolygonF* QGraphicsItem_mapToParentWithRect(const QGraphicsItem* self, QRectF* rect) {
+	return new QPolygonF(self->mapToParent(*rect));
+}
+
+QPolygonF* QGraphicsItem_mapToSceneWithRect(const QGraphicsItem* self, QRectF* rect) {
+	return new QPolygonF(self->mapToScene(*rect));
+}
+
 QRectF* QGraphicsItem_mapRectToItem(const QGraphicsItem* self, QGraphicsItem* item, QRectF* rect) {
 	return new QRectF(self->mapRectToItem(item, *rect));
 }
@@ -1717,6 +1730,18 @@ QRectF* QGraphicsItem_mapRectToParent(const QGraphicsItem* self, QRectF* rect) {
 
 QRectF* QGraphicsItem_mapRectToScene(const QGraphicsItem* self, QRectF* rect) {
 	return new QRectF(self->mapRectToScene(*rect));
+}
+
+QPolygonF* QGraphicsItem_mapToItem3(const QGraphicsItem* self, QGraphicsItem* item, QPolygonF* polygon) {
+	return new QPolygonF(self->mapToItem(item, *polygon));
+}
+
+QPolygonF* QGraphicsItem_mapToParentWithPolygon(const QGraphicsItem* self, QPolygonF* polygon) {
+	return new QPolygonF(self->mapToParent(*polygon));
+}
+
+QPolygonF* QGraphicsItem_mapToSceneWithPolygon(const QGraphicsItem* self, QPolygonF* polygon) {
+	return new QPolygonF(self->mapToScene(*polygon));
 }
 
 QPainterPath* QGraphicsItem_mapToItem4(const QGraphicsItem* self, QGraphicsItem* item, QPainterPath* path) {
@@ -1743,6 +1768,18 @@ QPointF* QGraphicsItem_mapFromScene(const QGraphicsItem* self, QPointF* point) {
 	return new QPointF(self->mapFromScene(*point));
 }
 
+QPolygonF* QGraphicsItem_mapFromItem2(const QGraphicsItem* self, QGraphicsItem* item, QRectF* rect) {
+	return new QPolygonF(self->mapFromItem(item, *rect));
+}
+
+QPolygonF* QGraphicsItem_mapFromParentWithRect(const QGraphicsItem* self, QRectF* rect) {
+	return new QPolygonF(self->mapFromParent(*rect));
+}
+
+QPolygonF* QGraphicsItem_mapFromSceneWithRect(const QGraphicsItem* self, QRectF* rect) {
+	return new QPolygonF(self->mapFromScene(*rect));
+}
+
 QRectF* QGraphicsItem_mapRectFromItem(const QGraphicsItem* self, QGraphicsItem* item, QRectF* rect) {
 	return new QRectF(self->mapRectFromItem(item, *rect));
 }
@@ -1753,6 +1790,18 @@ QRectF* QGraphicsItem_mapRectFromParent(const QGraphicsItem* self, QRectF* rect)
 
 QRectF* QGraphicsItem_mapRectFromScene(const QGraphicsItem* self, QRectF* rect) {
 	return new QRectF(self->mapRectFromScene(*rect));
+}
+
+QPolygonF* QGraphicsItem_mapFromItem3(const QGraphicsItem* self, QGraphicsItem* item, QPolygonF* polygon) {
+	return new QPolygonF(self->mapFromItem(item, *polygon));
+}
+
+QPolygonF* QGraphicsItem_mapFromParentWithPolygon(const QGraphicsItem* self, QPolygonF* polygon) {
+	return new QPolygonF(self->mapFromParent(*polygon));
+}
+
+QPolygonF* QGraphicsItem_mapFromSceneWithPolygon(const QGraphicsItem* self, QPolygonF* polygon) {
+	return new QPolygonF(self->mapFromScene(*polygon));
 }
 
 QPainterPath* QGraphicsItem_mapFromItem4(const QGraphicsItem* self, QGraphicsItem* item, QPainterPath* path) {
@@ -1779,6 +1828,18 @@ QPointF* QGraphicsItem_mapToScene2(const QGraphicsItem* self, double x, double y
 	return new QPointF(self->mapToScene(static_cast<qreal>(x), static_cast<qreal>(y)));
 }
 
+QPolygonF* QGraphicsItem_mapToItem6(const QGraphicsItem* self, QGraphicsItem* item, double x, double y, double w, double h) {
+	return new QPolygonF(self->mapToItem(item, static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
+}
+
+QPolygonF* QGraphicsItem_mapToParent3(const QGraphicsItem* self, double x, double y, double w, double h) {
+	return new QPolygonF(self->mapToParent(static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
+}
+
+QPolygonF* QGraphicsItem_mapToScene3(const QGraphicsItem* self, double x, double y, double w, double h) {
+	return new QPolygonF(self->mapToScene(static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
+}
+
 QRectF* QGraphicsItem_mapRectToItem2(const QGraphicsItem* self, QGraphicsItem* item, double x, double y, double w, double h) {
 	return new QRectF(self->mapRectToItem(item, static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
 }
@@ -1801,6 +1862,18 @@ QPointF* QGraphicsItem_mapFromParent2(const QGraphicsItem* self, double x, doubl
 
 QPointF* QGraphicsItem_mapFromScene2(const QGraphicsItem* self, double x, double y) {
 	return new QPointF(self->mapFromScene(static_cast<qreal>(x), static_cast<qreal>(y)));
+}
+
+QPolygonF* QGraphicsItem_mapFromItem6(const QGraphicsItem* self, QGraphicsItem* item, double x, double y, double w, double h) {
+	return new QPolygonF(self->mapFromItem(item, static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
+}
+
+QPolygonF* QGraphicsItem_mapFromParent3(const QGraphicsItem* self, double x, double y, double w, double h) {
+	return new QPolygonF(self->mapFromParent(static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
+}
+
+QPolygonF* QGraphicsItem_mapFromScene3(const QGraphicsItem* self, double x, double y, double w, double h) {
+	return new QPolygonF(self->mapFromScene(static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h)));
 }
 
 QRectF* QGraphicsItem_mapRectFromItem2(const QGraphicsItem* self, QGraphicsItem* item, double x, double y, double w, double h) {
@@ -9071,7 +9144,9 @@ class MiqtVirtualQGraphicsPolygonItem final : public QGraphicsPolygonItem {
 public:
 
 	MiqtVirtualQGraphicsPolygonItem(): QGraphicsPolygonItem() {}
+	MiqtVirtualQGraphicsPolygonItem(const QPolygonF& polygon): QGraphicsPolygonItem(polygon) {}
 	MiqtVirtualQGraphicsPolygonItem(QGraphicsItem* parent): QGraphicsPolygonItem(parent) {}
+	MiqtVirtualQGraphicsPolygonItem(const QPolygonF& polygon, QGraphicsItem* parent): QGraphicsPolygonItem(polygon, parent) {}
 
 	virtual ~MiqtVirtualQGraphicsPolygonItem() override = default;
 
@@ -9698,12 +9773,28 @@ QGraphicsPolygonItem* QGraphicsPolygonItem_new() {
 	return new (std::nothrow) MiqtVirtualQGraphicsPolygonItem();
 }
 
-QGraphicsPolygonItem* QGraphicsPolygonItem_new2(QGraphicsItem* parent) {
+QGraphicsPolygonItem* QGraphicsPolygonItem_new2(QPolygonF* polygon) {
+	return new (std::nothrow) MiqtVirtualQGraphicsPolygonItem(*polygon);
+}
+
+QGraphicsPolygonItem* QGraphicsPolygonItem_new3(QGraphicsItem* parent) {
 	return new (std::nothrow) MiqtVirtualQGraphicsPolygonItem(parent);
+}
+
+QGraphicsPolygonItem* QGraphicsPolygonItem_new4(QPolygonF* polygon, QGraphicsItem* parent) {
+	return new (std::nothrow) MiqtVirtualQGraphicsPolygonItem(*polygon, parent);
 }
 
 void QGraphicsPolygonItem_virtbase(QGraphicsPolygonItem* src, QAbstractGraphicsShapeItem** outptr_QAbstractGraphicsShapeItem) {
 	*outptr_QAbstractGraphicsShapeItem = static_cast<QAbstractGraphicsShapeItem*>(src);
+}
+
+QPolygonF* QGraphicsPolygonItem_polygon(const QGraphicsPolygonItem* self) {
+	return new QPolygonF(self->polygon());
+}
+
+void QGraphicsPolygonItem_setPolygon(QGraphicsPolygonItem* self, QPolygonF* polygon) {
+	self->setPolygon(*polygon);
 }
 
 int QGraphicsPolygonItem_fillRule(const QGraphicsPolygonItem* self) {

@@ -196,8 +196,6 @@ func AllowClass(className string) bool {
 		"QException",                 // Extends std::exception, too hard
 		"QUnhandledException",        // As above (child class)
 		"QXmlStreamAttributes",       // Extends a QList<>, too hard
-		"QPolygon",                   // Extends a QVector<QPoint> template class, too hard
-		"QPolygonF",                  // Extends a QVector<QPoint> template class, too hard
 		"QAssociativeIterator",       // Qt 6. Extends a QIterator<>, too hard
 		"QAssociativeConstIterator",  // Qt 6. Extends a QIterator<>, too hard
 		"QAssociativeIterable",       // Qt 6. Extends a QIterator<>, too hard
@@ -371,6 +369,10 @@ func AllowMethod(className string, mm CppMethod) error {
 	for _, p := range mm.Parameters {
 		if strings.HasSuffix(p.ParameterType, "Private") {
 			return ErrTooComplex // Skip private type
+		}
+
+		if p.ParameterType == "..." || p.ParameterType == "__va_list_tag" {
+			return ErrTooComplex // Skip variadic parameters
 		}
 	}
 	if strings.HasSuffix(mm.ReturnType.ParameterType, "Private") {
@@ -661,7 +663,6 @@ func AllowType(p CppParameter, isReturnType bool) error {
 
 	switch p.ParameterType {
 	case
-		"QPolygon", "QPolygonF", // QPolygon extends a template type
 		"QGenericMatrix", "QMatrix3x3", // extends a template type
 		"QLatin1String", "QStringView", // e.g. QColor constructors and QColor::SetNamedColor() overloads. These are usually optional alternatives to QString
 		"QLatin1StringView",               // Qt 6 - used in qanystringview
@@ -786,6 +787,8 @@ func ApplyQuirks(packageName, className string, mm *CppMethod) {
 func AllowInheritedClass(className string) ([]string, bool) {
 	switch className {
 	case
+		"QPolygon",              // Qt 6 qpolygon.h, inherits from QList<QPoint>
+		"QPolygonF",             // Qt 6 qpolygon.h, inherits from QList<QPointF>
 		"QwtCPointerData",       // Qt 5 qwt_point_data.h, inherits from QwtSeriesData<QPointF>
 		"QwtIntervalSeriesData", // Qt 5 qwt_series_data.h, inherits from QwtArraySeriesData<QwtIntervalSample>
 		"QwtPlotBarChart",       // Qt 5 qwt_plot_barchart.h, inherits from QwtSeriesStore<QPointF>

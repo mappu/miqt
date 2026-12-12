@@ -5,11 +5,13 @@
 #include <QPainterPathStroker>
 #include <QPen>
 #include <QPointF>
+#include <QPolygonF>
 #include <QRectF>
 #include <QRegion>
 #include <QString>
 #include <QByteArray>
 #include <cstring>
+#include <QTransform>
 #include <new>
 #include <qpainterpath.h>
 #include "gen_qpainterpath.h"
@@ -130,6 +132,10 @@ void QPainterPath_addEllipse3(QPainterPath* self, QPointF* center, double rx, do
 	self->addEllipse(*center, static_cast<qreal>(rx), static_cast<qreal>(ry));
 }
 
+void QPainterPath_addPolygon(QPainterPath* self, QPolygonF* polygon) {
+	self->addPolygon(*polygon);
+}
+
 void QPainterPath_addText(QPainterPath* self, QPointF* point, QFont* f, struct miqt_string text) {
 	QString text_QString = QString::fromUtf8(text.data, text.len);
 	self->addText(*point, *f, text_QString);
@@ -211,6 +217,36 @@ bool QPainterPath_isEmpty(const QPainterPath* self) {
 
 QPainterPath* QPainterPath_toReversed(const QPainterPath* self) {
 	return new QPainterPath(self->toReversed());
+}
+
+struct miqt_array /* of QPolygonF* */  QPainterPath_toSubpathPolygons(const QPainterPath* self) {
+	QList<QPolygonF> _ret = self->toSubpathPolygons();
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QPolygonF** _arr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = new QPolygonF(_ret[i]);
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+struct miqt_array /* of QPolygonF* */  QPainterPath_toFillPolygons(const QPainterPath* self) {
+	QList<QPolygonF> _ret = self->toFillPolygons();
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QPolygonF** _arr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = new QPolygonF(_ret[i]);
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+QPolygonF* QPainterPath_toFillPolygon(const QPainterPath* self) {
+	return new QPolygonF(self->toFillPolygon());
 }
 
 int QPainterPath_elementCount(const QPainterPath* self) {
@@ -323,6 +359,36 @@ void QPainterPath_addRoundedRect3(QPainterPath* self, QRectF* rect, double xRadi
 
 void QPainterPath_addRoundedRect4(QPainterPath* self, double x, double y, double w, double h, double xRadius, double yRadius, int mode) {
 	self->addRoundedRect(static_cast<qreal>(x), static_cast<qreal>(y), static_cast<qreal>(w), static_cast<qreal>(h), static_cast<qreal>(xRadius), static_cast<qreal>(yRadius), static_cast<Qt::SizeMode>(mode));
+}
+
+struct miqt_array /* of QPolygonF* */  QPainterPath_toSubpathPolygonsWithMatrix(const QPainterPath* self, QTransform* matrix) {
+	QList<QPolygonF> _ret = self->toSubpathPolygons(*matrix);
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QPolygonF** _arr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = new QPolygonF(_ret[i]);
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+struct miqt_array /* of QPolygonF* */  QPainterPath_toFillPolygonsWithMatrix(const QPainterPath* self, QTransform* matrix) {
+	QList<QPolygonF> _ret = self->toFillPolygons(*matrix);
+	// Convert QList<> from C++ memory to manually-managed C memory
+	QPolygonF** _arr = static_cast<QPolygonF**>(malloc(sizeof(QPolygonF*) * _ret.length()));
+	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
+		_arr[i] = new QPolygonF(_ret[i]);
+	}
+	struct miqt_array _out;
+	_out.len = _ret.length();
+	_out.data = static_cast<void*>(_arr);
+	return _out;
+}
+
+QPolygonF* QPainterPath_toFillPolygonWithMatrix(const QPainterPath* self, QTransform* matrix) {
+	return new QPolygonF(self->toFillPolygon(*matrix));
 }
 
 void QPainterPath_delete(QPainterPath* self) {
