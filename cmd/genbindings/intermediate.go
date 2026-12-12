@@ -283,6 +283,8 @@ type CppMethod struct {
 	IsVariable         bool
 	IsVirtual          bool
 	IsPureVirtual      bool           // Virtual method was declared with = 0 i.e. there is no base method here to call
+	IsDeprecated       bool           // The C++ declaration has a DeprecatedAttr
+	DeprecatedMessage  string         // Optional message from DeprecatedAttr
 	IsProtected        bool           // If true, we can't call this method but we may still be able to overload it
 	HiddenParams       []CppParameter // Populated if there is an overload with more parameters
 	VariableFieldName  string

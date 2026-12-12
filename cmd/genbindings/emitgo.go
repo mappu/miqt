@@ -29,6 +29,18 @@ func (nm CppMethod) goMethodName() string {
 	return tmp
 }
 
+func (nm CppMethod) goDeprecatedComment() string {
+	if !nm.IsDeprecated {
+		return ""
+	}
+
+	message := strings.Join(strings.Fields(nm.DeprecatedMessage), " ")
+	if message == "" {
+		message = "do not use"
+	}
+	return "// Deprecated: " + message + "\n"
+}
+
 func (p CppParameter) goParameterName() string {
 	// Also make the first letter uppercase so it becomes public in Go
 	parmName := p.ParameterName
@@ -1019,7 +1031,7 @@ import "C"
 
 			ret.WriteString(`
 			// New` + goClassName + maybeSuffix(i) + ` constructs a new ` + c.ClassName + ` object.
-			func New` + goClassName + maybeSuffix(i) + `(` + gfs.emitParametersGo(ctor.Parameters) + `) *` + goClassName + ` {
+` + ctor.goDeprecatedComment() + `			func New` + goClassName + maybeSuffix(i) + `(` + gfs.emitParametersGo(ctor.Parameters) + `) *` + goClassName + ` {
 				`,
 			)
 
@@ -1073,7 +1085,7 @@ import "C"
 			}
 
 			ret.WriteString(`
-			func ` + receiverAndMethod + `(` + gfs.emitParametersGo(m.Parameters) + `) ` + returnTypeDecl + ` {`)
+` + m.goDeprecatedComment() + `			func ` + receiverAndMethod + `(` + gfs.emitParametersGo(m.Parameters) + `) ` + returnTypeDecl + ` {`)
 			if m.RequireGOOS != nil {
 				gfs.imports["runtime"] = struct{}{}
 				ret.WriteString(`
