@@ -1,4 +1,5 @@
 #include <QByteArray>
+#include <QByteArrayView>
 #include <QCryptographicHash>
 #include <QIODevice>
 #include <new>

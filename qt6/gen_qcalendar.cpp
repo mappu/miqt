@@ -1,3 +1,4 @@
+#include <QAnyStringView>
 #include <QCalendar>
 #define WORKAROUND_INNER_CLASS_DEFINITION_QCalendar__SystemId
 #define WORKAROUND_INNER_CLASS_DEFINITION_QCalendar__YearMonthDay
