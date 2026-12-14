@@ -31,6 +31,19 @@ var (
 	ErrNoContent           = errors.New("There's no content to include")
 )
 
+// tooComplex returns ErrTooComplex wrapped with a specific reason, so the
+// generation report can show which unsupported C++ feature caused the skip.
+// errors.Is(err, ErrTooComplex) still matches the wrapped error.
+func tooComplex(reason string) error {
+	return fmt.Errorf("%w: %s", ErrTooComplex, reason)
+}
+
+// forwardIncompatible returns ErrForwardIncompatible wrapped with a specific
+// reason, as tooComplex but for version-compatibility skips.
+func forwardIncompatible(reason string) error {
+	return fmt.Errorf("%w: %s", ErrForwardIncompatible, reason)
+}
+
 func (node *AstNode) file() string {
 	if loc, ok := node.Fields["loc"].(map[string]interface{}); ok {
 		if file, ok := loc["file"].(string); ok {
@@ -817,7 +830,7 @@ func parseTypeString(typeString string) (CppParameter, []CppParameter, bool, str
 
 	// Quick check for rvalue references, which we don't support
 	if strings.Contains(typeString, "&&") {
-		return CppParameter{}, nil, false, "", ErrTooComplex
+		return CppParameter{}, nil, false, "", tooComplex("rvalue reference (&&)")
 	}
 
 	// Find the outermost parentheses for the parameter list

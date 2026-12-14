@@ -370,48 +370,48 @@ func AllowMethod(className string, mm CppMethod) error {
 
 	for _, p := range mm.Parameters {
 		if strings.HasSuffix(p.ParameterType, "Private") {
-			return ErrTooComplex // Skip private type
+			return tooComplex("private (PIMPL) type parameter") // Skip private type
 		}
 	}
 	if strings.HasSuffix(mm.ReturnType.ParameterType, "Private") {
-		return ErrTooComplex // Skip private type
+		return tooComplex("private (PIMPL) return type")
 	}
 
 	if strings.Contains(mm.MethodName, `QGADGET`) {
-		return ErrTooComplex // Skipping method with weird QGADGET behaviour
+		return tooComplex("QGADGET macro method")
 	}
 
 	if mm.IsReceiverMethod() {
 		// Non-projectable receiver pattern parameters
-		return ErrTooComplex
+		return tooComplex("receiver/member pattern parameters")
 	}
 
 	if strings.HasPrefix(className, "QAccessible") && strings.HasSuffix(className, "Interface") && mm.MethodName == "operator=" {
-		return ErrForwardIncompatible // marked as =delete by Q_DISABLE_COPY_MOVE in Qt 6.12
+		return forwardIncompatible("deleted by Q_DISABLE_COPY_MOVE in Qt 6.12")
 	}
 
 	if className == "QBitArray" && mm.MethodName == "operator~" {
-		return ErrForwardIncompatible // Present in Qt 5.15 and 6.4, missing in Qt 6.7
+		return forwardIncompatible("missing in Qt 6.7+") // Present in Qt 5.15 and 6.4, missing in Qt 6.7
 	}
 
 	if className == "QTimeZone" && (mm.MethodName == "operator==" || mm.MethodName == "operator!=") {
-		return ErrForwardIncompatible // Present in Qt 5.15 and 6.4, missing in Qt 6.7
+		return forwardIncompatible("missing in Qt 6.7+") // Present in Qt 5.15 and 6.4, missing in Qt 6.7
 	}
 
 	if className == "QWaveDecoder" && mm.MethodName == "setIODevice" {
-		return ErrTooComplex // Qt 6: Present in header, but no-op method was not included in compiled library
+		return tooComplex("declared in header but missing from compiled library")
 	}
 
 	if className == "QDeadlineTimer" && mm.MethodName == "_q_data" {
 		// Qt 6.4: Present in header with "not a public method" comment, not present in Qt 6.6
 		// @ref https://github.com/qt/qtbase/blob/v6.4.0/src/corelib/kernel/qdeadlinetimer.h#L156C29-L156C36
-		return ErrForwardIncompatible
+		return forwardIncompatible("removed in Qt 6.6")
 	}
 
 	if className == "QXmlStreamEntityResolver" && (mm.MethodName == "operator=" || mm.MethodName == "resolveEntity") {
 		// operator= present in Qt 6.7, but marked as =delete by Q_DISABLE_COPY_MOVE in Qt 6.8
 		// resolveEntity marked as internal, final, and unimplemented in Qt 6.12
-		return ErrForwardIncompatible
+		return forwardIncompatible("deleted in Qt 6.8 / unimplemented in Qt 6.12")
 	}
 
 	if className == "qfloat16" && mm.MethodName == "operator float" {
@@ -419,7 +419,7 @@ func AllowMethod(className string, mm CppMethod) error {
 		// In that case it becomes `operator std::float16_t` or `operator _Float16` depending on your
 		// compiler
 		// A proper fix here would be to reproject qfloat16 as std::float16_t (?) in all cases
-		return ErrTooComplex
+		return tooComplex("compiler-conditional declaration (QFLOAT16_IS_NATIVE)")
 	}
 
 	if className == "QHashSeed" && mm.MethodName == "operator unsigned long" {
@@ -427,31 +427,31 @@ func AllowMethod(className string, mm CppMethod) error {
 		// header file it is written as `operator size_t()`
 		// Clang is early-converting size_t to unsigned long, which is invalid for mingw-w64-x86_64 platforms
 		// A proper fix here would be to avoid evaluating typedefs
-		return ErrTooComplex
+		return tooComplex("clang typedef evaluation mismatch (size_t)")
 	}
 
 	if className == "QQmlNetworkAccessManagerFactory" && mm.MethodName == "create" {
 		// Prevent Qml dependency on Network for now
-		return ErrTooComplex
+		return tooComplex("Qml dependency on Network")
 	}
 
 	if className == "QQmlEngine" && mm.MethodName == "networkAccessManager" {
 		// Prevent Qml dependency on Network for now
-		return ErrTooComplex
+		return tooComplex("Qml dependency on Network")
 	}
 
 	if className == "QJSEngine" && mm.MethodName == "handle" {
-		return ErrTooComplex // Not part of the interface
+		return tooComplex("not part of the public interface")
 	}
 
 	if mm.MethodName == "qmlAttachedProperties" && mm.IsStatic {
-		return ErrTooComplex // Callbacks that the attached object types must provide to QML
+		return tooComplex("QML attached-property callback")
 	}
 
 	// Skip functions that return ints-by-reference since the ergonomics don't
 	// go through the binding
 	if mm.ReturnType.IntType() && mm.ReturnType.ByRef {
-		return ErrTooComplex // e.g. QSize::rheight()
+		return tooComplex("integer return by reference") // e.g. QSize::rheight()
 	}
 
 	return nil // OK, allow
@@ -489,7 +489,7 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		// qsciscintilla.h QsciScintilla_Annotate4: no copy ctor for private type QsciStyledText
 		// Works fine normally, but not in a list
 		if t.ParameterType == "QsciStyledText" {
-			return ErrTooComplex
+			return tooComplex("no copy constructor for private type in container")
 		}
 	}
 	if kType, vType, _, ok := p.QMapOf(); ok {
@@ -502,7 +502,7 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		// Additionally, Go maps do not support []byte keys
 		// This affects qnetwork qsslconfiguration BackendConfiguration
 		if kType.ParameterType == "QByteArray" {
-			return ErrTooComplex
+			return tooComplex("byte-array map key")
 		}
 	}
 	if kType, vType, ok := p.QPairOf(); ok {
@@ -514,65 +514,65 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		}
 	}
 	if p.QMultiMapOf() {
-		return ErrTooComplex // e.g. Qt5 QNetwork qsslcertificate.h has a QMultiMap<QSsl::AlternativeNameEntryType, QString>
+		return tooComplex("QMultiMap/QMultiHash template type") // e.g. Qt5 QNetwork qsslcertificate.h has a QMultiMap<QSsl::AlternativeNameEntryType, QString>
 	}
 
 	if !AllowClass(p.ParameterType) {
-		return ErrTooComplex // This whole class type has been blocked, not only as a parameter/return type
+		return tooComplex("blocked class type " + p.ParameterType)
 	}
 
 	if strings.Contains(p.ParameterType, "(*)") { // Function pointer.
-		return ErrTooComplex // e.g. QAccessible_InstallFactory
+		return tooComplex("function pointer type") // e.g. QAccessible_InstallFactory
 	}
 	if strings.HasPrefix(p.ParameterType, "StringResult<") {
-		return ErrTooComplex // e.g. qcborstreamreader.h
+		return tooComplex("template result type") // e.g. qcborstreamreader.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QScopedPointer<") {
-		return ErrTooComplex // e.g. qbrush.h
+		return tooComplex("smart pointer template type") // e.g. qbrush.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QExplicitlySharedDataPointer<") {
-		return ErrTooComplex // e.g. qpicture.h
+		return tooComplex("smart pointer template type") // e.g. qpicture.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QSharedDataPointer<") {
-		return ErrTooComplex // e.g. qurlquery.h
+		return tooComplex("smart pointer template type") // e.g. qurlquery.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QTypedArrayData<") {
-		return ErrTooComplex // e.g. qbitarray.h
+		return tooComplex("internal Qt array-data template type") // e.g. qbitarray.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QGenericMatrix<") {
-		return ErrTooComplex // e.g. qmatrix4x4.h
+		return tooComplex("template matrix type") // e.g. qmatrix4x4.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QUrlTwoFlags<") {
-		return ErrTooComplex // e.g. qurl.h
+		return tooComplex("internal Qt template type") // e.g. qurl.h
 	}
 	if strings.HasPrefix(p.ParameterType, "FillResult<") {
-		return ErrTooComplex // Scintilla
+		return tooComplex("template result type") // Scintilla
 	}
 	if strings.HasPrefix(p.ParameterType, "QBindable<") {
-		return ErrTooComplex // e.g. Qt 6 qabstractanimation.h
+		return tooComplex("Qt 6 property-binding template type") // e.g. Qt 6 qabstractanimation.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QRgbaFloat<") {
-		return ErrTooComplex // e.g. Qt 6 qcolortransform.h
+		return tooComplex("template type") // e.g. Qt 6 qcolortransform.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QPointer<") {
-		return ErrTooComplex // e.g. Qt 6 qevent.h . It should be possible to support this
+		return tooComplex("smart pointer template type") // e.g. Qt 6 qevent.h . It should be possible to support this
 	}
 	if strings.HasPrefix(p.ParameterType, "EncodedData<") {
-		return ErrTooComplex // e.g. Qt 6 qstringconverter.h
+		return tooComplex("template type") // e.g. Qt 6 qstringconverter.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QQmlListProperty<") {
-		return ErrTooComplex // e.g. Qt 5 QWebChannel qmlwebchannel.h . Supporting this will be required for QML in future
+		return tooComplex("QML list-property template type") // e.g. Qt 5 QWebChannel qmlwebchannel.h . Supporting this will be required for QML in future
 	}
 	if strings.HasPrefix(p.ParameterType, "QWebEngineCallback<") {
-		return ErrTooComplex // Function pointer types in QtWebEngine
+		return tooComplex("function pointer template type") // Function pointer types in QtWebEngine
 	}
 	if strings.HasPrefix(p.ParameterType, "QwtArraySeriesData<") ||
 		strings.HasPrefix(p.ParameterType, "QwtSeriesData<") ||
 		strings.HasPrefix(p.ParameterType, "QwtSeriesStore<") {
-		return ErrTooComplex // Templated class types in Qt 5 Qwt
+		return tooComplex("Qwt template type") // Templated class types in Qt 5 Qwt
 	}
 	if strings.Contains(p.ParameterType, "QStack<") {
-		return ErrTooComplex // Qt 5 Qwt QwtPlotZoomer::zoomStack()
+		return tooComplex("Qwt QStack template type") // Qt 5 Qwt QwtPlotZoomer::zoomStack()
 	}
 
 	if strings.HasPrefix(p.ParameterType, "std::pair<") || p.IsChronoSeconds() {
@@ -585,43 +585,43 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		// std::nullptr_t             Qcborstreamwriter
 		// std::seed_seq              QRandom
 		// std::exception             Scintilla
-		return ErrTooComplex
+		return tooComplex("std:: library type")
 	}
 	if strings.Contains(p.ParameterType, `Iterator::value_type`) {
-		return ErrTooComplex // e.g. qcbormap
+		return tooComplex("unresolved iterator value type") // e.g. qcbormap
 	}
 	if strings.Contains(p.ParameterType, `>::iterator`) ||
 		strings.Contains(p.ParameterType, `>::const_iterator`) {
 		// qresultstore.h tries to create a
 		// NewQtPrivate__ResultIteratorBase2(_mapIterator QMap<int, ResultItem>__const_iterator)
-		return ErrTooComplex
+		return tooComplex("iterator type")
 	}
 	if strings.Contains(p.ParameterType, `::QPrivate`) {
-		return ErrTooComplex // e.g. QAbstractItemModel::QPrivateSignal
+		return tooComplex("private (PIMPL) type") // e.g. QAbstractItemModel::QPrivateSignal
 	}
 	if strings.Contains(p.GetQtCppType().ParameterType, `::DataPtr`) {
-		return ErrTooComplex // e.g. QImage::data_ptr()
+		return tooComplex("private data-pointer type") // e.g. QImage::data_ptr()
 	}
 	if strings.Contains(p.ParameterType, `::DataPointer`) {
-		return ErrTooComplex // Qt 6 qbytearray.h. This could probably be made to work
+		return tooComplex("private data-pointer type") // Qt 6 qbytearray.h. This could probably be made to work
 	}
 	if strings.HasPrefix(p.ParameterType, `QArrayDataPointer<`) {
-		return ErrTooComplex // Qt 6 qbytearray.h. This could probably be made to work
+		return tooComplex("private data-pointer template type") // Qt 6 qbytearray.h. This could probably be made to work
 	}
 	if strings.HasPrefix(p.ParameterType, "QBasicAtomicInteger<") {
-		return ErrTooComplex // Qt 6 qarraydata.h
+		return tooComplex("atomic template type") // Qt 6 qarraydata.h
 	}
 	if strings.HasPrefix(p.ParameterType, "Dom") {
-		return ErrTooComplex // Qt UI forward declarations for internal use
+		return tooComplex("Qt UI internal forward declaration")
 	}
 
 	// Some QFoo constructors take a QFooPrivate
 	// QIcon also returns a QIconPrivate
 	if p.ParameterType[0] == 'Q' && strings.HasSuffix(p.ParameterType, "Private") {
-		return ErrTooComplex
+		return tooComplex("private (PIMPL) type")
 	}
 	if strings.HasPrefix(p.ParameterType, "QtPrivate::") {
-		return ErrTooComplex // e.g. Qt 6 qbindingstorage.h
+		return tooComplex("QtPrivate type") // e.g. Qt 6 qbindingstorage.h
 	}
 
 	// If any parameters are QString*, skip the method
@@ -633,29 +633,29 @@ func AllowType(p CppParameter, isReturnType bool) error {
 	// QTextStream::readLineInto
 	// QFileDialog::getOpenFileName selectedFilter* param
 	if p.ParameterType == "QString" && p.Pointer && !isReturnType { // Out-parameters
-		return ErrTooComplex
+		return tooComplex("string out-parameter")
 	}
 
 	// QBuffer can accept a raw pointer to an internal QByteArray, but that
 	// doesn't work when QByteArray is deleted
 	// QDataStream
 	if p.ParameterType == "QByteArray" && p.Pointer && !isReturnType {
-		return ErrTooComplex
+		return tooComplex("byte-array out-parameter")
 	}
 
 	if p.ParameterType == "QFormLayout::ItemRole" && p.Pointer && !isReturnType { // Out-parameters in QFormLayout
-		return ErrTooComplex
+		return tooComplex("out-parameter")
 	}
 
 	if p.Pointer && p.PointerCount >= 2 { // Out-parameters
 		if p.ParameterType != "char" {
-			return ErrTooComplex // e.g. QGraphicsItem_IsBlockedByModalPanel1
+			return tooComplex("pointer-to-pointer out-parameter") // e.g. QGraphicsItem_IsBlockedByModalPanel1
 		}
 		if p.ParameterType == "char" && p.ParameterName == "xpm" {
 			// Array parameters:
 			// - QPixmap and QImage ctors from an xpm char*[]
 			// TODO support these
-			return ErrTooComplex
+			return tooComplex("char*[] array parameter")
 		}
 	}
 
@@ -729,7 +729,7 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		"QwtPainterCommand",               // Qt Qwt, incomplete forward declaration
 		"QwtScaleMap",                     // Qt Qwt, incomplete forward declaration
 		"____last____":
-		return ErrTooComplex
+		return tooComplex("unsupported type " + p.ParameterType)
 	}
 
 	// Should be OK
