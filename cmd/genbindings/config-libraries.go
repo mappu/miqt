@@ -429,6 +429,22 @@ func ProcessLibraries(clangBin, outDir, extraLibsDir string) {
 		ClangMatchSameHeaderDefinitionOnly,
 	)
 
+	// Qt 6 Quick
+	// Depends on Qt Core, GUI, Widgets, OpenGL, QML
+	generate(
+		"qt6/quick",
+		[]string{
+			"/usr/include/x86_64-linux-gnu/qt6/QtQuick",
+			"/usr/include/x86_64-linux-gnu/qt6/QtQuickControls2",
+			"/usr/include/x86_64-linux-gnu/qt6/QtQuickWidgets",
+		},
+		AllowAllHeaders,
+		clangBin,
+		"--std=c++17 "+pkgConfigCflags("Qt6QuickControls2"),
+		outDir,
+		ClangMatchSameHeaderDefinitionOnly,
+	)
+
 	// Qt 6 SVG
 	generate(
 		"qt6/svg",
