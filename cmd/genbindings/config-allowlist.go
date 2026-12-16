@@ -163,6 +163,7 @@ func ImportHeaderForClass(className string) bool {
 		"QAdoptSharedDataTag",             // Qt 6 qshareddata.h
 		"QJSPrimitiveNull",                // Qt 6 qjsprimitivevalue - present in Qt 6.4, not in 6.8
 		"QJSPrimitiveUndefined",           // Qt 6 qjsprimitivevalue - present in Qt 6.4, not in 6.8
+		"QSGMaterialType",                 // Qt 6.8 qsgmaterial.h
 		"____last____":
 		return false
 	}
@@ -288,6 +289,11 @@ func AllowVirtualForClass(className string) bool {
 
 	// Pure virtual method futureInterface() returns an unprojectable template type
 	if className == "QFutureWatcherBase" {
+		return false
+	}
+
+	// Qt 6 Quick Rhi
+	if className == "QQuickRhiItemRenderer" {
 		return false
 	}
 
@@ -463,6 +469,8 @@ func AllowCtor(className string, mm CppMethod) bool {
 	// Qt Qwt
 	switch className {
 	case
+		"QNativeInterface::QSGOpenGLTexture",
+		"QNativeInterface::QSGVulkanTexture",
 		"QwtMathMLTextEngine",
 		"QwtPlotRasterItem",
 		"QwtPlotSeriesItem":
@@ -537,6 +545,9 @@ func AllowType(p CppParameter, isReturnType bool) error {
 	}
 	if strings.HasPrefix(p.ParameterType, "QSharedDataPointer<") {
 		return ErrTooComplex // e.g. qurlquery.h
+	}
+	if strings.HasPrefix(p.ParameterType, "QSharedPointer<") {
+		return ErrTooComplex // e.g. qquickitem.h
 	}
 	if strings.HasPrefix(p.ParameterType, "QTypedArrayData<") {
 		return ErrTooComplex // e.g. qbitarray.h
@@ -649,6 +660,16 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		return ErrTooComplex
 	}
 
+	// Qt 6 Rhi, unstable types, used in Multimedia & Quick
+	if strings.HasPrefix(p.ParameterType, "QRhi") {
+		return ErrTooComplex // e.g. QRhiCommandBuffer, QRhiRenderBuffer, QRhiTexture
+	}
+
+	// Qt 6 Vulkan
+	if strings.HasPrefix(p.ParameterType, "Vk") {
+		return ErrTooComplex // e.g. VkPhysicalDevice
+	}
+
 	if p.Pointer && p.PointerCount >= 2 { // Out-parameters
 		if p.ParameterType != "char" {
 			return ErrTooComplex // e.g. QGraphicsItem_IsBlockedByModalPanel1
@@ -702,13 +723,15 @@ func AllowType(p CppParameter, isReturnType bool) error {
 		"QTransform::Affine",              // Qt 6 qtransform.h - public method returning private type
 		"QAbstractAudioBuffer",            // Qt 5 Multimedia, this is a private/internal type only
 		"QAbstractVideoBuffer",            // Works in Qt 5, but in Qt 6 Multimedia this type is used in qvideoframe.h but is not defined anywhere (it was later added in Qt 6.8)
-		"QRhi",                            // Qt 6 unstable types, used in Multimedia
 		"QPostEventList",                  // Qt QCoreApplication: private headers required
 		"QMetaCallEvent",                  // ..
 		"QPostEvent",                      // ..
 		"QWebFrameAdapter",                // Qt 5 Webkit: Used by e.g. qwebframe.h but never defined anywhere
 		"QWebPageAdapter",                 // ...
 		"QQmlWebChannelAttached",          // Qt 5 qqmlwebchannel.h. Need to add QML support for this to work
+		"QQuickCloseEvent",                // Qt 6 Quick qquickwindow.h
+		"QShader",                         // Qt 6 Quick qsgmaterialshader.h
+		"QOpenGLFramebufferObject",        // Qt 6 Quick qquickframebufferobject.h
 		"QDynamicMetaObjectData",          // Qt 6 qobject.h
 		"QPropertyDelayedNotifications",   // Qt 6 qbindingstorage.h
 		"EventType",                       // Qt 5 ScintillaEdit.h, this type is not properly resolved
