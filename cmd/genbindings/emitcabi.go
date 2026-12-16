@@ -604,13 +604,19 @@ func emitAssignCppToCabi(assignExpression string, p CppParameter, rvalue string)
 	} else if p.ParameterType == "QByteArray" || p.ParameterType == "QByteArrayView" {
 		// C++ has given us a QByteArray. CABI needs this as a struct miqt_string
 		// Do not free the data, the caller will free it
+		var maybePointer string
+		memberRef := "."
+		if p.Pointer {
+			maybePointer = "*"
+			memberRef = "->"
+		}
 
-		shouldReturn = ifv(p.Const, "const ", "") + p.ParameterType + " " + namePrefix + "_qb = "
+		shouldReturn = ifv(p.Const, "const ", "") + p.ParameterType + maybePointer + " " + namePrefix + "_qb = "
 
 		afterCall += indent + "struct miqt_string " + namePrefix + "_ms;\n"
-		afterCall += indent + namePrefix + "_ms.len = " + namePrefix + "_qb.length();\n"
+		afterCall += indent + namePrefix + "_ms.len = " + namePrefix + "_qb" + memberRef + "length();\n"
 		afterCall += indent + namePrefix + "_ms.data = static_cast<char*>(malloc(" + namePrefix + "_ms.len));\n"
-		afterCall += indent + "memcpy(" + namePrefix + "_ms.data, " + namePrefix + "_qb.data(), " + namePrefix + "_ms.len);\n"
+		afterCall += indent + "memcpy(" + namePrefix + "_ms.data, " + namePrefix + "_qb" + memberRef + "data(), " + namePrefix + "_ms.len);\n"
 		afterCall += indent + assignExpression + namePrefix + "_ms;\n"
 		return indent + shouldReturn + rvalue + ";\n" + afterCall
 
