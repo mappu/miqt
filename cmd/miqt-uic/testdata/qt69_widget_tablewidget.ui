@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="layoutDirection">
+   <enum>Qt::LayoutDirection::LeftToRight</enum>
+  </property>
+  <widget class="QTableWidget" name="tableWidget">
+   <property name="minimumSize">
+    <size>
+     <width>120</width>
+     <height>40</height>
+    </size>
+   </property>
+   <property name="sortingEnabled">
+    <bool>true</bool>
+   </property>
+   <row>
+    <property name="text">
+     <string>Row 1</string>
+    </property>
+   </row>
+   <row/>
+   <column>
+    <property name="text">
+     <string>Column 1</string>
+    </property>
+   </column>
+   <column/>
+   <item row="1" column="0">
+    <property name="text">
+     <string>Cell</string>
+    </property>
+   </item>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

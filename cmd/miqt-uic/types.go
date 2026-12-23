@@ -27,6 +27,12 @@ type UiPropertyContainer struct {
 	Properties []UiProperty `xml:"property"`
 }
 
+type UiWidgetItem struct {
+	Row        *int         `xml:"row,attr,omitempty"`    // Only for QTableWidget
+	Column     *int         `xml:"column,attr,omitempty"` // Only for QTableWidget
+	Properties []UiProperty `xml:"property"`
+}
+
 type UiSpacer struct {
 	Name       string       `xml:"name,attr"`
 	Properties []UiProperty `xml:"property"`
@@ -41,8 +47,9 @@ type UiWidget struct {
 	Layout  *UiLayout  `xml:"layout,omitempty"`
 	Widgets []UiWidget `xml:"widget"` // If no layout
 
+	Rows    []UiPropertyContainer `xml:"row"`    // e.g. for QTableWidget
 	Columns []UiPropertyContainer `xml:"column"` // e.g. for QTreeWidget
-	Items   []UiPropertyContainer `xml:"item"`   // e.g. for QComboBox
+	Items   []UiWidgetItem        `xml:"item"`   // e.g. for QComboBox
 
 	AddActions []UiActionReference `xml:"addaction"`
 	Actions    []UiAction          `xml:"action"`
