@@ -98,7 +98,9 @@ func qwidgetName(name string, class string) string {
 
 func normalizeEnumName(s string) string {
 	if strings.HasPrefix(s, `Qt::`) {
-		s = s[4:]
+		// Enum values in the Qt namespace have no prefix in miqt. Drop the enum
+		// name too, if present (Qt::Orientation::Horizontal)
+		return `qt.` + s[strings.LastIndex(s, `::`)+2:]
 	}
 
 	// For some Qt 6 versions (Qt Creator 14), the designer produces 3-part enums
@@ -108,13 +110,6 @@ func normalizeEnumName(s string) string {
 	nparts := strings.Split(s, `::`)
 	if len(nparts) > 2 {
 		s = nparts[0] + `::` + nparts[len(nparts)-1]
-	}
-
-	if strings.HasPrefix(s, `Orientation::`) { // Splitters
-		s = s[13:]
-	}
-	if strings.HasPrefix(s, `ToolButtonStyle::`) { // QToolBar
-		s = s[17:]
 	}
 
 	return `qt.` + strings.Replace(s, `::`, `__`, -1)
@@ -270,6 +265,10 @@ func (gs *generateState) renderProperties(properties []UiProperty, ret *strings.
 		} else if prop.IconVal != nil {
 			iconName := gs.renderIcon(prop.IconVal, ret)
 			ret.WriteString(`ui.` + targetName + setterFunc + `(` + iconName + ")\n")
+
+		} else if prop.SizeVal != nil {
+			// "minimumSize", "maximumSize", "iconSize"
+			ret.WriteString(`ui.` + targetName + setterFunc + `(qt.NewQSize2(` + fmt.Sprintf("%d, %d", prop.SizeVal.Width, prop.SizeVal.Height) + "))\n")
 
 		} else if prop.Name == "sizePolicy" {
 			spn := targetName + "__sizePolicy"
@@ -498,6 +497,49 @@ func (gs *generateState) generateSpacer(spc UiSpacer) (string, error) {
 	return ret.String(), nil
 }
 
+// generateTableItems populates the headers and cells of a QTableWidget.
+func (gs *generateState) generateTableItems(w *UiWidget, ret *strings.Builder) {
+
+	growTo := func(noun string, count int) {
+		if count > 0 {
+			ret.WriteString(fmt.Sprintf("if ui.%s.%sCount() < %d {\nui.%s.Set%sCount(%d)\n}\n", w.Name, noun, count, w.Name, noun, count))
+		}
+	}
+
+	// Set the text as a 2nd step so that it can be trapped for retranslateUi()
+	addItem := func(noun string, position string, properties []UiProperty) {
+		ret.WriteString(`ui.` + w.Name + `.Set` + noun + `(` + position + ", qt.NewQTableWidgetItem())\n")
+
+		for _, prop := range properties {
+			if prop.Name == "text" {
+				ret.WriteString(`ui.` + w.Name + `.` + noun + `(` + position + `).SetText(` + gs.generateString(prop.StringVal, w.Class) + ")\n")
+			} else {
+				ret.WriteString("/* miqt-uic: no handler for table item property '" + prop.Name + "' */\n")
+			}
+		}
+	}
+
+	growTo("Column", len(w.Columns))
+	for i, col := range w.Columns {
+		if len(col.Properties) > 0 { // Otherwise, keep Qt's default numbered header
+			addItem("HorizontalHeaderItem", strconv.Itoa(i), col.Properties)
+		}
+	}
+
+	growTo("Row", len(w.Rows))
+	for i, row := range w.Rows {
+		if len(row.Properties) > 0 {
+			addItem("VerticalHeaderItem", strconv.Itoa(i), row.Properties)
+		}
+	}
+
+	for _, itm := range w.Items {
+		if itm.Row != nil && itm.Column != nil {
+			addItem("Item", fmt.Sprintf("%d, %d", *itm.Row, *itm.Column), itm.Properties)
+		}
+	}
+}
+
 func (gs *generateState) generateWidget(w UiWidget, parentName string, parentClass string) (string, error) {
 	ret := strings.Builder{}
 
@@ -577,6 +619,11 @@ func (gs *generateState) generateWidget(w UiWidget, parentName string, parentCla
 			}
 		}
 
+	}
+
+	if w.Class == "QTableWidget" {
+		gs.generateTableItems(&w, &ret)
+		w.Items, w.Columns = nil, nil // Already handled
 	}
 
 	// Items
@@ -774,12 +821,13 @@ func New` + u.Class + `Ui() *` + u.Class + `Ui {
 	// Don't emit any of the lines that included .Tr(), move them into the
 	// retranslateUi() function
 	var translateFunc []string
-	var setCurrentIndex []string
+	var afterTranslate []string
 	for _, line := range strings.Split(nest, "\n") {
 		if strings.Contains(line, `_Tr(`) {
 			translateFunc = append(translateFunc, line)
-		} else if strings.Contains(line, `.SetCurrentIndex(`) {
-			setCurrentIndex = append(setCurrentIndex, line)
+		} else if strings.Contains(line, `.SetCurrentIndex(`) || strings.Contains(line, `.SetSortingEnabled(`) {
+			// Sorting would move the rows of a QTableWidget while they are being filled in
+			afterTranslate = append(afterTranslate, line)
 		} else {
 			ret.WriteString(line + "\n")
 		}
@@ -794,8 +842,8 @@ func New` + u.Class + `Ui() *` + u.Class + `Ui {
 
 	ret.WriteString("\nui.Retranslate()\n\n")
 
-	for _, sci := range setCurrentIndex {
-		ret.WriteString(sci + "\n")
+	for _, line := range afterTranslate {
+		ret.WriteString(line + "\n")
 	}
 
 	ret.WriteString(`

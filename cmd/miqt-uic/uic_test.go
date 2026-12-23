@@ -24,6 +24,23 @@ func TestNormalizeThemeName(t *testing.T) {
 	check("QIcon::ThemeIcon::ApplicationExit", "application-exit")
 }
 
+func TestNormalizeEnumName(t *testing.T) {
+	check := func(input, want string) {
+		got := normalizeEnumName(input)
+		if got != want {
+			t.Errorf("normalizeEnumName(%q): got %q, want %q", input, got, want)
+		}
+	}
+
+	check("Qt::AlignRight", "qt.AlignRight")
+	check("Qt::AlignmentFlag::AlignRight", "qt.AlignRight")
+	check("Qt::Orientation::Horizontal", "qt.Horizontal")
+	check("Qt::ToolBarArea::TopToolBarArea", "qt.TopToolBarArea")
+	check("QFrame::HLine", "qt.QFrame__HLine")
+	check("QFrame::Shape::HLine", "qt.QFrame__HLine")
+	check("QSizePolicy::Expanding", "qt.QSizePolicy__Expanding")
+}
+
 func TestFixtureMarshalRoundtrip(t *testing.T) {
 
 	testFixture := func(fixtureFile string, qt6 bool) {
