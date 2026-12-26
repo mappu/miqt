@@ -524,6 +524,9 @@ func (gs *generateState) generateWidget(w UiWidget, parentName string, parentCla
 		if parentClass == "QTabWidget" && attr.Name == "title" {
 			ret.WriteString(parentName + `.SetTabText(` + parentName + ".IndexOf(ui." + w.Name + "), " + gs.generateString(attr.StringVal, parentClass) + ")\n")
 
+		} else if (w.Class == "QTreeWidget" || w.Class == "QTreeView") && attr.Name == "headerVisible" && attr.BoolVal != nil {
+			ret.WriteString("ui." + w.Name + ".SetHeaderHidden(" + formatBool(!*attr.BoolVal) + ")\n")
+
 		} else if w.Class == "QDockWidget" && parentClass == "QMainWindow" && attr.Name == "dockWidgetArea" {
 			ret.WriteString(parentName + `.AddDockWidget(qt.DockWidgetArea(` + *attr.NumberVal + `), ui.` + w.Name + `)` + "\n")
 
