@@ -102,3 +102,28 @@ func TestFixtureMarshalRoundtrip(t *testing.T) {
 	}
 
 }
+
+func TestTreeHeaderVisibility(t *testing.T) {
+	for _, tc := range []struct {
+		class, visible, want string
+	}{
+		{"QTreeWidget", "false", "ui.tree.SetHeaderHidden(true)"},
+		{"QTreeWidget", "true", "ui.tree.SetHeaderHidden(false)"},
+		{"QTreeView", "false", "ui.tree.SetHeaderHidden(true)"},
+	} {
+		var widget UiWidget
+		src := `<widget class="` + tc.class + `" name="tree"><attribute name="headerVisible"><bool>` + tc.visible + `</bool></attribute></widget>`
+		if err := xml.Unmarshal([]byte(src), &widget); err != nil {
+			t.Fatal(err)
+		}
+		for _, qt6 := range []bool{false, true} {
+			got, err := NewGenerateState(qt6).generateWidget(widget, "parent", "QWidget")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(got, tc.want) {
+				t.Errorf("%s headerVisible=%s (Qt6=%t): expected %q in %s", tc.class, tc.visible, qt6, tc.want, got)
+			}
+		}
+	}
+}
